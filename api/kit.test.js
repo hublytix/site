@@ -2,10 +2,17 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const {
   collectPaymentId,
   paymentAllowed,
   createHandler,
+  encryptKit,
+  decryptKit,
+  parseKitKey,
+  applyAuditUrl,
+  resolveAuditUrl,
+  DEFAULT_AUDIT_URL,
   EXPECTED_PAGE_ID
 } = require('./_lib/kit');
 
@@ -92,18 +99,31 @@ function mockFetch(status, payload) {
   };
 }
 
+const TEST_KEY = crypto.randomBytes(32);
+const TEST_KIT_KEY = TEST_KEY.toString('base64');
+const PLAIN_PDF = Buffer.from('%PDF-fake');
+const PLAIN_HTML = Buffer.from('<html>mobile href="AUDIT_URL">book</html>');
+const ENC_PDF = encryptKit(PLAIN_PDF, TEST_KEY);
+const ENC_HTML = encryptKit(PLAIN_HTML, TEST_KEY);
+
+function baseEnv(extra) {
+  return Object.assign({
+    RAZORPAY_KEY_ID: 'rzp_test_x',
+    RAZORPAY_KEY_SECRET: 'secret',
+    KIT_KEY: TEST_KIT_KEY
+  }, extra || {});
+}
+
 function makeHandler(opts) {
-  const pdf = Buffer.from('%PDF-fake');
-  const html = Buffer.from('<html>mobile</html>');
   return createHandler({
     fetch: opts.fetch,
     readFile: async (p) => {
-      if (String(p).endsWith('.html')) return html;
-      return pdf;
+      if (String(p).endsWith('.html.enc') || String(p).endsWith('.html')) return ENC_HTML;
+      return ENC_PDF;
     },
-    existsSync: (p) => opts.missingHtml && String(p).endsWith('.html') ? false : true,
-    env: opts.env || { RAZORPAY_KEY_ID: 'rzp_test_x', RAZORPAY_KEY_SECRET: 'secret' },
-    filePaths: { pdf: '/tmp/kit.pdf', html: '/tmp/kit.html' },
+    existsSync: (p) => opts.missingHtml && (String(p).endsWith('.html.enc') || String(p).endsWith('.html')) ? false : true,
+    env: opts.env || baseEnv(),
+    filePaths: { pdf: '/tmp/kit.pdf.enc', html: '/tmp/kit.html.enc' },
     salesUrl: '/meta-ads-fix-kit'
   });
 }
@@ -200,4 +220,79 @@ test('handler 500 when Razorpay env vars are missing', async () => {
   await handler({ method: 'GET', query: { pid: 'pay_TestPay1' } }, res);
   assert.equal(res.statusCode, 500);
   assert.match(String(res.body), /could not confirm this payment/i);
+});
+
+test('encryptKit and decryptKit round-trip', () => {
+  const key = crypto.randomBytes(32);
+  const plain = Buffer.from('hello kit');
+  const blob = encryptKit(plain, key);
+  assert.equal(blob.subarray(0, 4).toString(), 'HXK1');
+  assert.deepEqual(decryptKit(blob, key), plain);
+});
+
+test('parseKitKey accepts 32-byte base64 and rejects junk', () => {
+  const key = crypto.randomBytes(32);
+  assert.deepEqual(parseKitKey(key.toString('base64')), key);
+  assert.equal(parseKitKey(''), null);
+  assert.equal(parseKitKey('not-base64-@@@'), null);
+  assert.equal(parseKitKey(crypto.randomBytes(16).toString('base64')), null);
+});
+
+test('handler decrypts the PDF for a captured payment', async () => {
+  const handler = makeHandler({ fetch: mockFetch(200, paymentJson()) });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1', f: 'pdf' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['Content-Type'], 'application/pdf');
+  assert.equal(Buffer.from(res.body).toString(), '%PDF-fake');
+});
+
+test('handler decrypts HTML and replaces AUDIT_URL with mailto by default', async () => {
+  const handler = makeHandler({ fetch: mockFetch(200, paymentJson()) });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { razorpay_payment_id: 'pay_TestPay1', f: 'html' } }, res);
+  assert.equal(res.statusCode, 200);
+  const body = String(res.body);
+  assert.match(body, /mobile/);
+  assert.match(body, /mailto:hello@hublytix\.ai\?subject=Meta%20Ad%20Account%20Audit/);
+  assert.equal(body.includes('href="AUDIT_URL"'), false);
+});
+
+test('handler replaces AUDIT_URL with AUDIT_URL env when set', async () => {
+  const handler = makeHandler({
+    fetch: mockFetch(200, paymentJson()),
+    env: baseEnv({ AUDIT_URL: 'https://example.com/audit' })
+  });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1', f: 'html' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.match(String(res.body), /href="https:\/\/example\.com\/audit"/);
+});
+
+test('handler 500 when KIT_KEY is missing', async () => {
+  const handler = makeHandler({
+    fetch: mockFetch(200, paymentJson()),
+    env: { RAZORPAY_KEY_ID: 'rzp_test_x', RAZORPAY_KEY_SECRET: 'secret' }
+  });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1' } }, res);
+  assert.equal(res.statusCode, 500);
+  assert.match(String(res.body), /could not confirm this payment/i);
+});
+
+test('handler 500 when KIT_KEY cannot decrypt the file', async () => {
+  const handler = makeHandler({
+    fetch: mockFetch(200, paymentJson()),
+    env: baseEnv({ KIT_KEY: crypto.randomBytes(32).toString('base64') })
+  });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1' } }, res);
+  assert.equal(res.statusCode, 500);
+  assert.match(String(res.body), /could not confirm this payment/i);
+});
+
+test('resolveAuditUrl falls back to mailto', () => {
+  assert.equal(resolveAuditUrl({}), DEFAULT_AUDIT_URL);
+  assert.equal(resolveAuditUrl({ AUDIT_URL: 'AUDIT_URL_PLACEHOLDER' }), DEFAULT_AUDIT_URL);
+  assert.equal(resolveAuditUrl({ AUDIT_URL: 'https://pay.example/audit' }), 'https://pay.example/audit');
 });

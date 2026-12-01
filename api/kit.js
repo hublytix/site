@@ -12,7 +12,8 @@
  * status=captured, amount=19900 paise, currency=INR, and
  * payment page id pl_U6ipAsohfdEZyw when that id is present on the payment.
  *
- * Requires Vercel env (Production): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
+ * Requires Vercel env (Production): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET,
+ * and KIT_KEY (base64 of the 32-byte AES-256-GCM key). Optional: AUDIT_URL.
  */
 
 const fs = require('fs');
@@ -36,8 +37,8 @@ module.exports = createHandler({
   existsSync: fs.existsSync,
   env: process.env,
   filePaths: {
-    pdf: resolveKit('meta-ads-fix-kit.pdf'),
-    html: resolveKit('meta-ads-fix-kit.html')
+    pdf: resolveKit('meta-ads-fix-kit.pdf.enc'),
+    html: resolveKit('meta-ads-fix-kit.html.enc')
   },
   salesUrl: '/meta-ads-fix-kit'
 });

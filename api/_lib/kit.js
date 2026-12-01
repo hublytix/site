@@ -124,6 +124,63 @@ function deniedPage(salesUrl) {
 </html>`;
 }
 
+
+const crypto = require('crypto');
+
+const ENC_MAGIC = Buffer.from('HXK1');
+const IV_LENGTH = 12;
+const TAG_LENGTH = 16;
+const KEY_LENGTH = 32;
+const DEFAULT_AUDIT_URL = 'mailto:hello@hublytix.ai?subject=Meta%20Ad%20Account%20Audit';
+
+/**
+ * Encrypted kit format (binary):
+ *   HXK1 (4) + IV (12) + auth tag (16) + ciphertext
+ * Cipher: AES-256-GCM. KIT_KEY is the raw 32-byte key, base64-encoded.
+ */
+function parseKitKey(value) {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  let raw;
+  try { raw = Buffer.from(trimmed, 'base64'); } catch (e) { return null; }
+  if (raw.length !== KEY_LENGTH) return null;
+  return raw;
+}
+
+function encryptKit(plain, key) {
+  const iv = crypto.randomBytes(IV_LENGTH);
+  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
+  const ciphertext = Buffer.concat([cipher.update(plain), cipher.final()]);
+  const tag = cipher.getAuthTag();
+  return Buffer.concat([ENC_MAGIC, iv, tag, ciphertext]);
+}
+
+function decryptKit(blob, key) {
+  if (!Buffer.isBuffer(blob) || blob.length < 4 + IV_LENGTH + TAG_LENGTH) {
+    throw new Error('invalid blob');
+  }
+  if (!blob.subarray(0, 4).equals(ENC_MAGIC)) {
+    throw new Error('invalid blob');
+  }
+  const iv = blob.subarray(4, 4 + IV_LENGTH);
+  const tag = blob.subarray(4 + IV_LENGTH, 4 + IV_LENGTH + TAG_LENGTH);
+  const ciphertext = blob.subarray(4 + IV_LENGTH + TAG_LENGTH);
+  const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
+  decipher.setAuthTag(tag);
+  return Buffer.concat([decipher.update(ciphertext), decipher.final()]);
+}
+
+function resolveAuditUrl(env) {
+  const v = env && typeof env.AUDIT_URL === 'string' ? env.AUDIT_URL.trim() : '';
+  if (!v || v === 'AUDIT_URL' || v === 'AUDIT_URL_PLACEHOLDER') return DEFAULT_AUDIT_URL;
+  return v;
+}
+
+function applyAuditUrl(html, env) {
+  return String(html).split('AUDIT_URL').join(resolveAuditUrl(env));
+}
+
 function createHandler(deps) {
   const fetchFn = deps.fetch;
   const readFile = deps.readFile;
@@ -200,6 +257,13 @@ function createHandler(deps) {
       return;
     }
 
+    const key = parseKitKey(env.KIT_KEY);
+    if (!key) {
+      console.error('kit download: KIT_KEY is not set');
+      deny(500);
+      return;
+    }
+
     const filePath = format === 'html' ? files.html : files.pdf;
     if (!existsSync(filePath)) {
       if (format === 'html') {
@@ -219,13 +283,24 @@ a{color:#0057FF}</style></head><body><div class="box">
       return;
     }
 
+    let data;
     try {
-      const data = await readFile(filePath);
+      const blob = await readFile(filePath);
+      data = decryptKit(blob, key);
+    } catch (err) {
+      console.error('kit download: could not decrypt kit');
+      deny(500);
+      return;
+    }
+
+    try {
       if (format === 'html') {
+        const html = applyAuditUrl(data.toString('utf8'), env);
+        const out = Buffer.from(html, 'utf8');
         res.statusCode = 200;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Content-Disposition', 'inline; filename="Hublytix-Meta-Ads-Fix-Kit.html"');
-        res.end(data);
+        res.end(out);
         return;
       }
       res.statusCode = 200;
@@ -234,7 +309,7 @@ a{color:#0057FF}</style></head><body><div class="box">
       res.setHeader('Content-Length', String(data.length));
       res.end(data);
     } catch (err) {
-      console.error('kit download: could not read file');
+      console.error('kit download: could not serve file');
       deny(500);
     }
   };
@@ -244,11 +319,17 @@ module.exports = {
   EXPECTED_AMOUNT,
   EXPECTED_CURRENCY,
   EXPECTED_PAGE_ID,
+  DEFAULT_AUDIT_URL,
   isPayId,
   collectPaymentId,
   collectPageIds,
   paymentAllowed,
   parseBody,
   deniedPage,
+  parseKitKey,
+  encryptKit,
+  decryptKit,
+  resolveAuditUrl,
+  applyAuditUrl,
   createHandler
 };
