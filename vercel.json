@@ -13,5 +13,10 @@
       "destination": "https://hublytix.ai/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/kit.js": {
+      "includeFiles": "private/kit/**"
+    }
+  }
 }

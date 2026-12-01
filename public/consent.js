@@ -204,7 +204,10 @@
       var href = a.href || "";
       // ₹249 founding-call CTAs go to the Razorpay payment page (js-book
       // hrefs are rewritten in the homepage script; mailto is the fallback).
-      if ((a.classList && a.classList.contains("js-book")) || /rzp\.io\//i.test(href)) {
+      // Only the founding-call checkout (js-book, or the ₹249 Razorpay URL).
+      // Other Razorpay links, such as the ₹199 Meta Ads Fix Kit, fire their
+      // own InitiateCheckout from the page so the value and name stay correct.
+      if ((a.classList && a.classList.contains("js-book")) || /rzp\.io\/rzp\/lCbVSYV/i.test(href)) {
         window.fbq("track", "InitiateCheckout", { value: 249, currency: "INR", content_name: "Founding AI call" });
         return;
       }

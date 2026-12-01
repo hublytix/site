@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>
+(function(){
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
+    var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
+    document.documentElement.classList.add(valid ? 'has-pid' : 'no-pid-state');
+  } catch (e) {
+    document.documentElement.classList.add('no-pid-state');
+  }
+})();
+</script>
+<!-- ═══ CONSENT MODE FIRST, AND IT MUST RUN BEFORE gtag.js LOADS ═══
+     Everything denied by default, so a visitor who has not answered the
+     banner is still measured, cookielessly, with no identifier written and
+     no cross-site profile built. A default that arrives after gtag.js has
+     already initialised is a default that never applied.
+     /consent.js lifts this when they accept, and is the only thing that ever
+     loads Factors.ai. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});
+  gtag('set','url_passthrough',true);
+</script>
+
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-16PXYCNETK"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-16PXYCNETK');
+</script>
+
+<!-- Meta Pixel. Consent starts revoked, matching the Google default
+     above; /consent.js grants it on Accept. No events are sent until then. -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent', 'revoke');
+  fbq('init', '1903002924464029');
+  fbq('track', 'PageView');
+</script>
+<script>
+/* Purchase fires only when a Razorpay payment id is present in the URL,
+   once per id per tab (sessionStorage). The call is queued while consent
+   is revoked, then sent when /consent.js grants it, same as PageView.
+   sessionStorage is written only after consent is granted, so a refresh
+   before Accept does not drop the event, and a refresh after Accept does
+   not send it twice. */
+(function () {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
+    if (!paymentId || paymentId.length > 80 || !/^pay_[A-Za-z0-9]+$/.test(paymentId)) return;
+    var key = 'hublytix_fb_purchase_kit:' + paymentId;
+    function consentValue() {
+      try {
+        var m = document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);
+        return m ? decodeURIComponent(m[1]) : null;
+      } catch (e) { return null; }
+    }
+    function alreadyFired() {
+      try { return window.sessionStorage.getItem(key) === '1'; } catch (e) { return false; }
+    }
+    function markFired() {
+      try { window.sessionStorage.setItem(key, '1'); } catch (e) {}
+    }
+    if (alreadyFired()) return;
+    if (typeof fbq !== 'function') return;
+    fbq('track', 'Purchase', {
+      value: 199,
+      currency: 'INR',
+      content_name: 'Meta Ads Fix Kit'
+    }, { eventID: paymentId });
+    if (consentValue() === 'granted') {
+      markFired();
+    } else if (consentValue() !== 'denied') {
+      var started = Date.now();
+      var timer = setInterval(function () {
+        var v = consentValue();
+        if (v === 'granted') { markFired(); clearInterval(timer); }
+        else if (v === 'denied' || Date.now() - started > 30 * 60 * 1000) { clearInterval(timer); }
+      }, 200);
+    }
+  } catch (e) { /* tracking must never break the page */ }
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1903002924464029&ev=PageView&noscript=1"
+/></noscript>
+
+<!-- Cookie banner, and the consent-gated Factors.ai loader. Deferred because
+     it renders into <body>; the consent DEFAULT above cannot be deferred. -->
+<script src="/consent.js" defer></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Payment received | Hublytix</title>
+<meta name="description" content="Download the Meta Ads Fix Kit.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payment received | Hublytix">
+<meta property="og:description" content="Download the Meta Ads Fix Kit.">
+<meta property="og:url" content="https://hublytix.ai/kit-thank-you">
+<meta property="og:image" content="https://hublytix.ai/assets/og-meta-ads-fix-kit-1200x630.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-blue.svg">
+<link rel="apple-touch-icon" href="/assets/favicon-blue-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F8F7F4; --white:#FFFFFF;
+  --blue:#0057FF; --blue-hover:#0049D9;
+  --ink:#24365A; --ink-2:#3C5077; --muted:#728096;
+  --line:#E4E7EC; --tint:#EDF2FE; --green:#13846B;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:#2E77FF}
+::selection{background:rgba(0,87,255,.16);color:var(--ink)}
+img{max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid #82ACFF;outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (min-width:720px){.wrap{padding:0 clamp(20px,5vw,36px)}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+
+h1{font-size:32px;line-height:1.12;letter-spacing:-1px;font-weight:500;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.5px;font-weight:500;text-wrap:balance}
+@media (min-width:720px){
+  h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.6px}
+  h2{font-size:clamp(22px,3vw,28px)}
+}
+.lead{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:62ch}
+.small{font-size:16px;line-height:1.65;color:var(--muted);max-width:70ch}
+
+header{position:sticky;top:0;z-index:60;background:rgba(248,247,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;padding-block:12px}
+.nav > a:first-child{flex:none;display:flex;align-items:center;min-height:44px}
+.nav img{height:36px;width:auto;display:block}
+.nav-cta{background:var(--blue);color:#fff !important;font-size:15px;font-weight:500;padding:12px 16px;border-radius:9px;margin-left:auto;min-height:44px;display:inline-flex;align-items:center}
+.nav-cta:hover{background:var(--blue-hover);color:#fff !important}
+@media (min-width:901px){.nav img{height:44px}}
+@media (max-width:379px){.nav img{height:28px};.nav-cta{padding:11px 12px;font-size:13.5px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff !important;font-size:16px;font-weight:500;padding:16px 24px;min-height:52px;border-radius:10px;transition:background .2s,transform .2s;text-align:center;width:100%}
+.btn:hover{background:var(--blue-hover);transform:translateY(-1px);color:#fff !important}
+.btn-ghost{background:var(--white);color:var(--ink) !important;border:1px solid var(--line)}
+.btn-ghost:hover{background:#fff;border-color:#B9CFFF;transform:translateY(-1px);color:var(--ink) !important}
+@media (hover:none){.btn:hover,.btn-ghost:hover{transform:none}}
+
+.page{padding:36px 0 64px}
+@media (min-width:720px){.page{padding:clamp(48px,8vw,88px) 0 80px}}
+.panel{max-width:720px;margin:0 auto}
+.hero-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 20px;box-shadow:0 10px 30px rgba(56,83,128,.06)}
+@media (min-width:720px){.hero-card{padding:clamp(28px,4vw,40px)}}
+.actions{display:grid;gap:12px;margin-top:24px}
+.hero-card .panel-ok, .hero-card .panel-miss{display:none}
+html.has-pid .hero-card .panel-ok{display:block}
+html.no-pid-state .hero-card .panel-miss{display:block}
+
+.upsell{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+@media (min-width:720px){.upsell{padding:clamp(24px,4vw,32px)}}
+.upsell h2{margin-top:8px}
+.upsell .lead{margin-top:12px}
+.upsell .btn{margin-top:22px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:13.5px}
+.f-row{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center}
+.f-row a{color:var(--muted);display:inline-block;padding:11px 0}
+.f-row a:hover{color:var(--blue)}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px;color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="/" aria-label="Hublytix home"><img src="/assets/hublytix-wordmark-blue.svg" alt="Hublytix" width="300" height="72"></a>
+    <a class="nav-cta" href="/meta-ads-fix-kit">Back to the kit</a>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap panel">
+    <div class="hero-card">
+      <div class="panel-ok">
+        <span class="mono">Payment received</span>
+        <h1 style="margin-top:10px">Thanks. Your kit is ready.</h1>
+        <p class="lead" style="margin-top:16px">Your PDF download should start in a moment. You can also open the phone version to read it now.</p>
+        <div class="actions">
+          <a class="btn" id="btn-pdf" href="#">Download PDF</a>
+          <a class="btn btn-ghost" id="btn-html" href="#">Read on your phone</a>
+        </div>
+        <p class="small" style="margin-top:16px">If the download does not start, use the button above, or email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>.</p>
+      </div>
+      <div class="panel-miss">
+        <span class="mono">Payment</span>
+        <h1 style="margin-top:10px">We could not find your payment</h1>
+        <p class="lead" style="margin-top:16px">This page did not get a payment id, so we cannot unlock the kit here. Email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> and we will help. If you have not paid yet, you can go back to the kit page.</p>
+        <div class="actions">
+          <a class="btn" href="/meta-ads-fix-kit">Back to the Meta Ads Fix Kit</a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="upsell" aria-label="₹249 founding call">
+      <span class="mono">Optional next step</span>
+      <h2>Want me to look at your ad account?</h2>
+      <p class="lead">Book a ₹249 founding call. We talk through your ads, catalog, support and retention. You leave with a 1-page plan with three ranked quick wins, within 24 hours.</p>
+      <a class="btn btn-ghost js-call" href="https://rzp.io/rzp/lCbVSYV">Book a ₹249 founding call</a>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-row">
+      <img src="/assets/hublytix-wordmark-blue.svg" alt="Hublytix" width="300" height="72" style="height:34px;width:auto">
+      <span style="margin-left:auto">&copy; 2026 Hublytix</span>
+    </div>
+    <div class="f-row" style="margin-top:16px">
+      <a href="/">Home</a>
+      <a href="/meta-ads-fix-kit">Meta Ads Fix Kit</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>
+    </div>
+    <p style="margin-top:18px;font-size:12.5px;line-height:1.7;max-width:70ch">
+      Hublytix is independent and is not affiliated with or endorsed by Meta, Shopify, HubSpot or any tool named on this site. All trademarks belong to their owners.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var params = new URLSearchParams(window.location.search);
+  var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
+  var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
+
+  if (valid) {
+    var pdfUrl = '/api/kit?pid=' + encodeURIComponent(paymentId) + '&f=pdf';
+    var htmlUrl = '/api/kit?pid=' + encodeURIComponent(paymentId) + '&f=html';
+    var btnPdf = document.getElementById('btn-pdf');
+    var btnHtml = document.getElementById('btn-html');
+    if (btnPdf) btnPdf.href = pdfUrl;
+    if (btnHtml) btnHtml.href = htmlUrl;
+
+    try {
+      var dlKey = 'hublytix_kit_autodl:' + paymentId;
+      if (window.sessionStorage.getItem(dlKey) !== '1') {
+        window.sessionStorage.setItem(dlKey, '1');
+        var frame = document.createElement('iframe');
+        frame.setAttribute('title', 'PDF download');
+        frame.style.position = 'absolute';
+        frame.style.width = '1px';
+        frame.style.height = '1px';
+        frame.style.overflow = 'hidden';
+        frame.style.border = '0';
+        frame.src = pdfUrl;
+        document.body.appendChild(frame);
+      }
+    } catch (e) { /* auto-download must never break the page */ }
+  }
+
+  var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
+  document.querySelectorAll('a.js-call').forEach(function(a){
+    a.href = CALL_URL;
+    a.removeAttribute('target');
+  });
+})();
+</script>
+</body>
+</html>
