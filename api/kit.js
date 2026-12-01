@@ -2,6 +2,7 @@
 
 /**
  * GET /api/kit?pid=pay_xxx&f=pdf|html
+ * GET /api/kit?pid=pay_xxx&check=1  -> JSON {ok, amount, currency, payment_id}
  *
  * Also accepts razorpay_payment_id or payment_id (query or POST body).
  * Official Payment Pages docs do not list redirect query names; Checkout
@@ -11,9 +12,11 @@
  * Streams the kit only after Razorpay confirms the payment:
  * status=captured, amount=19900 paise, currency=INR, and
  * payment page id pl_U6ipAsohfdEZyw when that id is present on the payment.
+ * check=1 runs the same checks and returns JSON, with no file content.
  *
  * Requires Vercel env (Production): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET,
- * and KIT_KEY (base64 of the 32-byte AES-256-GCM key). Optional: AUDIT_URL.
+ * and KIT_KEY (base64 of the 32-byte AES-256-GCM key; not required for check=1).
+ * Optional: AUDIT_URL.
  */
 
 const fs = require('fs');

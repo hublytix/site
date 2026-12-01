@@ -297,3 +297,86 @@ test('resolveAuditUrl falls back to the ₹249 call URL', () => {
   assert.equal(resolveAuditUrl({ AUDIT_URL: 'AUDIT_URL_PLACEHOLDER' }), DEFAULT_AUDIT_URL);
   assert.equal(resolveAuditUrl({ AUDIT_URL: 'https://pay.example/audit' }), 'https://pay.example/audit');
 });
+
+test('check=1 returns JSON for a captured 199 INR payment and does not stream the file', async () => {
+  let readCalls = 0;
+  const handler = createHandler({
+    fetch: mockFetch(200, paymentJson({ id: 'pay_TestPay1' })),
+    readFile: async () => { readCalls += 1; return ENC_PDF; },
+    existsSync: () => true,
+    env: baseEnv(),
+    filePaths: { pdf: '/tmp/kit.pdf.enc', html: '/tmp/kit.html.enc' },
+    salesUrl: '/meta-ads-fix-kit'
+  });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1', check: '1' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.match(res.headers['Content-Type'], /application\/json/);
+  assert.deepEqual(JSON.parse(String(res.body)), {
+    ok: true,
+    amount: 199,
+    currency: 'INR',
+    payment_id: 'pay_TestPay1'
+  });
+  assert.equal(readCalls, 0);
+});
+
+test('check=1 succeeds without KIT_KEY', async () => {
+  const handler = makeHandler({
+    fetch: mockFetch(200, paymentJson({ id: 'pay_TestPay1' })),
+    env: { RAZORPAY_KEY_ID: 'rzp_test_x', RAZORPAY_KEY_SECRET: 'secret' }
+  });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { razorpay_payment_id: 'pay_TestPay1', check: '1' } }, res);
+  assert.equal(res.statusCode, 200);
+  const body = JSON.parse(String(res.body));
+  assert.equal(body.ok, true);
+  assert.equal(body.amount, 199);
+  assert.equal(body.currency, 'INR');
+  assert.equal(body.payment_id, 'pay_TestPay1');
+});
+
+test('check=1 returns 403 JSON when the payment id is missing', async () => {
+  const handler = makeHandler({ fetch: mockFetch(200, paymentJson()) });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { check: '1' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.match(res.headers['Content-Type'], /application\/json/);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+});
+
+test('check=1 returns 403 JSON when Razorpay returns 404', async () => {
+  const handler = makeHandler({ fetch: mockFetch(404, { error: { description: 'Not found' } }) });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_FAKE123', check: 'true' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+});
+
+test('check=1 returns 403 JSON for the wrong amount', async () => {
+  const handler = makeHandler({ fetch: mockFetch(200, paymentJson({ amount: 24900 })) });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1', check: '1' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+});
+
+test('check=1 returns 403 JSON for a failed payment', async () => {
+  const handler = makeHandler({ fetch: mockFetch(200, paymentJson({ status: 'failed' })) });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1', check: '1' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+});
+
+test('check=1 with missing Razorpay env returns JSON, not the HTML deny page', async () => {
+  const handler = makeHandler({
+    fetch: mockFetch(200, paymentJson()),
+    env: {}
+  });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { pid: 'pay_TestPay1', check: '1' } }, res);
+  assert.equal(res.statusCode, 500);
+  assert.match(res.headers['Content-Type'], /application\/json/);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+});

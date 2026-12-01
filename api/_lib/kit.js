@@ -11,6 +11,11 @@ function isPayId(value) {
   return typeof value === 'string' && PAY_ID_RE.test(value) && value.length <= 80;
 }
 
+function isCheckRequest(query) {
+  const v = String((query && query.check) || '').toLowerCase();
+  return v === '1' || v === 'true' || v === 'yes';
+}
+
 /**
  * Razorpay Payment Pages can redirect after payment, but official Page Settings
  * docs only say "Redirect to your website" and do not list query names.
@@ -205,9 +210,15 @@ function createHandler(deps) {
     const body = parseBody(req);
     const paymentId = collectPaymentId(query, body);
     const format = String((query.f || query.format || 'pdf')).toLowerCase() === 'html' ? 'html' : 'pdf';
+    const checkOnly = isCheckRequest(query);
 
     function deny(status) {
       res.statusCode = status || 403;
+      if (checkOnly) {
+        res.setHeader('Content-Type', 'application/json; charset=utf-8');
+        res.end(JSON.stringify({ ok: false }));
+        return;
+      }
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.end(deniedPage(salesUrl));
     }
@@ -254,6 +265,18 @@ function createHandler(deps) {
     const check = paymentAllowed(payment);
     if (!check.ok) {
       deny(403);
+      return;
+    }
+
+    if (checkOnly) {
+      res.statusCode = 200;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify({
+        ok: true,
+        amount: EXPECTED_AMOUNT / 100,
+        currency: EXPECTED_CURRENCY,
+        payment_id: payment.id || paymentId
+      }));
       return;
     }
 
@@ -321,6 +344,7 @@ module.exports = {
   EXPECTED_PAGE_ID,
   DEFAULT_AUDIT_URL,
   isPayId,
+  isCheckRequest,
   collectPaymentId,
   collectPageIds,
   paymentAllowed,

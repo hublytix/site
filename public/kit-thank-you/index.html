@@ -9,7 +9,7 @@
     var params = new URLSearchParams(window.location.search);
     var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
     var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
-    document.documentElement.classList.add(valid ? 'has-pid' : 'no-pid-state');
+    document.documentElement.classList.add(valid ? 'checking' : 'no-pid-state');
   } catch (e) {
     document.documentElement.classList.add('no-pid-state');
   }
@@ -51,51 +51,8 @@
   fbq('init', '1903002924464029');
   fbq('track', 'PageView');
 </script>
-<script>
-/* Purchase fires only when a Razorpay payment id is present in the URL,
-   once per id per tab (sessionStorage). The call is queued while consent
-   is revoked, then sent when /consent.js grants it, same as PageView.
-   sessionStorage is written only after consent is granted, so a refresh
-   before Accept does not drop the event, and a refresh after Accept does
-   not send it twice. */
-(function () {
-  try {
-    var params = new URLSearchParams(window.location.search);
-    var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
-    if (!paymentId || paymentId.length > 80 || !/^pay_[A-Za-z0-9]+$/.test(paymentId)) return;
-    var key = 'hublytix_fb_purchase_kit:' + paymentId;
-    function consentValue() {
-      try {
-        var m = document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);
-        return m ? decodeURIComponent(m[1]) : null;
-      } catch (e) { return null; }
-    }
-    function alreadyFired() {
-      try { return window.sessionStorage.getItem(key) === '1'; } catch (e) { return false; }
-    }
-    function markFired() {
-      try { window.sessionStorage.setItem(key, '1'); } catch (e) {}
-    }
-    if (alreadyFired()) return;
-    if (typeof fbq !== 'function') return;
-    fbq('track', 'Purchase', {
-      value: 199,
-      currency: 'INR',
-      content_name: 'Meta Ads Fix Kit'
-    }, { eventID: paymentId });
-    if (consentValue() === 'granted') {
-      markFired();
-    } else if (consentValue() !== 'denied') {
-      var started = Date.now();
-      var timer = setInterval(function () {
-        var v = consentValue();
-        if (v === 'granted') { markFired(); clearInterval(timer); }
-        else if (v === 'denied' || Date.now() - started > 30 * 60 * 1000) { clearInterval(timer); }
-      }, 200);
-    }
-  } catch (e) { /* tracking must never break the page */ }
-})();
-</script>
+<!-- Purchase is fired only after /api/kit?check=1 confirms the payment.
+     See the footer script. PageView still loads here with consent revoked. -->
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1903002924464029&ev=PageView&noscript=1"
 /></noscript>
@@ -179,8 +136,10 @@ header{position:sticky;top:0;z-index:60;background:rgba(248,247,244,.86);backdro
 .hero-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 20px;box-shadow:0 10px 30px rgba(56,83,128,.06)}
 @media (min-width:720px){.hero-card{padding:clamp(28px,4vw,40px)}}
 .actions{display:grid;gap:12px;margin-top:24px}
-.hero-card .panel-ok, .hero-card .panel-miss{display:none}
-html.has-pid .hero-card .panel-ok{display:block}
+.hero-card .panel-ok, .hero-card .panel-miss, .hero-card .panel-fail, .hero-card .panel-check{display:none}
+html.checking .hero-card .panel-check{display:block}
+html.verified .hero-card .panel-ok{display:block}
+html.verify-fail .hero-card .panel-fail{display:block}
 html.no-pid-state .hero-card .panel-miss{display:block}
 
 .upsell{margin-top:24px;background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
@@ -211,6 +170,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 <main id="main" class="page">
   <div class="wrap panel">
     <div class="hero-card">
+      <div class="panel-check">
+        <span class="mono">Payment</span>
+        <h1 style="margin-top:10px">Checking your payment&hellip;</h1>
+        <p class="lead" style="margin-top:16px">This should only take a moment. If this page sits here, email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> with the email you used to pay.</p>
+      </div>
       <div class="panel-ok">
         <span class="mono">Payment received</span>
         <h1 style="margin-top:10px">Thanks. Your kit is ready.</h1>
@@ -221,10 +185,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         </div>
         <p class="small" style="margin-top:16px">If the download does not start, use the button above, or email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>.</p>
       </div>
+      <div class="panel-fail">
+        <span class="mono">Payment</span>
+        <h1 style="margin-top:10px">We could not confirm this payment</h1>
+        <p class="lead" style="margin-top:16px">The Meta Ads Fix Kit is available after a successful ₹199 payment. If you have already paid, email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> and we will help. If you have not paid yet, you can go back to the kit page.</p>
+        <div class="actions">
+          <a class="btn" href="/meta-ads-fix-kit">Back to the Meta Ads Fix Kit</a>
+        </div>
+      </div>
       <div class="panel-miss">
         <span class="mono">Payment</span>
         <h1 style="margin-top:10px">We could not find your payment</h1>
-        <p class="lead" style="margin-top:16px">This page did not get a payment id, so we cannot unlock the kit here. Email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> and we will help. If you have not paid yet, you can go back to the kit page.</p>
+        <p class="lead" style="margin-top:16px">This page did not get a payment id from the checkout, so we cannot unlock the kit here. If you have already paid, email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> with the email you used on the payment page and we will send the kit. If you have not paid yet, you can go back to the kit page.</p>
         <div class="actions">
           <a class="btn" href="/meta-ads-fix-kit">Back to the Meta Ads Fix Kit</a>
         </div>
@@ -265,16 +237,68 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
   var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
   var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
 
-  if (valid) {
-    var pdfUrl = '/api/kit?pid=' + encodeURIComponent(paymentId) + '&f=pdf';
-    var htmlUrl = '/api/kit?pid=' + encodeURIComponent(paymentId) + '&f=html';
+  var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
+  document.querySelectorAll('a.js-call').forEach(function(a){
+    a.href = CALL_URL;
+    a.removeAttribute('target');
+  });
+
+  function setState(name) {
+    var root = document.documentElement;
+    root.classList.remove('checking', 'verified', 'verify-fail', 'no-pid-state', 'has-pid');
+    root.classList.add(name);
+  }
+
+  function firePurchase(id) {
+    try {
+      var key = 'hublytix_fb_purchase_kit:' + id;
+      function consentValue() {
+        try {
+          var m = document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);
+          return m ? decodeURIComponent(m[1]) : null;
+        } catch (e) { return null; }
+      }
+      function alreadyFired() {
+        try { if (window.sessionStorage.getItem(key) === '1') return true; } catch (e) {}
+        try { if (window.localStorage.getItem(key) === '1') return true; } catch (e) {}
+        return false;
+      }
+      function markFired() {
+        try { window.sessionStorage.setItem(key, '1'); } catch (e) {}
+        try { window.localStorage.setItem(key, '1'); } catch (e) {}
+      }
+      if (alreadyFired()) return;
+      if (typeof fbq !== 'function') return;
+      fbq('track', 'Purchase', {
+        value: 199,
+        currency: 'INR',
+        content_name: 'Meta Ads Fix Kit'
+      }, { eventID: id });
+      /* Mark only after consent is granted, so a refresh before Accept does
+         not drop the queued event, and a refresh after Accept does not send
+         it twice. */
+      if (consentValue() === 'granted') {
+        markFired();
+      } else if (consentValue() !== 'denied') {
+        var started = Date.now();
+        var timer = setInterval(function () {
+          var v = consentValue();
+          if (v === 'granted') { markFired(); clearInterval(timer); }
+          else if (v === 'denied' || Date.now() - started > 30 * 60 * 1000) { clearInterval(timer); }
+        }, 200);
+      }
+    } catch (e) { /* tracking must never break the page */ }
+  }
+
+  function startDownload(id) {
+    var pdfUrl = '/api/kit?pid=' + encodeURIComponent(id) + '&f=pdf';
+    var htmlUrl = '/api/kit?pid=' + encodeURIComponent(id) + '&f=html';
     var btnPdf = document.getElementById('btn-pdf');
     var btnHtml = document.getElementById('btn-html');
     if (btnPdf) btnPdf.href = pdfUrl;
     if (btnHtml) btnHtml.href = htmlUrl;
-
     try {
-      var dlKey = 'hublytix_kit_autodl:' + paymentId;
+      var dlKey = 'hublytix_kit_autodl:' + id;
       if (window.sessionStorage.getItem(dlKey) !== '1') {
         window.sessionStorage.setItem(dlKey, '1');
         var frame = document.createElement('iframe');
@@ -290,11 +314,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     } catch (e) { /* auto-download must never break the page */ }
   }
 
-  var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
-  document.querySelectorAll('a.js-call').forEach(function(a){
-    a.href = CALL_URL;
-    a.removeAttribute('target');
-  });
+  if (!valid) return;
+
+  var checkUrl = '/api/kit?pid=' + encodeURIComponent(paymentId) + '&check=1';
+  fetch(checkUrl, { credentials: 'same-origin', cache: 'no-store' })
+    .then(function (res) {
+      return res.json().then(function (data) {
+        return { ok: res.ok, data: data };
+      }, function () {
+        return { ok: false, data: null };
+      });
+    })
+    .then(function (out) {
+      if (out.ok && out.data && out.data.ok === true) {
+        setState('verified');
+        startDownload(paymentId);
+        firePurchase(paymentId);
+      } else {
+        setState('verify-fail');
+      }
+    })
+    .catch(function () {
+      setState('verify-fail');
+    });
 })();
 </script>
 </body>
