@@ -460,18 +460,77 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 </div>
 <div class="buybar-space" aria-hidden="true"></div>
 
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 <script>
-/* All Buy buttons use this URL and open in the same tab. */
+/* Buy buttons open Razorpay Checkout on this page with a server-created
+   order, so the payment id comes back to /kit-thank-you and the kit unlocks
+   on its own. If Checkout cannot load, the button falls back to the
+   Razorpay payment page below (same tab). */
 var CHECKOUT_URL = 'https://rzp.io/rzp/DJ2ygHuA';
 var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
 (function(){
+  var busy = false;
+  var OID_KEY = 'hublytix_kit_oid';
+  function fallback() { window.location.href = CHECKOUT_URL; }
+  function setBusy(on) {
+    busy = on;
+    document.querySelectorAll('a.js-buy').forEach(function(a){
+      a.setAttribute('aria-busy', on ? 'true' : 'false');
+      a.style.opacity = on ? '0.7' : '';
+    });
+  }
+  function startCheckout() {
+    if (busy) return;
+    if (typeof window.fetch !== 'function') { fallback(); return; }
+    setBusy(true);
+    var done = false;
+    var timer = setTimeout(function(){ if (!done) { done = true; fallback(); } }, 10000);
+    fetch('/api/kit-order', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: '{}'
+    })
+      .then(function(res){ return res.json().then(function(d){ return res.ok ? d : null; }); })
+      .then(function(data){
+        if (done) return;
+        if (!data || !data.ok || !/^order_[A-Za-z0-9]+$/.test(data.order_id || '') || typeof window.Razorpay !== 'function') {
+          done = true; clearTimeout(timer); fallback(); return;
+        }
+        done = true; clearTimeout(timer);
+        try { window.localStorage.setItem(OID_KEY, JSON.stringify({ oid: data.order_id, t: Date.now() })); } catch (e) {}
+        var back = window.location.origin + '/kit-thank-you?oid=' + encodeURIComponent(data.order_id);
+        var rzp = new window.Razorpay({
+          key: data.key_id,
+          order_id: data.order_id,
+          amount: data.amount,
+          currency: data.currency,
+          name: 'Hublytix',
+          description: 'Meta Ads Fix Kit',
+          image: window.location.origin + '/assets/favicon-blue-512.png',
+          notes: { product: 'meta-ads-fix-kit' },
+          theme: { color: '#0057FF' },
+          callback_url: back,
+          redirect: true,
+          modal: { ondismiss: function(){ setBusy(false); } }
+        });
+        rzp.open();
+      })
+      .catch(function(){
+        if (done) return;
+        done = true; clearTimeout(timer); fallback();
+      });
+  }
   document.querySelectorAll('a.js-buy').forEach(function(a){
     a.href = CHECKOUT_URL;
     a.removeAttribute('target');
-    a.addEventListener('click', function(){
+    a.addEventListener('click', function(e){
       if (typeof fbq === 'function') {
         fbq('track', 'InitiateCheckout', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit'});
       }
+      e.preventDefault();
+      startCheckout();
     });
   });
   document.querySelectorAll('a.js-call').forEach(function(a){
