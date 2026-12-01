@@ -13,5 +13,6 @@
 const { createReturnHandler } = require('./_lib/kit');
 
 module.exports = createReturnHandler({
-  thankYouUrl: '/kit-thank-you'
+  thankYouUrl: '/kit-thank-you',
+  env: process.env
 });

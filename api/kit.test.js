@@ -8,6 +8,10 @@ const {
   paymentAllowed,
   createHandler,
   createReturnHandler,
+  createOrderHandler,
+  collectOrderId,
+  verifyCheckoutSignature,
+  resetOrderRateLimit,
   encryptKit,
   decryptKit,
   parseKitKey,
@@ -552,4 +556,146 @@ test('lookup form POST without JSON accept 303-redirects to thank-you with pid',
   }, res);
   assert.equal(res.statusCode, 303);
   assert.equal(res.headers.Location, '/kit-thank-you?pid=pay_Form9');
+});
+
+function routeFetch(routes) {
+  const calls = [];
+  const fn = async (url, init) => {
+    calls.push({ url, init });
+    for (const r of routes) {
+      if (r.match(url, init)) {
+        return { status: r.status, ok: r.status >= 200 && r.status < 300, json: async () => r.body };
+      }
+    }
+    return { status: 404, ok: false, json: async () => ({}) };
+  };
+  fn.calls = calls;
+  return fn;
+}
+
+const kitOrder = { id: 'order_Kit1', amount: 19900, currency: 'INR', status: 'paid', notes: { product: 'meta-ads-fix-kit' } };
+
+test('collectOrderId reads oid and razorpay_order_id and ignores junk', () => {
+  assert.equal(collectOrderId({ oid: 'order_Abc1' }, {}), 'order_Abc1');
+  assert.equal(collectOrderId({}, { razorpay_order_id: 'order_Body1' }), 'order_Body1');
+  assert.equal(collectOrderId({ oid: 'pay_Abc1' }, {}), '');
+  assert.equal(collectOrderId({ oid: 'order_<x>' }, {}), '');
+});
+
+test('verifyCheckoutSignature matches Razorpay HMAC and rejects tampering', () => {
+  const sig = crypto.createHmac('sha256', 'secret').update('order_A1|pay_B2').digest('hex');
+  assert.equal(verifyCheckoutSignature('order_A1', 'pay_B2', sig, 'secret'), true);
+  assert.equal(verifyCheckoutSignature('order_A1', 'pay_Other', sig, 'secret'), false);
+  assert.equal(verifyCheckoutSignature('order_A1', 'pay_B2', sig, 'wrong'), false);
+  assert.equal(verifyCheckoutSignature('order_A1', 'pay_B2', 'abc', 'secret'), false);
+});
+
+test('order handler creates a 199 INR kit order and returns only public fields', async () => {
+  resetOrderRateLimit();
+  const fetch = routeFetch([{ match: (u, i) => u === 'https://api.razorpay.com/v1/orders' && i.method === 'POST', status: 200, body: { id: 'order_New1', amount: 19900 } }]);
+  const handler = createOrderHandler({ fetch, env: baseEnv() });
+  const res = mockRes();
+  await handler({ method: 'POST', headers: {} }, res);
+  assert.equal(res.statusCode, 200);
+  const out = JSON.parse(res.body);
+  assert.deepEqual(out, { ok: true, order_id: 'order_New1', key_id: 'rzp_test_x', amount: 19900, currency: 'INR' });
+  assert.ok(!res.body.includes('secret'));
+  const sent = JSON.parse(fetch.calls[0].init.body);
+  assert.equal(sent.amount, 19900);
+  assert.equal(sent.currency, 'INR');
+  assert.equal(sent.notes.product, 'meta-ads-fix-kit');
+});
+
+test('order handler is POST only, needs env, and maps Razorpay errors to 502', async () => {
+  resetOrderRateLimit();
+  let res = mockRes();
+  await createOrderHandler({ fetch: routeFetch([]), env: baseEnv() })({ method: 'GET', headers: {} }, res);
+  assert.equal(res.statusCode, 405);
+  res = mockRes();
+  await createOrderHandler({ fetch: routeFetch([]), env: {} })({ method: 'POST', headers: {} }, res);
+  assert.equal(res.statusCode, 500);
+  res = mockRes();
+  await createOrderHandler({ fetch: routeFetch([{ match: () => true, status: 401, body: {} }]), env: baseEnv() })({ method: 'POST', headers: {} }, res);
+  assert.equal(res.statusCode, 502);
+});
+
+test('order handler is rate limited per IP', async () => {
+  resetOrderRateLimit();
+  const fetch = routeFetch([{ match: () => true, status: 200, body: { id: 'order_R1' } }]);
+  const handler = createOrderHandler({ fetch, env: baseEnv() });
+  let last;
+  for (let i = 0; i < 21; i++) {
+    last = mockRes();
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': '9.9.9.9' } }, last);
+  }
+  assert.equal(last.statusCode, 429);
+});
+
+test('oid check returns the captured kit payment on that order', async () => {
+  const fetch = routeFetch([
+    { match: (u) => u.endsWith('/orders/order_Kit1'), status: 200, body: kitOrder },
+    { match: (u) => u.endsWith('/orders/order_Kit1/payments'), status: 200, body: { items: [
+      paymentJson({ id: 'pay_Failed1', status: 'failed', order_id: 'order_Kit1', created_at: 2 }),
+      paymentJson({ id: 'pay_Paid1', order_id: 'order_Kit1', notes: { product: 'meta-ads-fix-kit' }, created_at: 1 })
+    ] } }
+  ]);
+  const handler = makeHandler({ fetch });
+  const res = mockRes();
+  await handler({ method: 'GET', query: { oid: 'order_Kit1', check: '1' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(JSON.parse(res.body), { ok: true, amount: 199, currency: 'INR', payment_id: 'pay_Paid1' });
+});
+
+test('oid check says pending when the order has no captured payment yet', async () => {
+  const fetch = routeFetch([
+    { match: (u) => u.endsWith('/orders/order_Kit1'), status: 200, body: { ...kitOrder, status: 'attempted' } },
+    { match: (u) => u.endsWith('/payments'), status: 200, body: { items: [paymentJson({ id: 'pay_Auth1', status: 'authorized' })] } }
+  ]);
+  const res = mockRes();
+  await makeHandler({ fetch })({ method: 'GET', query: { oid: 'order_Kit1', check: '1' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.deepEqual(JSON.parse(res.body), { ok: false, pending: true });
+});
+
+test('oid check rejects orders that are not the kit order', async () => {
+  const fetch = routeFetch([
+    { match: (u) => u.endsWith('/orders/order_Other1'), status: 200, body: { ...kitOrder, id: 'order_Other1', notes: {} } },
+    { match: (u) => u.endsWith('/payments'), status: 200, body: { items: [paymentJson()] } }
+  ]);
+  const res = mockRes();
+  await makeHandler({ fetch })({ method: 'GET', query: { oid: 'order_Other1', check: '1' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.equal(JSON.parse(res.body).ok, false);
+  assert.equal(fetch.calls.length, 1);
+});
+
+test('oid without check=1 never streams the file', async () => {
+  const fetch = routeFetch([]);
+  const res = mockRes();
+  await makeHandler({ fetch })({ method: 'GET', query: { oid: 'order_Kit1' } }, res);
+  assert.equal(res.statusCode, 403);
+  assert.equal(fetch.calls.length, 0);
+});
+
+test('return handler keeps pid when the checkout signature is valid', async () => {
+  const sig = crypto.createHmac('sha256', 'secret').update('order_K1|pay_K2').digest('hex');
+  const handler = createReturnHandler({ thankYouUrl: '/kit-thank-you', env: baseEnv() });
+  const res = mockRes();
+  await handler({ method: 'POST', query: { oid: 'order_K1' }, body: 'razorpay_payment_id=pay_K2&razorpay_order_id=order_K1&razorpay_signature=' + sig }, res);
+  assert.equal(res.statusCode, 303);
+  assert.equal(res.headers.Location, '/kit-thank-you?pid=pay_K2');
+});
+
+test('return handler drops a pid with a bad signature and falls back to the order', async () => {
+  const handler = createReturnHandler({ thankYouUrl: '/kit-thank-you', env: baseEnv() });
+  const res = mockRes();
+  await handler({ method: 'POST', query: { oid: 'order_K1' }, body: 'razorpay_payment_id=pay_K2&razorpay_order_id=order_K1&razorpay_signature=' + 'a'.repeat(64) }, res);
+  assert.equal(res.headers.Location, '/kit-thank-you?oid=order_K1');
+});
+
+test('return handler sends a failed checkout POST to the order poll', async () => {
+  const handler = createReturnHandler({ thankYouUrl: '/kit-thank-you', env: baseEnv() });
+  const res = mockRes();
+  await handler({ method: 'POST', query: { oid: 'order_K1' }, body: 'error%5Bcode%5D=BAD_REQUEST_ERROR' }, res);
+  assert.equal(res.headers.Location, '/kit-thank-you?oid=order_K1');
 });

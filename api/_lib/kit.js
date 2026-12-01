@@ -322,6 +322,11 @@ function createHandler(deps) {
     }
 
     const paymentId = collectPaymentId(query, body);
+    const orderId = paymentId ? '' : collectOrderId(query, {});
+    if (orderId && isCheckRequest(query)) {
+      await handleOrderCheck(res, { fetchFn: fetchFn, env: env, orderId: orderId });
+      return;
+    }
     const format = String((query.f || query.format || 'pdf')).toLowerCase() === 'html' ? 'html' : 'pdf';
     const checkOnly = isCheckRequest(query);
 
@@ -530,17 +535,210 @@ async function handleLookup(req, res, opts) {
   finish(200, { ok: true, payment_id: found.id }, found.id);
 }
 
+const ORDER_ID_RE = /^order_[A-Za-z0-9]+$/;
+const KIT_PRODUCT = 'meta-ads-fix-kit';
+
+function isOrderId(value) {
+  return typeof value === 'string' && ORDER_ID_RE.test(value) && value.length <= 80;
+}
+
+function collectOrderId(query, body) {
+  const src = Object.assign({}, body || {}, query || {});
+  const keys = ['oid', 'razorpay_order_id', 'order_id'];
+  for (let i = 0; i < keys.length; i++) {
+    const v = String(src[keys[i]] || '').trim();
+    if (isOrderId(v)) return v;
+  }
+  return '';
+}
+
+function razorpayAuth(env) {
+  const keyId = env && env.RAZORPAY_KEY_ID;
+  const keySecret = env && env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) return '';
+  return 'Basic ' + Buffer.from(keyId + ':' + keySecret).toString('base64');
+}
+
+/**
+ * Checkout signature for an order payment:
+ * HMAC-SHA256(order_id + "|" + payment_id, key_secret), hex.
+ */
+function verifyCheckoutSignature(orderId, paymentId, signature, secret) {
+  if (!isOrderId(orderId) || !isPayId(paymentId) || !secret) return false;
+  const sig = String(signature || '').trim().toLowerCase();
+  if (!/^[a-f0-9]{64}$/.test(sig)) return false;
+  const expected = crypto.createHmac('sha256', secret).update(orderId + '|' + paymentId).digest('hex');
+  try {
+    return crypto.timingSafeEqual(Buffer.from(expected, 'hex'), Buffer.from(sig, 'hex'));
+  } catch (e) {
+    return false;
+  }
+}
+
+function orderIsKit(order) {
+  return !!order && typeof order === 'object' &&
+    Number(order.amount) === EXPECTED_AMOUNT &&
+    String(order.currency) === EXPECTED_CURRENCY &&
+    !!order.notes && order.notes.product === KIT_PRODUCT;
+}
+
+/**
+ * GET /api/kit?oid=order_xxx&check=1
+ * The order is created by /api/kit-order for this kit only. Returns the
+ * captured 199 INR payment id on that order, so the thank-you page can
+ * unlock without the buyer typing anything. pending=true means the order
+ * exists but no captured payment is on it yet (the page keeps polling).
+ */
+async function handleOrderCheck(res, opts) {
+  const fetchFn = opts.fetchFn;
+  const orderId = opts.orderId;
+  function finish(status, payload) {
+    res.statusCode = status;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify(payload));
+  }
+  const auth = razorpayAuth(opts.env);
+  if (!auth) {
+    console.error('kit order check: Razorpay env vars are not set');
+    finish(500, { ok: false });
+    return;
+  }
+  const headers = { Authorization: auth, Accept: 'application/json' };
+  try {
+    const oRes = await fetchFn('https://api.razorpay.com/v1/orders/' + encodeURIComponent(orderId), { method: 'GET', headers: headers });
+    if (oRes.status === 404 || oRes.status === 400) { finish(403, { ok: false }); return; }
+    if (!oRes.ok) { console.error('kit order check: Razorpay API status', oRes.status); finish(502, { ok: false }); return; }
+    const order = await oRes.json();
+    if (!orderIsKit(order)) { finish(403, { ok: false }); return; }
+    const pRes = await fetchFn('https://api.razorpay.com/v1/orders/' + encodeURIComponent(orderId) + '/payments', { method: 'GET', headers: headers });
+    if (!pRes.ok) { console.error('kit order check: Razorpay API status', pRes.status); finish(502, { ok: false }); return; }
+    const data = await pRes.json();
+    const items = ((data && data.items) || []).filter(function (p) {
+      return paymentAllowed(p).ok && isPayId(p.id) && (!p.order_id || p.order_id === orderId);
+    });
+    items.sort(function (a, b) { return (b.created_at || 0) - (a.created_at || 0); });
+    if (items[0]) {
+      finish(200, { ok: true, amount: EXPECTED_AMOUNT / 100, currency: EXPECTED_CURRENCY, payment_id: items[0].id });
+      return;
+    }
+    finish(403, { ok: false, pending: order.status !== 'paid' });
+  } catch (err) {
+    console.error('kit order check: Razorpay request failed');
+    finish(502, { ok: false });
+  }
+}
+
+const ORDER_WINDOW_MS = 15 * 60 * 1000;
+const ORDER_MAX = 20;
+const orderHits = new Map();
+
+function orderRateLimited(ip) {
+  const now = Date.now();
+  const rec = orderHits.get(ip);
+  if (!rec || now - rec.start > ORDER_WINDOW_MS) {
+    orderHits.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  rec.count += 1;
+  return rec.count > ORDER_MAX;
+}
+
+function resetOrderRateLimit() {
+  orderHits.clear();
+}
+
+/**
+ * POST /api/kit-order -> {ok, order_id, key_id, amount, currency}
+ * Creates a 199 INR Razorpay Order for the kit, used by checkout.js on the
+ * sales page. key_id is the public key; the secret never leaves the server.
+ */
+function createOrderHandler(deps) {
+  const fetchFn = deps.fetch;
+  const env = deps.env || {};
+  return async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    if (!req || req.method !== 'POST') {
+      res.statusCode = 405;
+      res.setHeader('Allow', 'POST');
+      res.end(JSON.stringify({ ok: false }));
+      return;
+    }
+    if (orderRateLimited(clientIp(req))) {
+      res.statusCode = 429;
+      res.end(JSON.stringify({ ok: false }));
+      return;
+    }
+    const auth = razorpayAuth(env);
+    if (!auth) {
+      console.error('kit order: Razorpay env vars are not set');
+      res.statusCode = 500;
+      res.end(JSON.stringify({ ok: false }));
+      return;
+    }
+    try {
+      const rzpRes = await fetchFn('https://api.razorpay.com/v1/orders', {
+        method: 'POST',
+        headers: { Authorization: auth, Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          amount: EXPECTED_AMOUNT,
+          currency: EXPECTED_CURRENCY,
+          receipt: 'kit_' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
+          payment_capture: 1,
+          notes: { product: KIT_PRODUCT }
+        })
+      });
+      if (!rzpRes.ok) {
+        console.error('kit order: Razorpay API status', rzpRes.status);
+        res.statusCode = 502;
+        res.end(JSON.stringify({ ok: false }));
+        return;
+      }
+      const order = await rzpRes.json();
+      if (!order || !isOrderId(order.id)) {
+        res.statusCode = 502;
+        res.end(JSON.stringify({ ok: false }));
+        return;
+      }
+      res.statusCode = 200;
+      res.end(JSON.stringify({
+        ok: true,
+        order_id: order.id,
+        key_id: env.RAZORPAY_KEY_ID,
+        amount: EXPECTED_AMOUNT,
+        currency: EXPECTED_CURRENCY
+      }));
+    } catch (err) {
+      console.error('kit order: Razorpay request failed');
+      res.statusCode = 502;
+      res.end(JSON.stringify({ ok: false }));
+    }
+  };
+}
+
 function createReturnHandler(deps) {
   const thankYouUrl = (deps && deps.thankYouUrl) || '/kit-thank-you';
+  const env = (deps && deps.env) || {};
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex');
     const query = (req && req.query) || {};
     const body = parseBody(req);
-    const paymentId = collectPaymentId(query, body);
-    const location = paymentId
-      ? thankYouUrl + '?pid=' + encodeURIComponent(paymentId)
-      : thankYouUrl;
+    let paymentId = collectPaymentId(query, body);
+    const orderId = collectOrderId(query, body);
+    const src = Object.assign({}, body, query);
+    const signature = src.razorpay_signature;
+    // Checkout POSTs order id + payment id + signature. When we can check
+    // the signature and it is wrong, drop the pid. /api/kit re-verifies
+    // every pid with Razorpay anyway.
+    if (paymentId && orderId && signature && env.RAZORPAY_KEY_SECRET &&
+        !verifyCheckoutSignature(orderId, paymentId, signature, env.RAZORPAY_KEY_SECRET)) {
+      paymentId = '';
+    }
+    let location = thankYouUrl;
+    if (paymentId) location = thankYouUrl + '?pid=' + encodeURIComponent(paymentId);
+    else if (orderId) location = thankYouUrl + '?oid=' + encodeURIComponent(orderId);
     res.statusCode = 303;
     res.setHeader('Location', location);
     res.end();
@@ -567,6 +765,13 @@ module.exports = {
   applyAuditUrl,
   createHandler,
   createReturnHandler,
+  createOrderHandler,
+  collectOrderId,
+  isOrderId,
+  verifyCheckoutSignature,
+  orderIsKit,
+  resetOrderRateLimit,
+  KIT_PRODUCT,
   normalizeEmail,
   normalizePhone,
   phonesMatch,

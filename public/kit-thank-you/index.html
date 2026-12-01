@@ -19,7 +19,14 @@
       if (!paymentId && /^pay_[A-Za-z0-9]+$/.test(hash)) paymentId = hash;
     }
     var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
-    document.documentElement.classList.add(valid ? 'checking' : 'no-pid-state');
+    var hasOrder = /^order_[A-Za-z0-9]+$/.test(new URLSearchParams(window.location.search).get('oid') || '');
+    if (!hasOrder) {
+      try {
+        var saved = JSON.parse(window.localStorage.getItem('hublytix_kit_oid') || 'null');
+        hasOrder = !!(saved && /^order_[A-Za-z0-9]+$/.test(saved.oid || '') && Date.now() - Number(saved.t || 0) < 6 * 60 * 60 * 1000);
+      } catch (e) {}
+    }
+    document.documentElement.classList.add(valid || hasOrder ? 'checking' : 'no-pid-state');
   } catch (e) {
     document.documentElement.classList.add('no-pid-state');
   }
@@ -348,7 +355,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     }
   }
 
-  function verifyAndUnlock(id) {
+  function verifyAndUnlock(id, tries) {
+    tries = tries || 0;
     var checkUrl = '/api/kit?pid=' + encodeURIComponent(id) + '&check=1';
     return fetch(checkUrl, { credentials: 'same-origin', cache: 'no-store' })
       .then(function (res) {
@@ -364,6 +372,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
           setState('verified');
           firePurchase(id);
           return true;
+        }
+        /* A payment can take a few seconds to move from authorized to captured. */
+        if (tries < 5) {
+          return new Promise(function (r) { setTimeout(r, 3000); }).then(function () {
+            return verifyAndUnlock(id, tries + 1);
+          });
         }
         setState('verify-fail');
         return false;
@@ -426,8 +440,50 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     });
   }
 
-  if (!valid) return;
-  verifyAndUnlock(paymentId);
+  function readOrderId() {
+    var q = (new URLSearchParams(window.location.search).get('oid') || '').trim();
+    if (/^order_[A-Za-z0-9]+$/.test(q) && q.length <= 80) return q;
+    try {
+      var saved = JSON.parse(window.localStorage.getItem('hublytix_kit_oid') || 'null');
+      if (saved && /^order_[A-Za-z0-9]+$/.test(saved.oid || '') && saved.oid.length <= 80 &&
+          Date.now() - Number(saved.t || 0) < 6 * 60 * 60 * 1000) return saved.oid;
+    } catch (e) {}
+    return '';
+  }
+
+  /* No pid in the URL: look up the order this browser opened at checkout
+     and unlock as soon as Razorpay shows a captured payment on it. */
+  function unlockFromOrder(oid) {
+    var started = Date.now();
+    function poll() {
+      return fetch('/api/kit?oid=' + encodeURIComponent(oid) + '&check=1', { credentials: 'same-origin', cache: 'no-store' })
+        .then(function (res) {
+          return res.json().then(function (d) { return { ok: res.ok, data: d }; }, function () { return { ok: false, data: null }; });
+        }, function () { return { ok: false, data: { pending: true } }; })
+        .then(function (out) {
+          var id = out.data && out.data.payment_id;
+          if (out.ok && out.data && out.data.ok === true && isPayId(id)) {
+            try { history.replaceState(null, '', '/kit-thank-you?pid=' + encodeURIComponent(id)); } catch (e) {}
+            return verifyAndUnlock(id);
+          }
+          var keepTrying = out.data && out.data.pending === true;
+          if (keepTrying && Date.now() - started < 60000) {
+            return new Promise(function (r) { setTimeout(r, 3000); }).then(poll);
+          }
+          setState('no-pid-state');
+          return false;
+        });
+    }
+    setState('checking');
+    return poll();
+  }
+
+  if (valid) {
+    verifyAndUnlock(paymentId);
+    return;
+  }
+  var orderId = readOrderId();
+  if (orderId) unlockFromOrder(orderId);
 })();
 </script>
 </body>
