@@ -16,6 +16,113 @@ function isCheckRequest(query) {
   return v === '1' || v === 'true' || v === 'yes';
 }
 
+function isTruthyFlag(value) {
+  const v = String(value == null ? '' : value).toLowerCase();
+  return v === '1' || v === 'true' || v === 'yes';
+}
+
+function isLookupRequest(query, body, method) {
+  if (String(method || 'GET').toUpperCase() !== 'POST') return false;
+  const src = Object.assign({}, query || {}, body || {});
+  return isTruthyFlag(src.lookup) || isTruthyFlag(src.find);
+}
+
+function normalizeEmail(value) {
+  return String(value || '').trim().toLowerCase();
+}
+
+function normalizePhone(value) {
+  let digits = String(value || '').replace(/\D/g, '');
+  if (digits.indexOf('00') === 0) digits = digits.slice(2);
+  if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+  if (digits.length === 11 && digits.indexOf('0') === 0) digits = digits.slice(1);
+  return digits;
+}
+
+function phonesMatch(a, b) {
+  const x = normalizePhone(a);
+  const y = normalizePhone(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const nx = x.length >= 10 ? x.slice(-10) : x;
+  const ny = y.length >= 10 ? y.slice(-10) : y;
+  return nx.length === 10 && nx === ny;
+}
+
+function collectLookupContacts(query, body) {
+  const src = Object.assign({}, query || {}, body || {});
+  const email = normalizeEmail(src.email || src.contact_email || '');
+  let phone = String(src.phone || src.contact || '');
+  const combined = String(src.contact_value || src.q || src.query || '').trim();
+  if (!email && !phone && combined) {
+    if (combined.indexOf('@') !== -1) return { email: normalizeEmail(combined), phone: '' };
+    return { email: '', phone: combined };
+  }
+  return { email: email, phone: phone };
+}
+
+function paymentContactValues(payment) {
+  const emails = [];
+  const phones = [];
+  function addEmail(v) { const e = normalizeEmail(v); if (e) emails.push(e); }
+  function addPhone(v) { if (v) phones.push(v); }
+  if (!payment || typeof payment !== 'object') return { emails: emails, phones: phones };
+  addEmail(payment.email);
+  addPhone(payment.contact);
+  const notes = payment.notes;
+  if (notes && typeof notes === 'object') {
+    addEmail(notes.email);
+    addEmail(notes.contact_email);
+    addPhone(notes.phone);
+    addPhone(notes.contact);
+  }
+  return { emails: emails, phones: phones };
+}
+
+function paymentMatchesLookup(payment, email, phone) {
+  if (!paymentAllowed(payment).ok) return false;
+  const pages = collectPageIds(payment);
+  if (pages.length && pages.indexOf(EXPECTED_PAGE_ID) === -1) return false;
+  const contacts = paymentContactValues(payment);
+  if (email) {
+    const want = normalizeEmail(email);
+    if (contacts.emails.some(function (e) { return e === want; })) return true;
+  }
+  if (phone) {
+    if (contacts.phones.some(function (p) { return phonesMatch(p, phone); })) return true;
+  }
+  return false;
+}
+
+const LOOKUP_WINDOW_MS = 15 * 60 * 1000;
+const LOOKUP_MAX = 8;
+const lookupHits = new Map();
+
+function clientIp(req) {
+  const headers = (req && req.headers) || {};
+  function hdr(name) {
+    return headers[name] || headers[name.toLowerCase()] || '';
+  }
+  const xff = String(hdr('x-forwarded-for') || hdr('X-Forwarded-For') || '');
+  const ip = (xff.split(',')[0] || '').trim() || String(hdr('x-real-ip') || hdr('X-Real-Ip') || '').trim();
+  return ip || 'unknown';
+}
+
+function lookupRateLimited(ip) {
+  const now = Date.now();
+  const rec = lookupHits.get(ip);
+  if (!rec || now - rec.start > LOOKUP_WINDOW_MS) {
+    lookupHits.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  rec.count += 1;
+  return rec.count > LOOKUP_MAX;
+}
+
+function resetLookupRateLimit() {
+  lookupHits.clear();
+}
+
 /**
  * Razorpay Payment Pages can redirect after payment, but official Page Settings
  * docs only say "Redirect to your website" and do not list query names.
@@ -208,6 +315,12 @@ function createHandler(deps) {
 
     const query = req.query || {};
     const body = parseBody(req);
+
+    if (isLookupRequest(query, body, req.method)) {
+      await handleLookup(req, res, { fetchFn: fetchFn, env: env, query: query, body: body });
+      return;
+    }
+
     const paymentId = collectPaymentId(query, body);
     const format = String((query.f || query.format || 'pdf')).toLowerCase() === 'html' ? 'html' : 'pdf';
     const checkOnly = isCheckRequest(query);
@@ -328,13 +441,109 @@ a{color:#0057FF}</style></head><body><div class="box">
       }
       res.statusCode = 200;
       res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', 'attachment; filename="Hublytix-Meta-Ads-Fix-Kit.pdf"');
+      res.setHeader('Content-Disposition', 'inline; filename="Hublytix-Meta-Ads-Fix-Kit.pdf"');
       res.setHeader('Content-Length', String(data.length));
       res.end(data);
     } catch (err) {
       console.error('kit download: could not serve file');
       deny(500);
     }
+  };
+}
+
+async function handleLookup(req, res, opts) {
+  const fetchFn = opts.fetchFn;
+  const env = opts.env || {};
+  const contacts = collectLookupContacts(opts.query, opts.body);
+  const email = contacts.email;
+  const phone = contacts.phone;
+  const headers = (req && req.headers) || {};
+  const accept = String(headers.accept || headers.Accept || '');
+  const contentType = String(headers['content-type'] || headers['Content-Type'] || '');
+  const wantsJson = /application\/json/i.test(accept) || /application\/json/i.test(contentType);
+
+  function finish(status, payload, pid) {
+    if (!wantsJson && pid) {
+      res.statusCode = 303;
+      res.setHeader('Location', '/kit-thank-you?pid=' + encodeURIComponent(pid));
+      res.end();
+      return;
+    }
+    res.statusCode = status;
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.end(JSON.stringify(payload));
+  }
+
+  if (!email && !normalizePhone(phone)) {
+    finish(403, { ok: false });
+    return;
+  }
+
+  const ip = clientIp(req);
+  if (lookupRateLimited(ip)) {
+    finish(429, { ok: false });
+    return;
+  }
+
+  const keyId = env.RAZORPAY_KEY_ID;
+  const keySecret = env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) {
+    console.error('kit lookup: Razorpay env vars are not set');
+    finish(500, { ok: false });
+    return;
+  }
+
+  const from = Math.floor(Date.now() / 1000) - 48 * 60 * 60;
+  let items = [];
+  try {
+    const auth = Buffer.from(keyId + ':' + keySecret).toString('base64');
+    const rzpRes = await fetchFn(
+      'https://api.razorpay.com/v1/payments?count=100&from=' + encodeURIComponent(String(from)),
+      {
+        method: 'GET',
+        headers: {
+          Authorization: 'Basic ' + auth,
+          Accept: 'application/json'
+        }
+      }
+    );
+    if (!rzpRes.ok) {
+      console.error('kit lookup: Razorpay API status', rzpRes.status);
+      finish(502, { ok: false });
+      return;
+    }
+    const data = await rzpRes.json();
+    items = (data && data.items) || [];
+  } catch (err) {
+    console.error('kit lookup: Razorpay request failed');
+    finish(502, { ok: false });
+    return;
+  }
+
+  const matches = items.filter(function (p) { return paymentMatchesLookup(p, email, phone); });
+  matches.sort(function (a, b) { return (b.created_at || 0) - (a.created_at || 0); });
+  const found = matches[0];
+  if (!found || !isPayId(found.id)) {
+    finish(403, { ok: false });
+    return;
+  }
+  finish(200, { ok: true, payment_id: found.id }, found.id);
+}
+
+function createReturnHandler(deps) {
+  const thankYouUrl = (deps && deps.thankYouUrl) || '/kit-thank-you';
+  return async function handler(req, res) {
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('X-Robots-Tag', 'noindex');
+    const query = (req && req.query) || {};
+    const body = parseBody(req);
+    const paymentId = collectPaymentId(query, body);
+    const location = paymentId
+      ? thankYouUrl + '?pid=' + encodeURIComponent(paymentId)
+      : thankYouUrl;
+    res.statusCode = 303;
+    res.setHeader('Location', location);
+    res.end();
   };
 }
 
@@ -345,6 +554,7 @@ module.exports = {
   DEFAULT_AUDIT_URL,
   isPayId,
   isCheckRequest,
+  isLookupRequest,
   collectPaymentId,
   collectPageIds,
   paymentAllowed,
@@ -355,5 +565,14 @@ module.exports = {
   decryptKit,
   resolveAuditUrl,
   applyAuditUrl,
-  createHandler
+  createHandler,
+  createReturnHandler,
+  normalizeEmail,
+  normalizePhone,
+  phonesMatch,
+  paymentMatchesLookup,
+  paymentContactValues,
+  collectLookupContacts,
+  resetLookupRateLimit,
+  LOOKUP_MAX
 };

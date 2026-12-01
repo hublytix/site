@@ -18,5 +18,14 @@
     "api/kit.js": {
       "includeFiles": "private/kit/**"
     }
-  }
+  },
+  "routes": [
+    {
+      "src": "/kit-thank-you",
+      "methods": [
+        "POST"
+      ],
+      "dest": "/api/kit-return"
+    }
+  ]
 }

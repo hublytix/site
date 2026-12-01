@@ -3,6 +3,7 @@
 /**
  * GET /api/kit?pid=pay_xxx&f=pdf|html
  * GET /api/kit?pid=pay_xxx&check=1  -> JSON {ok, amount, currency, payment_id}
+ * POST /api/kit  lookup=1 + email or phone -> JSON {ok, payment_id} or 303 to thank-you
  *
  * Also accepts razorpay_payment_id or payment_id (query or POST body).
  * Official Payment Pages docs do not list redirect query names; Checkout

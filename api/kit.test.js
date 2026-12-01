@@ -7,13 +7,21 @@ const {
   collectPaymentId,
   paymentAllowed,
   createHandler,
+  createReturnHandler,
   encryptKit,
   decryptKit,
   parseKitKey,
   applyAuditUrl,
   resolveAuditUrl,
   DEFAULT_AUDIT_URL,
-  EXPECTED_PAGE_ID
+  EXPECTED_PAGE_ID,
+  normalizeEmail,
+  normalizePhone,
+  phonesMatch,
+  paymentMatchesLookup,
+  isLookupRequest,
+  resetLookupRateLimit,
+  LOOKUP_MAX
 } = require('./_lib/kit');
 
 test('collectPaymentId reads pid, razorpay_payment_id and payment_id', () => {
@@ -154,7 +162,7 @@ test('handler streams PDF for a captured payment', async () => {
   await handler({ method: 'GET', query: { pid: 'pay_TestPay1', f: 'pdf' } }, res);
   assert.equal(res.statusCode, 200);
   assert.equal(res.headers['Content-Type'], 'application/pdf');
-  assert.equal(res.headers['Content-Disposition'], 'attachment; filename="Hublytix-Meta-Ads-Fix-Kit.pdf"');
+  assert.equal(res.headers['Content-Disposition'], 'inline; filename="Hublytix-Meta-Ads-Fix-Kit.pdf"');
   assert.equal(String(res.body).startsWith('%PDF') || Buffer.from(res.body).toString().startsWith('%PDF'), true);
 });
 
@@ -379,4 +387,169 @@ test('check=1 with missing Razorpay env returns JSON, not the HTML deny page', a
   assert.equal(res.statusCode, 500);
   assert.match(res.headers['Content-Type'], /application\/json/);
   assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+});
+
+test('normalizeEmail and phonesMatch cover +91 and case', () => {
+  assert.equal(normalizeEmail('  A@B.Com '), 'a@b.com');
+  assert.equal(normalizePhone('+91 95662 25659'), '9566225659');
+  assert.equal(normalizePhone('09566225659'), '9566225659');
+  assert.equal(normalizePhone('00919566225659'), '9566225659');
+  assert.equal(phonesMatch('+919566225659', '9566225659'), true);
+  assert.equal(phonesMatch('9566225659', '8888888888'), false);
+});
+
+test('isLookupRequest is POST-only', () => {
+  assert.equal(isLookupRequest({ lookup: '1' }, {}, 'GET'), false);
+  assert.equal(isLookupRequest({ lookup: '1' }, {}, 'POST'), true);
+  assert.equal(isLookupRequest({}, { lookup: '1', email: 'a@b.com' }, 'POST'), true);
+});
+
+test('paymentMatchesLookup accepts captured 199 INR with matching email even without a page id', () => {
+  const payment = {
+    id: 'pay_Look1',
+    status: 'captured',
+    amount: 19900,
+    currency: 'INR',
+    notes: { email: 'Buyer@Example.com' }
+  };
+  assert.equal(paymentMatchesLookup(payment, 'buyer@example.com', ''), true);
+  assert.equal(paymentMatchesLookup(payment, 'other@example.com', ''), false);
+});
+
+test('paymentMatchesLookup rejects the wrong amount and a different payment page', () => {
+  assert.equal(paymentMatchesLookup({
+    status: 'captured', amount: 24900, currency: 'INR', notes: { email: 'a@b.com' }
+  }, 'a@b.com', ''), false);
+  assert.equal(paymentMatchesLookup({
+    status: 'captured', amount: 19900, currency: 'INR',
+    notes: { email: 'a@b.com', payment_page_id: 'pl_OtherPageId123' }
+  }, 'a@b.com', ''), false);
+});
+
+function lookupHandler(opts) {
+  return makeHandler(opts);
+}
+
+test('lookup returns only ok and payment_id for a matching email', async () => {
+  resetLookupRateLimit();
+  const items = [
+    paymentJson({ id: 'pay_OldNo', status: 'failed', notes: { email: 'buyer@example.com' } }),
+    paymentJson({ id: 'pay_Match9', status: 'captured', amount: 19900, currency: 'INR', created_at: 200, notes: { email: 'Buyer@Example.com' } }),
+    paymentJson({ id: 'pay_Other', status: 'captured', amount: 19900, currency: 'INR', created_at: 300, notes: { email: 'someone.else@example.com' } })
+  ];
+  const handler = lookupHandler({
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items }) })
+  });
+  const res = mockRes();
+  await handler({
+    method: 'POST',
+    query: {},
+    headers: { accept: 'application/json', 'content-type': 'application/json' },
+    body: JSON.stringify({ lookup: '1', email: 'buyer@example.com' })
+  }, res);
+  assert.equal(res.statusCode, 200);
+  const body = JSON.parse(String(res.body));
+  assert.deepEqual(body, { ok: true, payment_id: 'pay_Match9' });
+  assert.equal(Object.keys(body).join(','), 'ok,payment_id');
+});
+
+test('lookup matches a +91 phone against notes.phone', async () => {
+  resetLookupRateLimit();
+  const items = [
+    paymentJson({
+      id: 'pay_Phone1',
+      status: 'captured',
+      created_at: 1,
+      notes: { phone: '9566225659' }
+    })
+  ];
+  const handler = lookupHandler({
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items }) })
+  });
+  const res = mockRes();
+  await handler({
+    method: 'POST',
+    query: { lookup: '1' },
+    headers: { accept: 'application/json', 'content-type': 'application/json' },
+    body: JSON.stringify({ phone: '+91 95662 25659' })
+  }, res);
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: true, payment_id: 'pay_Phone1' });
+});
+
+test('lookup returns generic failure for an unknown email and does not leak', async () => {
+  resetLookupRateLimit();
+  const items = [
+    paymentJson({ id: 'pay_Secret', status: 'captured', notes: { email: 'real@example.com' } })
+  ];
+  const handler = lookupHandler({
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items }) })
+  });
+  const res = mockRes();
+  await handler({
+    method: 'POST',
+    query: {},
+    headers: { accept: 'application/json', 'content-type': 'application/json' },
+    body: JSON.stringify({ lookup: '1', email: 'wrong@example.com' })
+  }, res);
+  assert.equal(res.statusCode, 403);
+  assert.deepEqual(JSON.parse(String(res.body)), { ok: false });
+  assert.equal(String(res.body).includes('real@example.com'), false);
+  assert.equal(String(res.body).includes('pay_Secret'), false);
+});
+
+test('lookup is rate limited per IP', async () => {
+  resetLookupRateLimit();
+  const handler = lookupHandler({
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items: [] }) })
+  });
+  let last = mockRes();
+  for (let i = 0; i < LOOKUP_MAX + 1; i++) {
+    last = mockRes();
+    await handler({
+      method: 'POST',
+      query: {},
+      headers: { accept: 'application/json', 'content-type': 'application/json', 'x-forwarded-for': '203.0.113.9' },
+      body: JSON.stringify({ lookup: '1', email: 'nobody@example.com' })
+    }, last);
+  }
+  assert.equal(last.statusCode, 429);
+  assert.deepEqual(JSON.parse(String(last.body)), { ok: false });
+});
+
+test('createReturnHandler 303-redirects a POST razorpay_payment_id to the thank-you query', async () => {
+  const handler = createReturnHandler({ thankYouUrl: '/kit-thank-you' });
+  const res = mockRes();
+  await handler({
+    method: 'POST',
+    query: {},
+    body: 'razorpay_payment_id=pay_FromRzp&razorpay_order_id=order_1&razorpay_signature=abc'
+  }, res);
+  assert.equal(res.statusCode, 303);
+  assert.equal(res.headers.Location, '/kit-thank-you?pid=pay_FromRzp');
+});
+
+test('createReturnHandler 303-redirects a POST without an id to the thank-you page', async () => {
+  const handler = createReturnHandler({ thankYouUrl: '/kit-thank-you' });
+  const res = mockRes();
+  await handler({ method: 'POST', query: {}, body: 'foo=bar' }, res);
+  assert.equal(res.statusCode, 303);
+  assert.equal(res.headers.Location, '/kit-thank-you');
+});
+
+test('lookup form POST without JSON accept 303-redirects to thank-you with pid', async () => {
+  resetLookupRateLimit();
+  const items = [paymentJson({ id: 'pay_Form9', notes: { email: 'form@example.com' } })];
+  const handler = lookupHandler({
+    fetch: async () => ({ status: 200, ok: true, json: async () => ({ items }) })
+  });
+  const res = mockRes();
+  await handler({
+    method: 'POST',
+    query: {},
+    headers: { accept: 'text/html', 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'lookup=1&email=form%40example.com'
+  }, res);
+  assert.equal(res.statusCode, 303);
+  assert.equal(res.headers.Location, '/kit-thank-you?pid=pay_Form9');
 });
