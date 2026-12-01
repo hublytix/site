@@ -247,14 +247,14 @@ test('handler decrypts the PDF for a captured payment', async () => {
   assert.equal(Buffer.from(res.body).toString(), '%PDF-fake');
 });
 
-test('handler decrypts HTML and replaces AUDIT_URL with mailto by default', async () => {
+test('handler decrypts HTML and replaces AUDIT_URL with the ₹249 call by default', async () => {
   const handler = makeHandler({ fetch: mockFetch(200, paymentJson()) });
   const res = mockRes();
   await handler({ method: 'GET', query: { razorpay_payment_id: 'pay_TestPay1', f: 'html' } }, res);
   assert.equal(res.statusCode, 200);
   const body = String(res.body);
   assert.match(body, /mobile/);
-  assert.match(body, /mailto:hello@hublytix\.ai\?subject=Meta%20Ad%20Account%20Audit/);
+  assert.match(body, /href="https:\/\/rzp\.io\/rzp\/lCbVSYV"/);
   assert.equal(body.includes('href="AUDIT_URL"'), false);
 });
 
@@ -291,7 +291,8 @@ test('handler 500 when KIT_KEY cannot decrypt the file', async () => {
   assert.match(String(res.body), /could not confirm this payment/i);
 });
 
-test('resolveAuditUrl falls back to mailto', () => {
+test('resolveAuditUrl falls back to the ₹249 call URL', () => {
+  assert.equal(DEFAULT_AUDIT_URL, 'https://rzp.io/rzp/lCbVSYV');
   assert.equal(resolveAuditUrl({}), DEFAULT_AUDIT_URL);
   assert.equal(resolveAuditUrl({ AUDIT_URL: 'AUDIT_URL_PLACEHOLDER' }), DEFAULT_AUDIT_URL);
   assert.equal(resolveAuditUrl({ AUDIT_URL: 'https://pay.example/audit' }), 'https://pay.example/audit');

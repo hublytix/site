@@ -231,11 +231,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </div>
 
-    <aside class="upsell" aria-label="Meta Ad Account Audit">
+    <aside class="upsell" aria-label="₹249 founding call">
       <span class="mono">Optional next step</span>
       <h2>Want me to look at your ad account?</h2>
-      <p class="lead">Book a ₹999 Meta Ad Account Audit. I review your account, pixel, campaigns, creatives and landing page. You get a written fix list, plus a call.</p>
-      <a class="btn btn-ghost js-audit" href="mailto:hello@hublytix.ai?subject=Meta%20Ad%20Account%20Audit">Book a ₹999 audit</a>
+      <p class="lead">Book a ₹249 founding call. We talk through your ads, catalog, support and retention. You leave with a 1-page plan with three ranked quick wins, within 24 hours.</p>
+      <a class="btn btn-ghost js-call" href="https://rzp.io/rzp/lCbVSYV">Book a ₹249 founding call</a>
     </aside>
   </div>
 </main>
@@ -260,7 +260,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 </footer>
 
 <script>
-var AUDIT_URL = 'AUDIT_URL_PLACEHOLDER';
 (function(){
   var params = new URLSearchParams(window.location.search);
   var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
@@ -291,14 +290,10 @@ var AUDIT_URL = 'AUDIT_URL_PLACEHOLDER';
     } catch (e) { /* auto-download must never break the page */ }
   }
 
-  var auditHref = (AUDIT_URL && AUDIT_URL !== 'AUDIT_URL_PLACEHOLDER')
-    ? AUDIT_URL
-    : 'mailto:hello@hublytix.ai?subject=Meta%20Ad%20Account%20Audit';
-  document.querySelectorAll('a.js-audit').forEach(function(a){
-    a.href = auditHref;
-    if (AUDIT_URL && AUDIT_URL !== 'AUDIT_URL_PLACEHOLDER') {
-      a.removeAttribute('target');
-    }
+  var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
+  document.querySelectorAll('a.js-call').forEach(function(a){
+    a.href = CALL_URL;
+    a.removeAttribute('target');
   });
 })();
 </script>

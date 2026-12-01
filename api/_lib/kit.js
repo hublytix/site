@@ -131,7 +131,7 @@ const ENC_MAGIC = Buffer.from('HXK1');
 const IV_LENGTH = 12;
 const TAG_LENGTH = 16;
 const KEY_LENGTH = 32;
-const DEFAULT_AUDIT_URL = 'mailto:hello@hublytix.ai?subject=Meta%20Ad%20Account%20Audit';
+const DEFAULT_AUDIT_URL = 'https://rzp.io/rzp/lCbVSYV';
 
 /**
  * Encrypted kit format (binary):

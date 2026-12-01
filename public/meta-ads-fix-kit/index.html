@@ -344,7 +344,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <li class="step"><span class="num">Section 08</span><h3>Landing page and offer</h3><p>A checklist to fix the page and the offer your ads send people to.</p></li>
       <li class="step"><span class="num">Section 09</span><h3>Daily and weekly routine</h3><p>10 minutes a day and 30 minutes a week to stay in control.</p></li>
       <li class="step"><span class="num">Section 10</span><h3>Fill-in templates</h3><p>An ad test tracker, a weekly report, and a creative brief.</p></li>
-      <li class="step"><span class="num">Section 11</span><h3>Next step: the ₹999 audit</h3><p>What you get if you want me to review the account with you.</p></li>
+      <li class="step"><span class="num">Section 11</span><h3>Next step: the ₹249 founding call</h3><p>A 30-minute call about your ads, and a 1-page plan with three ranked quick wins.</p></li>
     </ol>
   </div>
 </section>
@@ -391,9 +391,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     <div class="sec-head upsell">
       <span class="mono">Optional next step</span>
       <h2>Want me to look at your ad account?</h2>
-      <p class="lead">After you work through the kit, you can book a ₹999 Meta Ad Account Audit. I review your account, pixel, campaigns, creatives and landing page. You get a written fix list, plus a call.</p>
+      <p class="lead">After you work through the kit, you can book a ₹249 founding call. We talk through your ads, catalog, support and retention. You leave with a 1-page plan with three ranked quick wins, within 24 hours.</p>
       <div class="cta-row">
-        <a class="btn btn-ghost js-audit" href="mailto:hello@hublytix.ai?subject=Meta%20Ad%20Account%20Audit">Book a ₹999 audit</a>
+        <a class="btn btn-ghost js-call" href="https://rzp.io/rzp/lCbVSYV">Book a ₹249 founding call</a>
       </div>
     </div>
   </div>
@@ -463,7 +463,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 <script>
 /* All Buy buttons use this URL and open in the same tab. */
 var CHECKOUT_URL = 'https://rzp.io/rzp/DJ2ygHuA';
-var AUDIT_URL = 'AUDIT_URL_PLACEHOLDER';
+var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
 (function(){
   document.querySelectorAll('a.js-buy').forEach(function(a){
     a.href = CHECKOUT_URL;
@@ -474,14 +474,9 @@ var AUDIT_URL = 'AUDIT_URL_PLACEHOLDER';
       }
     });
   });
-  var auditHref = (AUDIT_URL && AUDIT_URL !== 'AUDIT_URL_PLACEHOLDER')
-    ? AUDIT_URL
-    : 'mailto:hello@hublytix.ai?subject=Meta%20Ad%20Account%20Audit';
-  document.querySelectorAll('a.js-audit').forEach(function(a){
-    a.href = auditHref;
-    if (AUDIT_URL && AUDIT_URL !== 'AUDIT_URL_PLACEHOLDER') {
-      a.removeAttribute('target');
-    }
+  document.querySelectorAll('a.js-call').forEach(function(a){
+    a.href = CALL_URL;
+    a.removeAttribute('target');
   });
 })();
 </script>
