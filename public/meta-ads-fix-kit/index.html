@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<!-- ═══ CONSENT MODE FIRST, AND IT MUST RUN BEFORE gtag.js LOADS ═══
+     Everything denied by default, so a visitor who has not answered the
+     banner is still measured, cookielessly, with no identifier written and
+     no cross-site profile built. A default that arrives after gtag.js has
+     already initialised is a default that never applied.
+     /consent.js lifts this when they accept, and is the only thing that ever
+     loads Factors.ai. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});
+  gtag('set','url_passthrough',true);
+</script>
+
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-16PXYCNETK"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-16PXYCNETK');
+</script>
+
+<!-- Meta Pixel. Consent starts revoked, matching the Google default
+     above; /consent.js grants it on Accept. No events are sent until then. -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('consent', 'revoke');
+  fbq('init', '1903002924464029');
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1903002924464029&ev=PageView&noscript=1"
+/></noscript>
+
+<!-- Cookie banner, and the consent-gated Factors.ai loader. Deferred because
+     it renders into <body>; the consent DEFAULT above cannot be deferred. -->
+<script src="/consent.js" defer></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Meta Ads Fix Kit: Find the leak. Fix it today. | Hublytix</title>
+<meta name="description" content="A ₹199 kit for Indian D2C founders already running Meta ads but not getting sales. Audit checklist, pixel checks, creative tests and templates. Instant access after payment. UPI accepted.">
+<link rel="canonical" href="https://hublytix.ai/meta-ads-fix-kit">
+<meta name="theme-color" content="#0057FF">
+<meta property="og:site_name" content="Hublytix">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://hublytix.ai/meta-ads-fix-kit">
+<meta property="og:title" content="Spending on Meta ads but no sales?">
+<meta property="og:description" content="The ₹199 Meta Ads Fix Kit for Indian D2C founders. Find the leak and fix it today. Instant access after payment.">
+<meta property="og:image" content="https://hublytix.ai/assets/og-meta-ads-fix-kit-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meta Ads Fix Kit by Hublytix. Spending on Meta ads but no sales? Find the leak and fix it today. ₹199.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Spending on Meta ads but no sales?">
+<meta name="twitter:description" content="The ₹199 Meta Ads Fix Kit for Indian D2C founders. Find the leak and fix it today.">
+<meta name="twitter:image" content="https://hublytix.ai/assets/og-meta-ads-fix-kit-1200x630.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon-blue.svg">
+<link rel="apple-touch-icon" href="/assets/favicon-blue-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Meta Ads Fix Kit",
+  "description": "A kit for Indian D2C founders already running Meta ads but not getting sales. Audit checklist, pixel checks, creative tests and templates.",
+  "image": "https://hublytix.ai/assets/og-meta-ads-fix-kit-1200x630.png",
+  "brand": {"@type": "Brand", "name": "Hublytix"},
+  "author": {"@type": "Person", "name": "Gowtham Ravishankar"},
+  "offers": {
+    "@type": "Offer",
+    "url": "https://hublytix.ai/meta-ads-fix-kit",
+    "priceCurrency": "INR",
+    "price": "199",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+
+<style>
+:root{
+  --paper:#F8F7F4; --white:#FFFFFF;
+  --blue:#0057FF; --blue-hover:#0049D9;
+  --ink:#24365A; --ink-2:#3C5077; --muted:#728096;
+  --line:#E4E7EC; --tint:#EDF2FE; --green:#13846B;
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:'Space Grotesk',system-ui,sans-serif;
+  font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:#2E77FF}
+::selection{background:rgba(0,87,255,.16);color:var(--ink)}
+img{max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid #82ACFF;outline-offset:3px;border-radius:4px}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+@media (min-width:720px){.wrap{padding:0 clamp(20px,5vw,36px)}}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+
+h1{font-size:32px;line-height:1.12;letter-spacing:-1px;font-weight:500;text-wrap:balance}
+h2{font-size:26px;line-height:1.2;letter-spacing:-.6px;font-weight:500;text-wrap:balance}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.2px;font-weight:500}
+@media (min-width:720px){
+  h1{font-size:clamp(36px,5vw,56px);letter-spacing:-1.8px}
+  h2{font-size:clamp(28px,3.2vw,36px);letter-spacing:-1px}
+}
+.lead{font-size:17px;line-height:1.65;color:var(--ink-2);max-width:62ch}
+.small{font-size:16px;line-height:1.65;color:var(--muted);max-width:70ch}
+
+header{position:sticky;top:0;z-index:60;background:rgba(248,247,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;padding-block:12px}
+.nav > a:first-child{flex:none;display:flex;align-items:center;min-height:44px}
+.nav img{height:36px;width:auto;display:block}
+.nav-links{display:none;order:4;flex:1 0 100%;width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 0 14px;border-top:1px solid var(--line)}
+header.open .nav-links{display:flex}
+.nav-links a{color:var(--ink-2);font-size:16px;font-weight:500;padding:12px 2px;border-radius:8px}
+.nav-links a:hover{color:var(--blue);background:rgba(0,87,255,.06)}
+.nav-cta{background:var(--blue);color:#fff !important;font-size:15px;font-weight:500;padding:12px 16px;border-radius:9px;flex:none;order:2;margin-left:auto;min-height:44px;display:inline-flex;align-items:center}
+.nav-cta:hover{background:var(--blue-hover);color:#fff !important}
+.nav-toggle{display:flex;width:44px;height:44px;flex:none;order:3;margin-left:8px;border-radius:10px;border:1px solid var(--line);background:var(--white);cursor:pointer;padding:0;align-items:center;justify-content:center}
+.nav-toggle span{display:block;width:17px;height:2px;background:var(--ink);border-radius:2px;position:relative}
+.nav-toggle span::before,.nav-toggle span::after{content:'';position:absolute;left:0;width:17px;height:2px;background:var(--ink);border-radius:2px}
+.nav-toggle span::before{top:-5px}.nav-toggle span::after{top:5px}
+@media (min-width:901px){
+  .nav img{height:44px}
+  .nav-links{display:flex;order:0;flex:none;width:auto;margin-left:auto;flex-direction:row;align-items:center;gap:2px;padding:0;border-top:0}
+  .nav-links a{padding:7px 11px;font-size:14.5px}
+  .nav-cta{order:0;margin-left:0}
+  .nav-toggle{display:none}
+}
+@media (max-width:420px){
+  .nav{gap:8px 8px;flex-wrap:nowrap}
+  .nav img{height:28px}
+  .nav-cta{padding:10px 12px;font-size:14px;margin-left:auto}
+  .nav-toggle{margin-left:0}
+}
+
+section{padding:56px 0;position:relative}
+@media (min-width:720px){section{padding:clamp(56px,7vw,92px) 0}}
+:root{--sticky-bottom:0px}
+.hero{padding-top:28px;padding-bottom:calc(28px + var(--sticky-bottom))}
+@media (min-width:801px){
+  :root{--sticky-bottom:0px}
+  .hero{padding-top:clamp(44px,5vw,72px);padding-bottom:clamp(40px,5vw,64px)}
+}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+@media (min-width:901px){.hero-grid{grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,60px)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--blue);border-radius:100px;padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;margin-bottom:18px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff !important;font-size:16px;font-weight:500;padding:14px 22px;min-height:48px;border-radius:10px;transition:background .2s,transform .2s;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:var(--blue-hover);transform:translateY(-1px);color:#fff !important}
+.btn-ghost{background:var(--white);color:var(--ink) !important;border:1px solid var(--line)}
+.btn-ghost:hover{background:#fff;border-color:#B9CFFF;transform:translateY(-1px);color:var(--ink) !important}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+.alt{background:var(--white);border-block:1px solid var(--line)}
+.sec-head{max-width:720px}
+.sec-head h2{margin-top:10px}
+.sec-head .lead{margin-top:14px}
+
+.price-line{display:flex;align-items:baseline;gap:10px;margin-top:16px;flex-wrap:wrap}
+.price-line .amt{font-size:40px;letter-spacing:-2px;font-weight:500;line-height:1}
+.price-line .amt-note{font-size:16px;color:var(--muted)}
+
+.ticks{display:grid;gap:12px;margin-top:22px}
+.ticks li{font-size:16px;color:var(--ink-2);display:flex;gap:10px;line-height:1.55}
+.ticks li::before{content:'';flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--tint);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2313846B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
+  background-size:12px;background-position:center;background-repeat:no-repeat}
+
+.hero-shot{position:relative;display:flex;justify-content:center;align-items:center}
+.hero-shot img{width:min(100%,340px);border-radius:12px;border:1px solid var(--line);box-shadow:0 18px 40px -16px rgba(36,54,90,.28);background:var(--white)}
+@media (min-width:901px){.hero-shot img{width:min(100%,400px)}}
+
+.steps{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+@media (min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+@media (min-width:1000px){.steps{grid-template-columns:repeat(3,1fr);gap:16px}}
+.step{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt .step{background:var(--paper)}
+.step .num{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:8px}
+.step h3{margin-bottom:6px}
+.step p{font-size:16px;color:var(--ink-2);line-height:1.6}
+
+.gets{display:grid;grid-template-columns:1fr;gap:14px;margin-top:28px}
+@media (min-width:720px){.gets{grid-template-columns:repeat(2,1fr);gap:16px}}
+.get{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:22px}
+.alt .get{background:var(--paper)}
+.get h3{margin-bottom:6px}
+.get p{font-size:16px;color:var(--ink-2);line-height:1.65}
+
+.about{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:720px){.about{grid-template-columns:220px 1fr;gap:36px}}
+.about .book{display:flex;gap:14px;align-items:center;margin-top:18px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 10px;color:var(--ink);min-height:72px}
+.about .book:hover{border-color:#B9CFFF;color:var(--ink)}
+.about .cover{width:58px;height:auto;border-radius:4px;flex:none}
+.about .book b{display:block;font-weight:500;font-size:16px}
+.about .book small{display:block;font-size:13px;color:var(--muted);font-weight:400}
+
+details{border-top:1px solid var(--line)}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;list-style:none;font-size:17px;font-weight:500;display:flex;gap:14px;align-items:flex-start;padding:18px 0;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';margin-left:auto;color:var(--blue);font-size:22px;line-height:1;flex:none}
+details[open] summary::after{content:'-'}
+details p{margin-top:0;padding-bottom:18px;color:var(--ink-2);font-size:16px;line-height:1.7;max-width:66ch}
+
+.final{background:var(--ink);color:#fff;border-radius:18px;padding:28px 22px;display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+@media (min-width:720px){.final{grid-template-columns:1.3fr .7fr;padding:clamp(30px,5vw,56px);gap:28px}}
+.final p{color:rgba(255,255,255,.78);margin-top:12px;font-size:17px}
+.final .btn{background:#fff;color:var(--ink) !important}
+.final .btn:hover{background:var(--tint);color:var(--ink) !important}
+.final .small{color:rgba(255,255,255,.7)}
+.final .small a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+
+.upsell{margin-top:0}
+.upsell .lead{margin-top:12px}
+.upsell .btn{margin-top:8px}
+
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:13.5px}
+.f-row{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center}
+.f-row a{color:var(--muted);display:inline-block;padding:11px 0}
+.f-row a:hover{color:var(--blue)}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px;color:#fff}
+
+.buybar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(248,247,244,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:12px;justify-content:space-between}
+.buybar .amt{font-size:20px;font-weight:500;letter-spacing:-.6px;line-height:1.1}
+.buybar .hint{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.buybar .btn{padding:12px 18px;flex:none;min-height:48px}
+.buybar-space{height:88px}
+@media (min-width:801px){
+  .buybar{display:none}
+  .buybar-space{display:none}
+}
+@media (hover:none){.btn:hover,.btn-ghost:hover{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="/" aria-label="Hublytix home"><img src="/assets/hublytix-wordmark-blue.svg" alt="Hublytix" width="300" height="72"></a>
+    <nav class="nav-links" id="navmenu" aria-label="Main">
+      <a href="#for">Who it is for</a>
+      <a href="#inside">What's inside</a>
+      <a href="#get">What you get</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta js-buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy · ₹199</a>
+    <button class="nav-toggle" id="tgl" type="button" aria-controls="navmenu" aria-expanded="false" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">₹199 Meta Ads Fix Kit</span>
+      <h1>Spending on Meta ads but no sales? Find the leak and fix it today.</h1>
+      <p class="lead" style="margin-top:14px">A practical kit for Indian D2C founders already running Facebook and Instagram ads, and not getting sales.</p>
+      <div class="price-line">
+        <p class="amt">₹199</p>
+        <p class="amt-note">One-time. Instant access after payment.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn js-buy" id="buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit · ₹199</a>
+      </div>
+      <p class="small" style="margin-top:14px">UPI accepted. Works on your phone. Download the PDF after you pay.</p>
+    </div>
+    <div class="hero-shot">
+      <img src="/assets/meta-ads-fix-kit-cover.png" width="900" height="1200" alt="Cover of the Meta Ads Fix Kit: Stop wasting money on Facebook and Instagram ads.">
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="for">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Who it is for</span>
+      <h2>Written for founders whose ads are already spending.</h2>
+      <p class="lead">If money is leaving the ad account every day and sales are not coming in, this kit is for you.</p>
+    </div>
+    <div class="gets">
+      <div class="get">
+        <h3>Signs your ads are leaking</h3>
+        <ul class="ticks" style="margin-top:14px">
+          <li>You spend every day, but purchases are rare or zero</li>
+          <li>Your cost per purchase keeps going up, and you are not sure why</li>
+          <li>You have many campaigns, but you cannot tell which ones work</li>
+          <li>Events Manager or the Pixel shows warnings you have not fixed</li>
+          <li>You keep making new ads instead of fixing the ones that are live</li>
+          <li>Your landing page and your ad promise do not match</li>
+        </ul>
+      </div>
+      <div class="get">
+        <h3>This kit is not for</h3>
+        <p>People who have not run Meta ads yet and only want a general "start a brand" guide. The focus here is fixing an account that is already spending.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">Inside the kit</span>
+      <h2>11 sections, from a 10-minute check to a weekly routine.</h2>
+      <p class="lead">Each section has short lists, tick boxes, one example, and a "Do this today" box so you know the next action.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="num">Section 01</span><h3>Is my account broken?</h3><p>A 10-minute triage that points you to the right section first.</p></li>
+      <li class="step"><span class="num">Section 02</span><h3>30-point ad account audit</h3><p>A checklist you can work through in one sitting.</p></li>
+      <li class="step"><span class="num">Section 03</span><h3>10 reasons ads burn money</h3><p>The common leaks, and the fix for each one.</p></li>
+      <li class="step"><span class="num">Section 04</span><h3>Pixel and CAPI in 15 minutes</h3><p>How to check your Pixel and Conversions API, step by step.</p></li>
+      <li class="step"><span class="num">Section 05</span><h3>Read your numbers</h3><p>CPM, CTR, CPC, cost per purchase and ROAS, and what to fix first.</p></li>
+      <li class="step"><span class="num">Section 06</span><h3>Small-budget campaign setup</h3><p>A simple structure for ₹500 to ₹3,000 a day.</p></li>
+      <li class="step"><span class="num">Section 07</span><h3>Creative testing plan</h3><p>How to test ads, plus 10 hook templates for Indian D2C.</p></li>
+      <li class="step"><span class="num">Section 08</span><h3>Landing page and offer</h3><p>A checklist to fix the page and the offer your ads send people to.</p></li>
+      <li class="step"><span class="num">Section 09</span><h3>Daily and weekly routine</h3><p>10 minutes a day and 30 minutes a week to stay in control.</p></li>
+      <li class="step"><span class="num">Section 10</span><h3>Fill-in templates</h3><p>An ad test tracker, a weekly report, and a creative brief.</p></li>
+      <li class="step"><span class="num">Section 11</span><h3>Next step: the ₹999 audit</h3><p>What you get if you want me to review the account with you.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="get">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono">What you get</span>
+      <h2>The kit on your phone, and a PDF you can keep.</h2>
+    </div>
+    <ul class="ticks" style="margin-top:28px;max-width:66ch">
+      <li>The Meta Ads Fix Kit as a phone-friendly guide and a PDF</li>
+      <li>A 30-point ad account audit checklist</li>
+      <li>10 reasons ads burn money, with a fix for each</li>
+      <li>Fill-in templates for an ad test tracker, a weekly report and a creative brief</li>
+      <li>Instant access after payment, on the thank-you page</li>
+    </ul>
+    <div class="cta-row">
+      <a class="btn js-buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit · ₹199</a>
+      <p class="small">UPI accepted. Pay once.</p>
+    </div>
+  </div>
+</section>
+
+<section id="author">
+  <div class="wrap about">
+    <div>
+      <span class="mono">The author</span>
+      <h2 style="margin-top:10px">Hi, I'm Gowtham Ravishankar.</h2>
+      <a class="book" href="https://www.amazon.in/dp/B0DZG7GV6W" rel="noopener">
+        <img class="cover" src="/assets/meta-ads-reimagined-cover.jpg" alt="" width="58" height="92">
+        <span><b>Meta Ads Reimagined</b><small>A Playbook for DTC Visionaries · Kindle</small></span>
+      </a>
+    </div>
+    <div>
+      <p class="lead">I run Hublytix, and I wrote <a href="https://www.amazon.in/dp/B0DZG7GV6W" rel="noopener">Meta Ads Reimagined</a>, a playbook for running Meta ads for direct-to-consumer brands, available on Amazon Kindle.</p>
+      <p class="lead" style="margin-top:16px">I wrote this kit for D2C founders in India who are already spending on Meta ads and are not seeing sales, so they can find the leak and fix it in a clear order.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="next">
+  <div class="wrap">
+    <div class="sec-head upsell">
+      <span class="mono">Optional next step</span>
+      <h2>Want me to look at your ad account?</h2>
+      <p class="lead">After you work through the kit, you can book a ₹999 Meta Ad Account Audit. I review your account, pixel, campaigns, creatives and landing page. You get a written fix list, plus a call.</p>
+      <div class="cta-row">
+        <a class="btn btn-ghost js-audit" href="mailto:hello@hublytix.ai?subject=Book%20a%20Rs%20999%20Meta%20Ad%20Account%20Audit">Book a ₹999 audit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head">
+      <span class="mono">FAQ</span>
+      <h2>Questions people ask</h2>
+    </div>
+    <div style="margin-top:26px">
+      <details><summary>How do I pay?</summary><p>The payment page is on Razorpay. UPI, cards and net banking are accepted. After you pay, you are taken to a thank-you page with your download.</p></details>
+      <details><summary>When do I get the kit?</summary><p>As soon as payment is done, you land on a page where you can download the PDF and open the phone version.</p></details>
+      <details><summary>Does it work on my phone?</summary><p>Yes. There is a phone-friendly version you can read in the browser, and a PDF you can save and print.</p></details>
+      <details><summary>Is this for people who have not run ads yet?</summary><p>It is written for founders who are already running Meta ads. If you have not started ads, some parts will still help, but the focus is fixing an account that is already spending.</p></details>
+      <details><summary>What if I have a problem with the download?</summary><p>Email us at <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> and we will help.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <div>
+        <h2>Find the leak. Fix it today.</h2>
+        <p>₹199, one time. Get the kit as soon as you pay.</p>
+      </div>
+      <div>
+        <a class="btn js-buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit · ₹199</a>
+        <p class="small" style="margin-top:12px">Or email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-row">
+      <img src="/assets/hublytix-wordmark-blue.svg" alt="Hublytix" width="300" height="72" style="height:34px;width:auto">
+      <span style="margin-left:auto">&copy; 2026 Hublytix</span>
+    </div>
+    <div class="f-row" style="margin-top:16px">
+      <a href="/">Home</a>
+      <a href="/meta-ads-fix-kit">Meta Ads Fix Kit</a>
+      <a href="/blog">Blog</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>
+    </div>
+    <p style="margin-top:18px;font-size:12.5px;line-height:1.7;max-width:70ch">
+      Hublytix is independent and is not affiliated with or endorsed by Meta, Shopify, HubSpot or any tool named on this site. All trademarks belong to their owners. Facebook and Instagram are products of Meta Platforms, Inc.
+    </p>
+  </div>
+</footer>
+
+<div class="buybar" role="region" aria-label="Buy the kit">
+  <div>
+    <span class="amt">₹199</span>
+    <span class="hint">Instant access after payment</span>
+  </div>
+  <a class="btn js-buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit</a>
+</div>
+<div class="buybar-space" aria-hidden="true"></div>
+
+<script>
+/* All Buy buttons use this URL and open in the same tab. */
+var CHECKOUT_URL = 'https://rzp.io/rzp/DJ2ygHuA';
+var AUDIT_URL = 'AUDIT_URL_PLACEHOLDER';
+(function(){
+  document.querySelectorAll('a.js-buy').forEach(function(a){
+    a.href = CHECKOUT_URL;
+    a.removeAttribute('target');
+    a.addEventListener('click', function(){
+      if (typeof fbq === 'function') {
+        fbq('track', 'InitiateCheckout', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit'});
+      }
+    });
+  });
+  var auditHref = (AUDIT_URL && AUDIT_URL !== 'AUDIT_URL_PLACEHOLDER')
+    ? AUDIT_URL
+    : 'mailto:hello@hublytix.ai?subject=Book%20a%20Rs%20999%20Meta%20Ad%20Account%20Audit';
+  document.querySelectorAll('a.js-audit').forEach(function(a){
+    a.href = auditHref;
+    if (AUDIT_URL && AUDIT_URL !== 'AUDIT_URL_PLACEHOLDER') {
+      a.removeAttribute('target');
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  var h=document.getElementById('hdr'), t=document.getElementById('tgl');
+  if(!h||!t) return;
+  var menu=h.querySelector('.nav-links');
+  function set(open){
+    h.classList.toggle('open',open);
+    t.setAttribute('aria-expanded',open?'true':'false');
+    t.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  t.addEventListener('click',function(){
+    var open=!h.classList.contains('open');
+    set(open);
+    if(open&&menu){var a=menu.querySelector('a'); if(a) a.focus();}
+  });
+  if(menu) menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){set(false)});
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&h.classList.contains('open')){set(false);t.focus();}
+  });
+  document.addEventListener('click',function(e){
+    if(h.classList.contains('open')&&!h.contains(e.target)) set(false);
+  });
+})();
+</script>
+
+<script>
+/* Keep the sticky buy bar above the cookie banner when it is on screen. */
+(function(){
+  var bar = document.querySelector('.buybar');
+  var space = document.querySelector('.buybar-space');
+  if (!bar) return;
+  function sync(){
+    var banner = document.querySelector('.hx-cc');
+    var h = banner ? banner.offsetHeight : 0;
+    var barH = 0;
+    if (window.getComputedStyle(bar).display !== 'none') {
+      bar.style.bottom = h + 'px';
+      barH = bar.offsetHeight || 0;
+      if (space) space.style.height = barH + 'px';
+    }
+    document.documentElement.style.setProperty('--sticky-bottom', (barH + h) + 'px');
+  }
+  sync();
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(document.body, {childList:true});
+  }
+  window.addEventListener('resize', sync);
+})();
+</script>
+</body>
+</html>

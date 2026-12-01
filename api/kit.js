@@ -1,0 +1,43 @@
+'use strict';
+
+/**
+ * GET /api/kit?pid=pay_xxx&f=pdf|html
+ *
+ * Also accepts razorpay_payment_id or payment_id (query or POST body).
+ * Official Payment Pages docs do not list redirect query names; Checkout
+ * callback_url and Payment Links commonly send razorpay_payment_id (and
+ * sometimes razorpay_payment_link_id, which is not a pay_* id and is ignored).
+ *
+ * Streams the kit only after Razorpay confirms the payment:
+ * status=captured, amount=19900 paise, currency=INR, and
+ * payment page id pl_U6ipAsohfdEZyw when that id is present on the payment.
+ *
+ * Requires Vercel env (Production): RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET.
+ */
+
+const fs = require('fs');
+const path = require('path');
+const { createHandler } = require('./_lib/kit');
+
+function resolveKit(name) {
+  const candidates = [
+    path.join(process.cwd(), 'private', 'kit', name),
+    path.join(__dirname, '..', 'private', 'kit', name)
+  ];
+  for (let i = 0; i < candidates.length; i++) {
+    if (fs.existsSync(candidates[i])) return candidates[i];
+  }
+  return candidates[0];
+}
+
+module.exports = createHandler({
+  fetch: globalThis.fetch,
+  readFile: fs.promises.readFile,
+  existsSync: fs.existsSync,
+  env: process.env,
+  filePaths: {
+    pdf: resolveKit('meta-ads-fix-kit.pdf'),
+    html: resolveKit('meta-ads-fix-kit.html')
+  },
+  salesUrl: '/meta-ads-fix-kit'
+});
