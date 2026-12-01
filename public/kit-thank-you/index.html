@@ -6,8 +6,18 @@
 <script>
 (function(){
   try {
-    var params = new URLSearchParams(window.location.search);
-    var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
+    function fromParams(p) {
+      return (p.get('razorpay_payment_id') || p.get('payment_id') || p.get('pid') || '').trim();
+    }
+    var paymentId = fromParams(new URLSearchParams(window.location.search));
+    if (!paymentId) {
+      var hash = (window.location.hash || '').replace(/^#/, '');
+      var q = hash;
+      var qi = hash.indexOf('?');
+      if (qi >= 0) q = hash.slice(qi + 1);
+      paymentId = fromParams(new URLSearchParams(q));
+      if (!paymentId && /^pay_[A-Za-z0-9]+$/.test(hash)) paymentId = hash;
+    }
     var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
     document.documentElement.classList.add(valid ? 'checking' : 'no-pid-state');
   } catch (e) {
@@ -136,6 +146,12 @@ header{position:sticky;top:0;z-index:60;background:rgba(248,247,244,.86);backdro
 .hero-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px 20px;box-shadow:0 10px 30px rgba(56,83,128,.06)}
 @media (min-width:720px){.hero-card{padding:clamp(28px,4vw,40px)}}
 .actions{display:grid;gap:12px;margin-top:24px}
+#btn-pdf{min-height:56px;font-size:18px}
+.lookup{display:grid;gap:12px;margin-top:24px;text-align:left}
+.lookup label{font-weight:500;color:var(--ink)}
+.lookup input{min-height:52px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:inherit;width:100%;background:#fff;color:var(--ink)}
+.lookup .btn{width:100%;border:0;cursor:pointer}
+.lookup-status{color:#B42318;font-size:15px;margin:0}
 .hero-card .panel-ok, .hero-card .panel-miss, .hero-card .panel-fail, .hero-card .panel-check{display:none}
 html.checking .hero-card .panel-check{display:block}
 html.verified .hero-card .panel-ok{display:block}
@@ -178,12 +194,12 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="panel-ok">
         <span class="mono">Payment received</span>
         <h1 style="margin-top:10px">Thanks. Your kit is ready.</h1>
-        <p class="lead" style="margin-top:16px">Your PDF download should start in a moment. You can also open the phone version to read it now.</p>
+        <p class="lead" style="margin-top:16px">Tap Open PDF to view or save it. You can also open the phone version to read it now.</p>
         <div class="actions">
-          <a class="btn" id="btn-pdf" href="#">Download PDF</a>
+          <a class="btn" id="btn-pdf" href="#">Open PDF</a>
           <a class="btn btn-ghost" id="btn-html" href="#">Read on your phone</a>
         </div>
-        <p class="small" style="margin-top:16px">If the download does not start, use the button above, or email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>.</p>
+        <p class="small" style="margin-top:16px">On iPhone, use Open PDF, then tap Share to save the file. If it does not open, email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>.</p>
       </div>
       <div class="panel-fail">
         <span class="mono">Payment</span>
@@ -196,10 +212,18 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="panel-miss">
         <span class="mono">Payment</span>
         <h1 style="margin-top:10px">We could not find your payment</h1>
-        <p class="lead" style="margin-top:16px">This page did not get a payment id from the checkout, so we cannot unlock the kit here. If you have already paid, email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> with the email you used on the payment page and we will send the kit. If you have not paid yet, you can go back to the kit page.</p>
+        <p class="lead" style="margin-top:16px">The checkout did not send a payment id back with this page. If you have already paid, enter the email or phone you used at checkout and we will unlock the kit. If you have not paid yet, you can go back to the kit page.</p>
+        <form class="lookup" id="lookup-form" method="post" action="/api/kit" novalidate>
+          <input type="hidden" name="lookup" value="1">
+          <label for="lookup-contact">Email or phone used at checkout</label>
+          <input id="lookup-contact" name="q" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+          <button class="btn" type="submit" id="lookup-submit">Find my payment</button>
+          <p class="lookup-status" id="lookup-status" hidden></p>
+        </form>
         <div class="actions">
-          <a class="btn" href="/meta-ads-fix-kit">Back to the Meta Ads Fix Kit</a>
+          <a class="btn btn-ghost" href="/meta-ads-fix-kit">Back to the Meta Ads Fix Kit</a>
         </div>
+        <p class="small" style="margin-top:16px">Still stuck? Email <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> with the email you used to pay.</p>
       </div>
     </div>
 
@@ -233,9 +257,31 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
 <script>
 (function(){
-  var params = new URLSearchParams(window.location.search);
-  var paymentId = (params.get('razorpay_payment_id') || params.get('payment_id') || params.get('pid') || '').trim();
-  var valid = paymentId && paymentId.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(paymentId);
+  function fromParams(p) {
+    return (p.get('razorpay_payment_id') || p.get('payment_id') || p.get('pid') || '').trim();
+  }
+  function readPaymentId() {
+    var id = fromParams(new URLSearchParams(window.location.search));
+    if (id) return id;
+    var hash = (window.location.hash || '').replace(/^#/, '');
+    if (!hash) return '';
+    var q = hash;
+    var qi = hash.indexOf('?');
+    if (qi >= 0) q = hash.slice(qi + 1);
+    id = fromParams(new URLSearchParams(q));
+    if (id) return id;
+    if (/^pay_[A-Za-z0-9]+$/.test(hash)) return hash;
+    return '';
+  }
+  function isPayId(id) {
+    return id && id.length <= 80 && /^pay_[A-Za-z0-9]+$/.test(id);
+  }
+
+  var paymentId = readPaymentId();
+  var valid = isPayId(paymentId);
+  if (valid && window.location.hash && (window.location.search || '').indexOf(paymentId) === -1) {
+    try { history.replaceState(null, '', '/kit-thank-you?pid=' + encodeURIComponent(paymentId)); } catch (e) {}
+  }
 
   var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
   document.querySelectorAll('a.js-call').forEach(function(a){
@@ -274,9 +320,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         currency: 'INR',
         content_name: 'Meta Ads Fix Kit'
       }, { eventID: id });
-      /* Mark only after consent is granted, so a refresh before Accept does
-         not drop the queued event, and a refresh after Accept does not send
-         it twice. */
       if (consentValue() === 'granted') {
         markFired();
       } else if (consentValue() !== 'denied') {
@@ -290,53 +333,101 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     } catch (e) { /* tracking must never break the page */ }
   }
 
-  function startDownload(id) {
+  function setFileLinks(id) {
     var pdfUrl = '/api/kit?pid=' + encodeURIComponent(id) + '&f=pdf';
     var htmlUrl = '/api/kit?pid=' + encodeURIComponent(id) + '&f=html';
     var btnPdf = document.getElementById('btn-pdf');
     var btnHtml = document.getElementById('btn-html');
-    if (btnPdf) btnPdf.href = pdfUrl;
-    if (btnHtml) btnHtml.href = htmlUrl;
-    try {
-      var dlKey = 'hublytix_kit_autodl:' + id;
-      if (window.sessionStorage.getItem(dlKey) !== '1') {
-        window.sessionStorage.setItem(dlKey, '1');
-        var frame = document.createElement('iframe');
-        frame.setAttribute('title', 'PDF download');
-        frame.style.position = 'absolute';
-        frame.style.width = '1px';
-        frame.style.height = '1px';
-        frame.style.overflow = 'hidden';
-        frame.style.border = '0';
-        frame.src = pdfUrl;
-        document.body.appendChild(frame);
+    if (btnPdf) {
+      btnPdf.href = pdfUrl;
+      btnPdf.removeAttribute('download');
+    }
+    if (btnHtml) {
+      btnHtml.href = htmlUrl;
+      btnHtml.removeAttribute('download');
+    }
+  }
+
+  function verifyAndUnlock(id) {
+    var checkUrl = '/api/kit?pid=' + encodeURIComponent(id) + '&check=1';
+    return fetch(checkUrl, { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, data: data };
+        }, function () {
+          return { ok: false, data: null };
+        });
+      })
+      .then(function (out) {
+        if (out.ok && out.data && out.data.ok === true) {
+          setFileLinks(id);
+          setState('verified');
+          firePurchase(id);
+          return true;
+        }
+        setState('verify-fail');
+        return false;
+      })
+      .catch(function () {
+        setState('verify-fail');
+        return false;
+      });
+  }
+
+  var form = document.getElementById('lookup-form');
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = document.getElementById('lookup-contact');
+      var status = document.getElementById('lookup-status');
+      var submit = document.getElementById('lookup-submit');
+      var raw = input ? String(input.value || '').trim() : '';
+      if (status) { status.hidden = true; status.textContent = ''; }
+      if (!raw) {
+        if (status) { status.hidden = false; status.textContent = 'Enter the email or phone you used at checkout.'; }
+        return;
       }
-    } catch (e) { /* auto-download must never break the page */ }
+      var payload = { lookup: '1' };
+      if (raw.indexOf('@') !== -1) payload.email = raw;
+      else payload.phone = raw;
+      if (submit) submit.disabled = true;
+      fetch('/api/kit', {
+        method: 'POST',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          }, function () { return { ok: false, data: null }; });
+        })
+        .then(function (out) {
+          var id = out.data && out.data.payment_id;
+          if (out.ok && out.data && out.data.ok === true && isPayId(id)) {
+            try { history.replaceState(null, '', '/kit-thank-you?pid=' + encodeURIComponent(id)); } catch (err) {}
+            return verifyAndUnlock(id);
+          }
+          if (status) {
+            status.hidden = false;
+            status.textContent = 'We could not find a payment with those details. Check the email or phone, or write to hello@hublytix.ai.';
+          }
+        })
+        .catch(function () {
+          if (status) {
+            status.hidden = false;
+            status.textContent = 'We could not look that up just now. Please try again, or email hello@hublytix.ai.';
+          }
+        })
+        .then(function () {
+          if (submit) submit.disabled = false;
+        });
+    });
   }
 
   if (!valid) return;
-
-  var checkUrl = '/api/kit?pid=' + encodeURIComponent(paymentId) + '&check=1';
-  fetch(checkUrl, { credentials: 'same-origin', cache: 'no-store' })
-    .then(function (res) {
-      return res.json().then(function (data) {
-        return { ok: res.ok, data: data };
-      }, function () {
-        return { ok: false, data: null };
-      });
-    })
-    .then(function (out) {
-      if (out.ok && out.data && out.data.ok === true) {
-        setState('verified');
-        startDownload(paymentId);
-        firePurchase(paymentId);
-      } else {
-        setState('verify-fail');
-      }
-    })
-    .catch(function () {
-      setState('verify-fail');
-    });
+  verifyAndUnlock(paymentId);
 })();
 </script>
 </body>
