@@ -238,6 +238,7 @@ function deniedPage(salesUrl) {
 
 
 const crypto = require('crypto');
+const capi = require('./capi');
 
 const ENC_MAGIC = Buffer.from('HXK1');
 const IV_LENGTH = 12;
@@ -324,7 +325,7 @@ function createHandler(deps) {
     const paymentId = collectPaymentId(query, body);
     const orderId = paymentId ? '' : collectOrderId(query, {});
     if (orderId && isCheckRequest(query)) {
-      await handleOrderCheck(res, { fetchFn: fetchFn, env: env, orderId: orderId });
+      await handleOrderCheck(req, res, { fetchFn: fetchFn, env: env, orderId: orderId });
       return;
     }
     const format = String((query.f || query.format || 'pdf')).toLowerCase() === 'html' ? 'html' : 'pdf';
@@ -532,6 +533,7 @@ async function handleLookup(req, res, opts) {
     finish(403, { ok: false });
     return;
   }
+  await sendPurchaseCapi({ fetchFn: fetchFn, env: env, req: req, paymentId: found.id, payment: found });
   finish(200, { ok: true, payment_id: found.id }, found.id);
 }
 
@@ -589,7 +591,7 @@ function orderIsKit(order) {
  * unlock without the buyer typing anything. pending=true means the order
  * exists but no captured payment is on it yet (the page keeps polling).
  */
-async function handleOrderCheck(res, opts) {
+async function handleOrderCheck(req, res, opts) {
   const fetchFn = opts.fetchFn;
   const orderId = opts.orderId;
   function finish(status, payload) {
@@ -618,6 +620,7 @@ async function handleOrderCheck(res, opts) {
     });
     items.sort(function (a, b) { return (b.created_at || 0) - (a.created_at || 0); });
     if (items[0]) {
+      await sendPurchaseCapi({ fetchFn: fetchFn, env: opts.env, req: req, paymentId: items[0].id, orderId: orderId, payment: items[0], order: order });
       finish(200, { ok: true, amount: EXPECTED_AMOUNT / 100, currency: EXPECTED_CURRENCY, payment_id: items[0].id });
       return;
     }
@@ -677,6 +680,24 @@ function createOrderHandler(deps) {
       res.end(JSON.stringify({ ok: false }));
       return;
     }
+    // Browser fields for the Conversions API. Cookies are read here because the
+    // later checkout POST back to us is cross-site and would not carry them.
+    const body = parseBody(req);
+    const cookies = capi.parseCookies(capi.headerOf(req, 'cookie'));
+    const fbp = capi.validFbp(cookies._fbp);
+    const fbc = capi.resolveFbc(cookies._fbc, String(body.fbclid || ''), Date.now());
+    const eventId = capi.validEventId(String(body.event_id || ''));
+    const orderNotes = { product: KIT_PRODUCT };
+    if (fbp) orderNotes.fbp = fbp;
+    if (fbc) orderNotes.fbc = fbc;
+    const capiDone = (capi.capiEnabled(env) && eventId)
+      ? capi.sendEvents(fetchFn, env, [capi.buildEvent({
+          eventName: 'InitiateCheckout',
+          eventId: eventId,
+          sourceUrl: SALES_PAGE_URL,
+          user: { ip: capi.requestIp(req), ua: capi.headerOf(req, 'user-agent'), fbp: fbp, fbc: fbc }
+        })])
+      : Promise.resolve({ sent: false });
     try {
       const rzpRes = await fetchFn('https://api.razorpay.com/v1/orders', {
         method: 'POST',
@@ -686,7 +707,7 @@ function createOrderHandler(deps) {
           currency: EXPECTED_CURRENCY,
           receipt: 'kit_' + Date.now().toString(36) + crypto.randomBytes(3).toString('hex'),
           payment_capture: 1,
-          notes: { product: KIT_PRODUCT }
+          notes: orderNotes
         })
       });
       if (!rzpRes.ok) {
@@ -701,6 +722,7 @@ function createOrderHandler(deps) {
         res.end(JSON.stringify({ ok: false }));
         return;
       }
+      await capiDone;
       res.statusCode = 200;
       res.end(JSON.stringify({
         ok: true,
@@ -717,9 +739,68 @@ function createOrderHandler(deps) {
   };
 }
 
+const THANK_YOU_URL = 'https://hublytix.ai/kit-thank-you';
+const SALES_PAGE_URL = 'https://hublytix.ai/meta-ads-fix-kit';
+
+/**
+ * Server-side Purchase for Meta Conversions API. event_id is the Razorpay
+ * payment id, the same value the browser Purchase uses as eventID, so Meta
+ * dedups the pair. No-op without META_CAPI_TOKEN. Never throws. Only call it
+ * after the payment is proven (checkout signature, captured order payment, or
+ * captured payment matched on email/phone). Pass payment/order when already
+ * fetched, otherwise they are loaded from Razorpay.
+ */
+async function sendPurchaseCapi(opts) {
+  try {
+    const env = opts.env || {};
+    if (!capi.capiEnabled(env) || !isPayId(opts.paymentId)) return { sent: false };
+    const auth = razorpayAuth(env);
+    if (!auth) return { sent: false };
+    const headers = { Authorization: auth, Accept: 'application/json' };
+    const fetchFn = opts.fetchFn;
+    async function getJson(url) {
+      const r = await fetchFn(url, { method: 'GET', headers: headers });
+      return r.ok ? r.json() : null;
+    }
+    let payment = opts.payment || null;
+    let order = opts.order || null;
+    const orderId = opts.orderId || (payment && payment.order_id) || '';
+    const loads = [];
+    if (!payment) loads.push(getJson('https://api.razorpay.com/v1/payments/' + encodeURIComponent(opts.paymentId)).then(function (p) { payment = p; }));
+    if (!order && isOrderId(orderId)) loads.push(getJson('https://api.razorpay.com/v1/orders/' + encodeURIComponent(orderId)).then(function (o) { order = o; }));
+    await Promise.all(loads);
+    if (!payment || payment.id !== opts.paymentId) return { sent: false };
+    if (Number(payment.amount) !== EXPECTED_AMOUNT || String(payment.currency) !== EXPECTED_CURRENCY) return { sent: false };
+    if (payment.status !== 'captured' && payment.status !== 'authorized') return { sent: false };
+    if (order && !orderIsKit(order)) return { sent: false };
+    const notes = (order && order.notes) || {};
+    const cookies = capi.parseCookies(capi.headerOf(opts.req, 'cookie'));
+    const contacts = paymentContactValues(payment);
+    const event = capi.buildEvent({
+      eventName: 'Purchase',
+      eventId: opts.paymentId,
+      eventTime: payment.created_at,
+      sourceUrl: opts.sourceUrl || THANK_YOU_URL,
+      user: {
+        email: contacts.emails[0],
+        phone: contacts.phones[0],
+        ip: capi.requestIp(opts.req),
+        ua: capi.headerOf(opts.req, 'user-agent'),
+        fbp: capi.validFbp(notes.fbp) || cookies._fbp,
+        fbc: capi.validFbc(notes.fbc) || cookies._fbc
+      }
+    });
+    return await capi.sendEvents(fetchFn, env, [event], opts.timeoutMs);
+  } catch (e) {
+    console.error('meta capi: purchase event failed');
+    return { sent: false };
+  }
+}
+
 function createReturnHandler(deps) {
   const thankYouUrl = (deps && deps.thankYouUrl) || '/kit-thank-you';
   const env = (deps && deps.env) || {};
+  const fetchFn = (deps && deps.fetch) || globalThis.fetch;
   return async function handler(req, res) {
     res.setHeader('Cache-Control', 'no-store');
     res.setHeader('X-Robots-Tag', 'noindex');
@@ -732,9 +813,15 @@ function createReturnHandler(deps) {
     // Checkout POSTs order id + payment id + signature. When we can check
     // the signature and it is wrong, drop the pid. /api/kit re-verifies
     // every pid with Razorpay anyway.
-    if (paymentId && orderId && signature && env.RAZORPAY_KEY_SECRET &&
-        !verifyCheckoutSignature(orderId, paymentId, signature, env.RAZORPAY_KEY_SECRET)) {
-      paymentId = '';
+    let verified = false;
+    if (paymentId && orderId && signature && env.RAZORPAY_KEY_SECRET) {
+      if (verifyCheckoutSignature(orderId, paymentId, signature, env.RAZORPAY_KEY_SECRET)) verified = true;
+      else paymentId = '';
+    }
+    // Server-side Purchase, only for a signature-verified payment. Bounded by a
+    // short timeout and never throws, so it cannot block or break the redirect.
+    if (verified) {
+      await sendPurchaseCapi({ fetchFn: fetchFn, env: env, req: req, paymentId: paymentId, orderId: orderId });
     }
     let location = thankYouUrl;
     if (paymentId) location = thankYouUrl + '?pid=' + encodeURIComponent(paymentId);
@@ -768,6 +855,7 @@ module.exports = {
   createOrderHandler,
   collectOrderId,
   isOrderId,
+  sendPurchaseCapi,
   verifyCheckoutSignature,
   orderIsKit,
   resetOrderRateLimit,
