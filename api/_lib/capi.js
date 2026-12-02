@@ -155,7 +155,25 @@ async function sendEvents(fetchFn, env, events, timeoutMs) {
       timeout
     ]);
     if (!res) { console.error('meta capi: timed out'); return { sent: false }; }
-    if (!res.ok) { console.error('meta capi: Graph API status', res.status); return { sent: false }; }
+    let body = {};
+    try {
+      if (typeof res.json === 'function') body = (await res.json()) || {};
+    } catch (e) { body = {}; }
+    const received = body.events_received;
+    const err = body.error || {};
+    const trace = body.fbtrace_id || err.fbtrace_id || '';
+    let errMsg = '';
+    if (typeof err.message === 'string') {
+      errMsg = err.message.slice(0, 200)
+        .replace(/access_token=[^&\s]+/gi, 'access_token=[redacted]')
+        .replace(/EAA[A-Za-z0-9]+/g, '[redacted]');
+    }
+    // Status, events_received and fbtrace_id only. Never the token, payload or PII.
+    if (!res.ok) {
+      console.error('meta capi: status ' + res.status + (errMsg ? ' error ' + errMsg : '') + (trace ? ' fbtrace_id ' + trace : ''));
+      return { sent: false };
+    }
+    console.log('meta capi: status ' + res.status + ' events_received ' + received + (trace ? ' fbtrace_id ' + trace : ''));
     return { sent: true };
   } catch (e) {
     console.error('meta capi: request failed');

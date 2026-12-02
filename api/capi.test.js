@@ -277,3 +277,27 @@ test('order handler still succeeds when the Conversions API call fails', async (
     assert.equal(JSON.parse(res.body).order_id, 'order_New4');
   } finally { console.error = orig; }
 });
+
+test('sendEvents logs status, events_received and fbtrace_id, never the token', async () => {
+  const lines = [];
+  const origLog = console.log;
+  const origErr = console.error;
+  console.log = (...a) => lines.push(a.join(' '));
+  console.error = (...a) => lines.push(a.join(' '));
+  try {
+    const ok = route([{ match: isGraph, status: 200, body: { events_received: 1, fbtrace_id: 'AaBbCc' } }]);
+    await capi.sendEvents(ok, { META_CAPI_TOKEN: TOKEN }, [{ event_name: 'InitiateCheckout' }]);
+    const fail = route([{ match: isGraph, status: 400, body: { error: { message: 'Invalid OAuth access token. EAAXXXXTOKEN and access_token=EAAYYYY', fbtrace_id: 'DdEeFf' } } }]);
+    await capi.sendEvents(fail, { META_CAPI_TOKEN: TOKEN }, [{ event_name: 'InitiateCheckout' }]);
+  } finally {
+    console.log = origLog;
+    console.error = origErr;
+  }
+  const text = lines.join('\n');
+  assert.match(text, /status 200 events_received 1 fbtrace_id AaBbCc/);
+  assert.match(text, /status 400 error .*fbtrace_id DdEeFf/);
+  assert.ok(!text.includes(TOKEN));
+  assert.ok(!text.includes('EAAXXXXTOKEN'));
+  assert.ok(!text.includes('EAAYYYY'));
+  assert.ok(text.includes('[redacted]'));
+});
