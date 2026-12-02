@@ -38,7 +38,7 @@
   fbq('consent', 'revoke');
   fbq('init', '1903002924464029');
   fbq('track', 'PageView');
-  fbq('track', 'ViewContent', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit'});
+  fbq('track', 'ViewContent', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit', content_type:'product', content_ids:['meta-ads-fix-kit']});
 </script>
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1903002924464029&ev=PageView&noscript=1"
@@ -71,6 +71,7 @@
 <meta name="twitter:image" content="https://hublytix.ai/assets/og-meta-ads-fix-kit-1200x630.png">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon-blue.svg">
 <link rel="apple-touch-icon" href="/assets/favicon-blue-512.png">
+<link rel="preconnect" href="https://checkout.razorpay.com" crossorigin="anonymous">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -291,10 +292,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="cta-row">
         <a class="btn js-buy" id="buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit · ₹199</a>
       </div>
-      <p class="small" style="margin-top:14px">UPI accepted. Works on your phone. Download the PDF after you pay.</p>
+      <p class="small" style="margin-top:14px">Secure checkout by Razorpay. UPI, cards and net banking. Works on your phone. Download the PDF right after you pay.</p>
     </div>
     <div class="hero-shot">
-      <img src="/assets/meta-ads-fix-kit-cover.png" width="1240" height="1754" alt="Cover of the Meta Ads Fix Kit: Stop wasting money on Facebook and Instagram ads.">
+      <img src="/assets/meta-ads-fix-kit-cover.png" width="1240" height="1754" fetchpriority="high" alt="Cover of the Meta Ads Fix Kit: Stop wasting money on Facebook and Instagram ads.">
     </div>
   </div>
 </section>
@@ -346,6 +347,10 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <li class="step"><span class="num">Section 10</span><h3>Fill-in templates</h3><p>An ad test tracker, a weekly report, and a creative brief.</p></li>
       <li class="step"><span class="num">Section 11</span><h3>Next step: the ₹249 founding call</h3><p>A 30-minute call about your ads, and a 1-page plan with three ranked quick wins.</p></li>
     </ol>
+    <div class="cta-row">
+      <a class="btn js-buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit · ₹199</a>
+      <p class="small">One-time. Instant access after payment.</p>
+    </div>
   </div>
 </section>
 
@@ -454,7 +459,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 <div class="buybar" role="region" aria-label="Buy the kit">
   <div>
     <span class="amt">₹199</span>
-    <span class="hint">Instant access after payment</span>
+    <span class="hint">UPI accepted. Instant access</span>
   </div>
   <a class="btn js-buy" href="https://rzp.io/rzp/DJ2ygHuA">Buy the kit</a>
 </div>
@@ -477,9 +482,28 @@ var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
     document.querySelectorAll('a.js-buy').forEach(function(a){
       a.setAttribute('aria-busy', on ? 'true' : 'false');
       a.style.opacity = on ? '0.7' : '';
+      if (a.classList.contains('nav-cta')) return;
+      if (on) {
+        if (a.getAttribute('data-label') === null) a.setAttribute('data-label', a.textContent);
+        a.textContent = 'Opening secure checkout...';
+      } else if (a.getAttribute('data-label') !== null) {
+        a.textContent = a.getAttribute('data-label');
+      }
     });
   }
-  function startCheckout() {
+  function newEventId() {
+    var r = '';
+    try {
+      var b = new Uint8Array(8);
+      window.crypto.getRandomValues(b);
+      for (var i = 0; i < b.length; i++) r += ('0' + b[i].toString(16)).slice(-2);
+    } catch (e) { r = Math.random().toString(16).slice(2, 12) + '0000000000'; }
+    return 'ic_' + Date.now().toString(36) + '_' + r;
+  }
+  function fbclidParam() {
+    try { return (new URLSearchParams(window.location.search).get('fbclid') || '').slice(0, 500); } catch (e) { return ''; }
+  }
+  function startCheckout(eventId) {
     if (busy) return;
     if (typeof window.fetch !== 'function') { fallback(); return; }
     setBusy(true);
@@ -490,7 +514,7 @@ var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
       credentials: 'same-origin',
       cache: 'no-store',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: '{}'
+      body: JSON.stringify({ event_id: eventId, fbclid: fbclidParam() })
     })
       .then(function(res){ return res.json().then(function(d){ return res.ok ? d : null; }); })
       .then(function(data){
@@ -526,11 +550,14 @@ var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
     a.href = CHECKOUT_URL;
     a.removeAttribute('target');
     a.addEventListener('click', function(e){
+      var eventId = newEventId();
       if (typeof fbq === 'function') {
-        fbq('track', 'InitiateCheckout', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit'});
+        /* Same eventID goes to /api/kit-order, which sends the server-side
+           InitiateCheckout, so Meta counts the pair once. */
+        fbq('track', 'InitiateCheckout', {value:199, currency:'INR', content_name:'Meta Ads Fix Kit', content_type:'product', content_ids:['meta-ads-fix-kit']}, { eventID: eventId });
       }
       e.preventDefault();
-      startCheckout();
+      startCheckout(eventId);
     });
   });
   document.querySelectorAll('a.js-call').forEach(function(a){

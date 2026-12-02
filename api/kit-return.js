@@ -14,5 +14,6 @@ const { createReturnHandler } = require('./_lib/kit');
 
 module.exports = createReturnHandler({
   thankYouUrl: '/kit-thank-you',
+  fetch: globalThis.fetch,
   env: process.env
 });

@@ -325,7 +325,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       fbq('track', 'Purchase', {
         value: 199,
         currency: 'INR',
-        content_name: 'Meta Ads Fix Kit'
+        content_name: 'Meta Ads Fix Kit',
+        content_type: 'product',
+        content_ids: ['meta-ads-fix-kit']
       }, { eventID: id });
       if (consentValue() === 'granted') {
         markFired();
