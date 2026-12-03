@@ -13,7 +13,15 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  /* A stored choice is applied here, before gtag.js reads the queue, so a
+     returning visitor who accepted is measured in full from the first hit.
+     With no stored choice, hxGaPvPending lets /consent.js re-send page_view
+     once they accept (the first one went out cookieless and is not counted). */
+  (function(){var v=null;try{v=window.localStorage.getItem('hublytix_consent_v1')}catch(e){}
+    if(v!=='granted'&&v!=='denied'){try{var m=document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);v=m?decodeURIComponent(m[1]):null}catch(e){}}
+    if(v==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+    else if(v!=='denied'){window.hxGaPvPending=true;}})();
   gtag('set','url_passthrough',true);
 </script>
 
@@ -476,6 +484,18 @@ var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
 (function(){
   var busy = false;
   var OID_KEY = 'hublytix_kit_oid';
+  /* GA4 events. gtag is defined in the head and queues until gtag.js loads;
+     it must never break checkout. */
+  var GA_ITEMS = [{ item_id: 'meta-ads-fix-kit', item_name: 'Meta Ads Fix Kit', price: 199, quantity: 1 }];
+  function ga(name, extra) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      var p = { currency: 'INR', value: 199, items: GA_ITEMS };
+      for (var k in (extra || {})) p[k] = extra[k];
+      window.gtag('event', name, p);
+    } catch (e) {}
+  }
+  ga('view_item');
   function fallback() { window.location.href = CHECKOUT_URL; }
   function setBusy(on) {
     busy = on;
@@ -537,9 +557,21 @@ var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
           theme: { color: '#0057FF' },
           callback_url: back,
           redirect: true,
-          modal: { ondismiss: function(){ setBusy(false); } }
+          modal: { ondismiss: function(){ ga('payment_dismissed'); setBusy(false); } }
         });
+        try {
+          rzp.on('payment.failed', function (resp) {
+            var err = (resp && resp.error) || {};
+            ga('payment_failed', {
+              error_code: String(err.code || '').slice(0, 40),
+              error_source: String(err.source || '').slice(0, 40),
+              error_step: String(err.step || '').slice(0, 40),
+              error_reason: String(err.reason || '').slice(0, 60)
+            });
+          });
+        } catch (e) {}
         rzp.open();
+        ga('payment_popup_open');
       })
       .catch(function(){
         if (done) return;
@@ -551,6 +583,7 @@ var CALL_URL = 'https://rzp.io/rzp/lCbVSYV';
     a.removeAttribute('target');
     a.addEventListener('click', function(e){
       var eventId = newEventId();
+      ga('begin_checkout');
       if (typeof fbq === 'function') {
         /* Same eventID goes to /api/kit-order, which sends the server-side
            InitiateCheckout, so Meta counts the pair once. */

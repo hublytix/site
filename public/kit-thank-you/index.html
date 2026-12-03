@@ -42,7 +42,15 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  /* A stored choice is applied here, before gtag.js reads the queue, so a
+     returning visitor who accepted is measured in full from the first hit.
+     With no stored choice, hxGaPvPending lets /consent.js re-send page_view
+     once they accept (the first one went out cookieless and is not counted). */
+  (function(){var v=null;try{v=window.localStorage.getItem('hublytix_consent_v1')}catch(e){}
+    if(v!=='granted'&&v!=='denied'){try{var m=document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);v=m?decodeURIComponent(m[1]):null}catch(e){}}
+    if(v==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+    else if(v!=='denied'){window.hxGaPvPending=true;}})();
   gtag('set','url_passthrough',true);
 </script>
 
@@ -50,7 +58,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-16PXYCNETK"></script>
 <script>
   gtag('js', new Date());
-  gtag('config', 'G-16PXYCNETK');
+  gtag('config', 'G-16PXYCNETK', { ignore_referrer: true });
 </script>
 
 <!-- Meta Pixel. Consent starts revoked, matching the Google default
@@ -302,6 +310,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     root.classList.add(name);
   }
 
+  /* GA4 purchase, once per payment id: a refresh or a second visit to the
+     same thank-you link does not count again. Called only after the server
+     has verified the payment as captured. */
+  function fireGaPurchase(id) {
+    try {
+      var key = 'hublytix_ga_purchase_kit:' + id;
+      try { if (window.localStorage.getItem(key) === '1') return; } catch (e) {}
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'purchase', {
+        transaction_id: id,
+        currency: 'INR',
+        value: 199,
+        items: [{ item_id: 'meta-ads-fix-kit', item_name: 'Meta Ads Fix Kit', price: 199, quantity: 1 }]
+      });
+      /* Only remember it once consent is granted: a hit sent while denied is
+         cookieless and not counted, and GA4 itself dedupes on transaction_id
+         if it has to be sent again after a late Accept. */
+      var granted = false;
+      try { granted = window.localStorage.getItem('hublytix_consent_v1') === 'granted'; } catch (e) {}
+      if (granted) { try { window.localStorage.setItem(key, '1'); } catch (e) {} }
+    } catch (e) { /* tracking must never break the page */ }
+  }
+
   function firePurchase(id) {
     try {
       var key = 'hublytix_fb_purchase_kit:' + id;
@@ -372,6 +403,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         if (out.ok && out.data && out.data.ok === true) {
           setFileLinks(id);
           setState('verified');
+          fireGaPurchase(id);
           firePurchase(id);
           return true;
         }

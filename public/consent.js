@@ -84,6 +84,12 @@
       if (window.gtag) window.gtag("consent", "update", {
         ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v
       });
+      // The page_view that went out before the answer was cookieless and is
+      // not counted. Send one now so this visit is a session in GA4.
+      if (granted && window.gtag && window.hxGaPvPending) {
+        window.hxGaPvPending = false;
+        window.gtag("event", "page_view");
+      }
     } catch (e) { /* as above */ }
   }
 
