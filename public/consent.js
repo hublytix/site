@@ -3,12 +3,13 @@
    ═══════════════════════════════════════════════════════════════════
    Three tags run on this site and they need two kinds of treatment.
 
-   GOOGLE'S TAGS ARE ALWAYS PRESENT. Every page sets consent mode to denied
-   before gtag.js loads, so an unanswered banner still measures, cookielessly,
-   with no identifier written and no cross-site profile. Accepting calls
-   'consent'/'update' and storage turns on. That is why the default lives
-   inline in the head rather than here: it has to run before gtag.js, and a
-   deferred file cannot.
+   GOOGLE ANALYTICS IS GRANTED BY DEFAULT. Every page sets analytics_storage
+   to granted (and ad storage to denied) before gtag.js loads, so an
+   unanswered banner is still counted in GA4. Opting out turns analytics
+   storage off, and that choice is re-applied in the head on later visits.
+   That is why the default and the stored-choice update live inline in the
+   head rather than here: they have to run before gtag.js, and a deferred
+   file cannot. Accepting also grants ad storage.
 
    THE META PIXEL IS GRANTED BY DEFAULT. Every page still loads fbevents.js
    and calls fbq('consent','revoke') before init, so the head snippet itself
@@ -84,12 +85,8 @@
       if (window.gtag) window.gtag("consent", "update", {
         ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v
       });
-      // The page_view that went out before the answer was cookieless and is
-      // not counted. Send one now so this visit is a session in GA4.
-      if (granted && window.gtag && window.hxGaPvPending) {
-        window.hxGaPvPending = false;
-        window.gtag("event", "page_view");
-      }
+      // No page_view re-send: the first hit already went out with
+      // analytics_storage granted, and a late Accept must not double-count.
     } catch (e) { /* as above */ }
   }
 
@@ -230,16 +227,16 @@
 
   var stored = read();
   if (stored === "granted") {
-    // THE RETURNING VISITOR. The head snippet revokes Meta, and Google
-    // consent mode defaults to denied, on EVERY page load, so a stored yes
-    // must be re-applied here or it is granted exactly once and silently
-    // lost on every visit afterwards.
+    // THE RETURNING VISITOR. The head snippet already re-applied the stored
+    // Google choice. This file still has to re-apply Meta (the head revokes
+    // it on every page) and, on a yes, load Factors.
     apply(true);
   } else if (stored === "denied") {
     apply(false);
   } else {
     // No stored choice: grant the Meta pixel at once so PageView fires
-    // without a click. Google and Factors still wait for OK.
+    // without a click. Google analytics is already granted in the head.
+    // Factors still waits for OK.
     tellMeta(true);
     if (document.body) banner();
     else document.addEventListener("DOMContentLoaded", banner);

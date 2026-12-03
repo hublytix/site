@@ -2,24 +2,24 @@
 <html lang="en">
 <head>
 <!-- ═══ CONSENT MODE FIRST, AND IT MUST RUN BEFORE gtag.js LOADS ═══
-     Everything denied by default, so a visitor who has not answered the
-     banner is still measured, cookielessly, with no identifier written and
-     no cross-site profile built. A default that arrives after gtag.js has
-     already initialised is a default that never applied.
-     /consent.js lifts this when they accept, and is the only thing that ever
-     loads Factors.ai. -->
+     Analytics storage is granted by default so an unanswered banner is
+     still counted in GA4; visitors can opt out. Ad storage stays denied
+     until they accept. A default that arrives after gtag.js has already
+     initialised is a default that never applied.
+     /consent.js lifts ad storage when they accept, and is the only thing
+     that ever loads Factors.ai. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
   /* A stored choice is applied here, before gtag.js reads the queue, so a
-     returning visitor who accepted is measured in full from the first hit.
-     With no stored choice, hxGaPvPending lets /consent.js re-send page_view
-     once they accept (the first one went out cookieless and is not counted). */
+     returning visitor who opted out is denied from the first hit, and one
+     who accepted also gets ad storage. No page_view is re-sent on Accept:
+     the first hit already went out with analytics granted. */
   (function(){var v=null;try{v=window.localStorage.getItem('hublytix_consent_v1')}catch(e){}
     if(v!=='granted'&&v!=='denied'){try{var m=document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);v=m?decodeURIComponent(m[1]):null}catch(e){}}
     if(v==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
-    else if(v!=='denied'){window.hxGaPvPending=true;}})();
+    else if(v==='denied'){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}})();
   gtag('set','url_passthrough',true);
 </script>
 
