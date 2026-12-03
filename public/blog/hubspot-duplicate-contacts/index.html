@@ -11,7 +11,15 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
+  /* A stored choice is applied here, before gtag.js reads the queue, so a
+     returning visitor who accepted is measured in full from the first hit.
+     With no stored choice, hxGaPvPending lets /consent.js re-send page_view
+     once they accept (the first one went out cookieless and is not counted). */
+  (function(){var v=null;try{v=window.localStorage.getItem('hublytix_consent_v1')}catch(e){}
+    if(v!=='granted'&&v!=='denied'){try{var m=document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);v=m?decodeURIComponent(m[1]):null}catch(e){}}
+    if(v==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
+    else if(v!=='denied'){window.hxGaPvPending=true;}})();
   gtag('set','url_passthrough',true);
 </script>
 
