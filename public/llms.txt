@@ -1,0 +1,27 @@
+# Hublytix
+
+> Built for the AI Era. Orchestrated. Hublytix runs AI agent deployment, full-service digital growth and design as one AI-orchestrated system for B2B, B2C and D2C brands.
+
+## Pages
+
+- [Home](https://hublytix.ai/): Say in 10 seconds what Hublytix does, then route to a solution.
+- [Solutions](https://hublytix.ai/solutions): Show the three solutions as one operating loop.
+- [Agentic AI Deployment](https://hublytix.ai/solutions/agentic-ai-deployment): Explain and sell Agentic AI Deployment.
+- [Full-Service Digital Growth](https://hublytix.ai/solutions/digital-growth): Explain the agent-ready web and AI-powered marketing.
+- [Design for Anything & Everything](https://hublytix.ai/solutions/design): Explain and sell design, social and branding.
+- [Industries](https://hublytix.ai/industries): Show how the shift lands by business model and vertical.
+- [Process](https://hublytix.ai/process): Reduce risk by showing how delivery and control work.
+- [Case Studies](https://hublytix.ai/case-studies): Show how engagements are structured and measured.
+- [About](https://hublytix.ai/about): State the thesis, mission and principles.
+- [Resources](https://hublytix.ai/resources): Build topical authority on agents and the agent-ready web.
+- [Contact](https://hublytix.ai/contact): Capture qualified agent-readiness call requests.
+
+## Also on this site
+
+- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit)
+- [HubSpot duplicate contacts](https://hublytix.ai/hubspot-duplicates)
+- [Blog](https://hublytix.ai/blog)
+
+## Contact
+
+- hello@hublytix.ai
