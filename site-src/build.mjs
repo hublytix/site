@@ -57,21 +57,26 @@ for (const k of PAGE_ORDER) {
   fs.writeFileSync(path.join(dir, "index.html"), page(k));
 }
 
-// 3. sitemap: keep every existing URL, add the new pages once
-const smPath = path.join(OUT, "sitemap.xml");
-let sm = fs.readFileSync(smPath, "utf8");
+// 3. sitemap: rebuilt from scratch so removed pages can never linger
+const LASTMOD = "2026-12-12";
+const urls = [];
 for (const k of PAGE_ORDER) {
-  const loc = pageUrl(k);
-  if (sm.includes("<loc>" + loc + "</loc>")) continue;
-  const pri = k === "home" ? "1.0" : ["solutions", "agentic", "growth", "design"].includes(k) ? "0.9" : "0.7";
-  sm = sm.replace("</urlset>", "  <url>\n    <loc>" + loc + "</loc>\n    <changefreq>monthly</changefreq>\n    <priority>" + pri + "</priority>\n  </url>\n</urlset>");
+  const legal = ["privacy", "terms", "refunds", "cookies"].includes(k);
+  const pri = k === "home" ? "1.0" : ["solutions", "agentic", "growth", "design"].includes(k) ? "0.9" : legal ? "0.3" : "0.7";
+  urls.push([pageUrl(k), k === "home" ? "weekly" : legal ? "yearly" : "monthly", pri]);
 }
-fs.writeFileSync(smPath, sm);
+urls.splice(1, 0, ["https://hublytix.ai/meta-ads-fix-kit", "weekly", "0.9"]);
+const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map(([loc, cf, pr]) => "  <url>\n    <loc>" + loc + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + cf + "</changefreq>\n    <priority>" + pr + "</priority>\n  </url>\n").join("") + "</urlset>\n";
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), sm);
 
 // 4. llms.txt
+const isLegal = (k) => ["privacy", "terms", "refunds", "cookies"].includes(k);
 const llms = ["# Hublytix", "", "> Built for the AI Era. Orchestrated. Hublytix runs AI agent deployment, full-service digital growth and design as one AI-orchestrated system for B2B, B2C and D2C brands.", "", "## Pages", ""]
-  .concat(PAGE_ORDER.map((k) => "- [" + PAGES[k].name + "](" + pageUrl(k) + "): " + BLUEPRINT[k].purpose + "."))
-  .concat(["", "## Also on this site", "", "- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit)", "- [HubSpot duplicate contacts](https://hublytix.ai/hubspot-duplicates)", "- [Blog](https://hublytix.ai/blog)", "", "## Contact", "", "- hello@hublytix.ai", ""]).join("\n");
+  .concat(PAGE_ORDER.filter((k) => !isLegal(k)).map((k) => "- [" + PAGES[k].name + "](" + pageUrl(k) + "): " + BLUEPRINT[k].purpose + "."))
+  .concat(["", "## Also on this site", "", "- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit): A one-time digital guide for fixing Meta ads.", "", "## Legal", ""])
+  .concat(PAGE_ORDER.filter(isLegal).map((k) => "- [" + PAGES[k].name + "](" + pageUrl(k) + "): " + BLUEPRINT[k].purpose + "."))
+  .concat(["", "## Contact", "", "- hello@hublytix.ai", ""]).join("\n");
 fs.writeFileSync(path.join(OUT, "llms.txt"), llms);
 
 console.log("built", PAGE_ORDER.length, "pages;", jsName, js.length, "bytes");

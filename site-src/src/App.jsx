@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
+import { LEGAL, LEGAL_UPDATED } from "./legal.js";
 
 /* hublytix.ai marketing site. One React tree, prerendered per route at build time and hydrated in the browser. */
 
@@ -290,6 +291,21 @@ code.slug{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing
 /* cookie banner from /consent.js is a light card: keep its colours independent of this dark theme's variables */
 .hx-cc .hx-no{color:#24365A;background:#fff;border-color:#E4E7EC}
 .hx-cc-in{border-color:#E4E7EC}
+.legal-date{margin-top:20px}
+.legal{display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:start}
+.legal-toc{position:sticky;top:120px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--glass);max-height:calc(100vh - 150px);overflow:auto}
+.legal-toc a{color:var(--body);font-size:13.5px;line-height:1.35;padding:7px 8px;border-radius:8px;transition:.2s var(--ease)}
+.legal-toc a:hover{color:#fff;background:rgba(46,119,255,.16)}
+.legal-body{max-width:780px;min-width:0}
+.legal-body section{scroll-margin-top:120px;margin-bottom:38px}
+.legal-body h2{font-size:clamp(22px,2.4vw,28px);margin-bottom:14px}
+.legal-body p{margin:0 0 14px;overflow-wrap:anywhere}
+.legal-body ul{margin:0 0 16px;padding-left:22px;display:grid;gap:9px}
+.legal-body li::marker{color:var(--blue2)}
+.legal-body a{text-decoration:underline;text-underline-offset:3px}
+.legal-note{border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
+.legal-foot{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:760px}
+@media (max-width:940px){.legal{grid-template-columns:minmax(0,1fr);gap:24px}.legal-toc{position:static;max-height:none}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 `;
 
@@ -329,7 +345,7 @@ const Core = () => (
 );
 
 /* ---------- Content ---------- */
-export const PAGE_ORDER = ["home", "solutions", "agentic", "growth", "design", "industries", "process", "case-studies", "about", "resources", "contact"];
+export const PAGE_ORDER = ["home", "solutions", "agentic", "growth", "design", "industries", "process", "case-studies", "about", "resources", "contact", "privacy", "terms", "refunds", "cookies"];
 export const PAGES = {
   home: { name: "Home", slug: "/" },
   solutions: { name: "Solutions", slug: "/solutions" },
@@ -342,6 +358,10 @@ export const PAGES = {
   about: { name: "About", slug: "/about" },
   resources: { name: "Resources", slug: "/resources" },
   contact: { name: "Contact", slug: "/contact" },
+  privacy: { name: "Privacy Policy", slug: "/privacy" },
+  terms: { name: "Terms of Service", slug: "/terms" },
+  refunds: { name: "Refund and Cancellation Policy", slug: "/refunds" },
+  cookies: { name: "Cookie Policy", slug: "/cookies" },
 };
 
 const AGENTIC_FILTERS = ["All", "Build", "Platforms", "Integrate", "Govern"];
@@ -481,6 +501,10 @@ export const BLUEPRINT = {
   about: { purpose: "State the thesis, mission and principles", audience: "Buyers, partners, candidates", phase: "Phase 1", title: "About Hublytix: Built for the Agent-First Web", meta: "State the thesis and mission in two sentences.", sample: "Hublytix helps brands serve two audiences, humans and AI agents, by deploying autonomous agents and running marketing powered by AI.", schema: ["Organization", "BreadcrumbList"], aeo: ["Mission as a one-sentence answer to who is Hublytix"], geo: ["Add named leaders with profiles to strengthen entity signals"] },
   resources: { purpose: "Build topical authority on agents and the agent-ready web", audience: "Researchers and early-stage buyers", phase: "Phase 2", title: "AI Agents & Agent-Ready Web Guides | Hublytix", meta: "Say what the reader will be able to do after reading.", sample: "Guides, playbooks and benchmarks on AI agents, agent-ready websites, AEO, GEO and attribution when the first touch is a bot.", schema: ["Article", "BreadcrumbList"], aeo: ["One question per article section", "Summary answer at the top of each article"], geo: ["Original benchmarks with method and date", "Visible author and last-updated line"] },
   contact: { purpose: "Capture qualified agent-readiness call requests", audience: "High-intent buyers", phase: "Phase 1", title: "Book an Agent-Readiness Call | Hublytix", meta: "Say what happens on the call and who it suits.", sample: "Book a Hublytix agent-readiness call: find your first agent, see what AI agents read on your site and decide what to fix first.", schema: ["Organization", "BreadcrumbList"], aeo: ["Short statement of what the call covers"], geo: ["Consistent business name and contact details across the web"] },
+  privacy: { purpose: "Explain how Hublytix LLP collects, uses and protects personal data", audience: "Visitors, customers and clients", phase: "Legal", title: "Privacy Policy | Hublytix", meta: "Legal page.", sample: "How Hublytix LLP handles personal data on hublytix.ai: analytics, Meta Pixel, Razorpay payments, enquiries, retention and your rights under the DPDP Act and GDPR.", schema: ["BreadcrumbList"] },
+  terms: { purpose: "Set the terms for using the site, buying products and engaging Hublytix", audience: "Visitors, customers and clients", phase: "Legal", title: "Terms of Service | Hublytix", meta: "Legal page.", sample: "Terms of Service for hublytix.ai and Hublytix LLP: agentic AI deployment, digital growth, design, digital products, paid consultations, payments and governing law.", schema: ["BreadcrumbList"] },
+  refunds: { purpose: "Explain refunds, rescheduling and cancellation for products, calls and engagements", audience: "Visitors, customers and clients", phase: "Legal", title: "Refund and Cancellation Policy | Hublytix", meta: "Legal page.", sample: "Refund and cancellation rules for the Hublytix Meta Ads Fix Kit, paid consultation calls and service engagements, with refunds paid back through Razorpay.", schema: ["BreadcrumbList"] },
+  cookies: { purpose: "Explain cookies, analytics and consent choices", audience: "Visitors, customers and clients", phase: "Legal", title: "Cookie Policy | Hublytix", meta: "Legal page.", sample: "Which cookies hublytix.ai uses: Google Analytics 4 with Consent Mode v2, Meta Pixel, optional visitor identification, and how to change your cookie choice.", schema: ["BreadcrumbList"] },
 };
 
 export function jsonLd(key) {
@@ -1054,7 +1078,49 @@ function Contact({ go }) {
   );
 }
 
-const VIEWS = { home: Home, solutions: Solutions, agentic: Agentic, growth: Growth, design: Design, industries: Industries, process: Process, "case-studies": CaseStudies, about: About, resources: Resources, contact: Contact };
+const Rich = ({ text, go }) => {
+  const parts = text.split(/(\[\[[^\]]+\]\]|hello@hublytix\.ai)/g);
+  return parts.map((x, i) => {
+    const m = x.match(/^\[\[([^|]+)\|([^\]]+)\]\]$/);
+    if (m) { const k = Object.keys(PAGES).find((q) => PAGES[q].slug === m[1]); return <a key={i} href={m[1]} onClick={(e) => { if (k) { e.preventDefault(); go(k); } }}>{m[2]}</a>; }
+    if (x === "hello@hublytix.ai") return <a key={i} href="mailto:hello@hublytix.ai">{x}</a>;
+    return x;
+  });
+};
+
+function Legal({ go, k }) {
+  const d = LEGAL[k];
+  return (
+    <>
+      <PageHero go={go} trail={[["Legal"], [d.kicker]]} title={d.title} lede={d.lede}>
+        <p className="mono legal-date">Last updated: {LEGAL_UPDATED}</p>
+      </PageHero>
+      <section className="sec-block" style={{ paddingTop: 24 }}>
+        <div className="wrap">
+          <div className="legal">
+            <nav className="legal-toc" aria-label="On this page">
+              {d.sections.map((x, i) => <a key={i} href={"#s" + (i + 1)}>{x.h}</a>)}
+            </nav>
+            <div className="legal-body">
+              {d.sections.map((x, i) => (
+                <section key={i} id={"s" + (i + 1)}>
+                  <h2>{x.h}</h2>
+                  {x.p.map((b, j) => Array.isArray(b)
+                    ? <ul key={j}>{b.map((li, n) => <li key={n}><Rich text={li} go={go} /></li>)}</ul>
+                    : <p key={j}><Rich text={b} go={go} /></p>)}
+                </section>
+              ))}
+              <p className="legal-note">Hublytix LLP, LLPIN ACY-8903. Questions about this page: <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+const legalView = (k) => (props) => <Legal {...props} k={k} />;
+
+const VIEWS = { home: Home, solutions: Solutions, agentic: Agentic, growth: Growth, design: Design, industries: Industries, process: Process, "case-studies": CaseStudies, about: About, resources: Resources, contact: Contact, privacy: legalView("privacy"), terms: legalView("terms"), refunds: legalView("refunds"), cookies: legalView("cookies") };
 
 /* ---------- App shell ---------- */
 const SLUGS = Object.fromEntries(Object.entries(PAGES).map(([k, p]) => [p.slug, k]));
@@ -1206,9 +1272,10 @@ export default function App({ route: initialRoute }) {
             {[["One AI system", ["solutions", "agentic", "growth", "design"]], ["Company", ["about", "process", "case-studies", "contact"]], ["Explore", ["home", "industries", "resources"]]].map(([h, ks]) => (
               <div key={h}><div className="mono" style={{ marginBottom: 12 }}>{h}</div>{ks.map((k) => <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{PAGES[k].name}</a>)}</div>
             ))}
-            <div><div className="mono" style={{ marginBottom: 12 }}>More</div>{[["Meta Ads Fix Kit", "/meta-ads-fix-kit"], ["HubSpot duplicate contacts", "/hubspot-duplicates"], ["Blog", "/blog"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Sign in", "https://app.hublytix.ai/auth/signin"]].map(([l, h]) => <a className="fl" key={l} href={h}>{l}</a>)}<a className="fl" href="mailto:hello@hublytix.ai">hello@hublytix.ai</a></div>
+            <div><div className="mono" style={{ marginBottom: 12 }}>More</div>{[["Meta Ads Fix Kit", "/meta-ads-fix-kit"], ["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refunds"], ["Cookie Policy", "/cookies"]].map(([l, h]) => <a className="fl" key={l} href={h}>{l}</a>)}<a className="fl" href="mailto:hello@hublytix.ai">hello@hublytix.ai</a></div>
           </div>
           <p className="mono" style={{ marginTop: 32 }}>Agents · Growth · Design. One loop. First touch by agent, last touch by human.</p>
+          <p className="legal-foot">© 2026 Hublytix LLP, registered in India (LLPIN ACY-8903). Hublytix is independent and is not affiliated with or endorsed by Meta, Google, Razorpay or any platform named on this site.</p>
         </div>
       </footer>
     </>

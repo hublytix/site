@@ -37,7 +37,7 @@
 
   var NAME = "hublytix_consent_v1";
   var DAYS = 180;
-  var POLICY = "https://app.hublytix.ai/legal/cookies";
+  var POLICY = "https://hublytix.ai/cookies";
 
   var FACTORS_TOKEN = "6rqvxvkcyyd3izjkjo70ssl92zyd8c4j";
   var FACTORS_HOST = "https://api.factors.ai";
