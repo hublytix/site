@@ -18,9 +18,14 @@
 
 ## Also on this site
 
-- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit)
-- [HubSpot duplicate contacts](https://hublytix.ai/hubspot-duplicates)
-- [Blog](https://hublytix.ai/blog)
+- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit): A one-time digital guide for fixing Meta ads.
+
+## Legal
+
+- [Privacy Policy](https://hublytix.ai/privacy): Explain how Hublytix LLP collects, uses and protects personal data.
+- [Terms of Service](https://hublytix.ai/terms): Set the terms for using the site, buying products and engaging Hublytix.
+- [Refund and Cancellation Policy](https://hublytix.ai/refunds): Explain refunds, rescheduling and cancellation for products, calls and engagements.
+- [Cookie Policy](https://hublytix.ai/cookies): Explain cookies, analytics and consent choices.
 
 ## Contact
 
