@@ -1,0 +1,9 @@
+{
+  "name": "hublytix-site-src",
+  "private": true,
+  "description": "Source and static prerender build for the hublytix.ai marketing pages. Output goes to ../public. Run: npm install && npm run build",
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}

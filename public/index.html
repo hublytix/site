@@ -2,38 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add('js')</script>
-<!-- ═══ CONSENT MODE FIRST, AND IT MUST RUN BEFORE gtag.js LOADS ═══
-     Analytics storage is granted by default so an unanswered banner is
-     still counted in GA4; visitors can opt out. Ad storage stays denied
-     until they accept. A default that arrives after gtag.js has already
-     initialised is a default that never applied.
-     /consent.js lifts ad storage when they accept, and is the only thing
-     that ever loads Factors.ai. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted',functionality_storage:'granted',security_storage:'granted',wait_for_update:500});
-  /* A stored choice is applied here, before gtag.js reads the queue, so a
-     returning visitor who opted out is denied from the first hit, and one
-     who accepted also gets ad storage. No page_view is re-sent on Accept:
-     the first hit already went out with analytics granted. */
   (function(){var v=null;try{v=window.localStorage.getItem('hublytix_consent_v1')}catch(e){}
     if(v!=='granted'&&v!=='denied'){try{var m=document.cookie.match(/(?:^|; )hublytix_consent_v1=([^;]*)/);v=m?decodeURIComponent(m[1]):null}catch(e){}}
     if(v==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}
     else if(v==='denied'){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});}})();
   gtag('set','url_passthrough',true);
 </script>
-
-<!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-16PXYCNETK"></script>
 <script>
   gtag('js', new Date());
   gtag('config', 'G-16PXYCNETK');
 </script>
-
-<!-- Meta Pixel. Consent starts revoked, matching the Google default
-     above; /consent.js grants it on Accept. No events are sent until then. -->
 <script>
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -50,877 +34,335 @@
 <noscript><img height="1" width="1" style="display:none"
   src="https://www.facebook.com/tr?id=1903002924464029&ev=PageView&noscript=1"
 /></noscript>
-
-<!-- Cookie banner, and the consent-gated Factors.ai loader. Deferred because
-     it renders into <body>; the consent DEFAULT above cannot be deferred. -->
 <script src="/consent.js" defer></script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>AI for D2C Growth | AI Enablement for Indian D2C Brands | Hublytix</title>
-<meta name="description" content="AI enablement for founder-led Indian D2C brands (₹1–20 Cr). AI ad-creative engines for Meta, WhatsApp support and COD confirmation, AI catalog content. Book a ₹249 founding call.">
+<title>Hublytix: Built for the AI Era | Agents, Growth, Design</title>
+<meta name="description" content="Hublytix orchestrates AI agents, growth marketing and design as one system, for daily operations and for a web read by both humans and agents.">
 <link rel="canonical" href="https://hublytix.ai/">
-<meta name="theme-color" content="#0057FF">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#060B19">
 <meta property="og:site_name" content="Hublytix">
 <meta property="og:locale" content="en_IN">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://hublytix.ai/">
-<meta property="og:title" content="Hublytix | AI for D2C growth">
-<meta property="og:description" content="The Meta Ads author who builds your AI creative engine. AI enablement for founder-led Indian D2C brands. Book a ₹249 founding call.">
-<meta property="og:image" content="https://hublytix.ai/assets/og-ai-d2c-1200x630.png">
+<meta property="og:title" content="Hublytix: Built for the AI Era | Agents, Growth, Design">
+<meta property="og:description" content="Hublytix orchestrates AI agents, growth marketing and design as one system, for daily operations and for a web read by both humans and agents.">
+<meta property="og:image" content="https://hublytix.ai/assets/og-hublytix-1200x630.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hublytix | AI for D2C growth. Book a ₹249 founding call.">
-<meta property="og:type" content="website">
+<meta property="og:image:alt" content="Hublytix. Built for the AI Era. Orchestrated.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Hublytix | AI for D2C growth">
-<meta name="twitter:description" content="AI enablement for founder-led Indian D2C brands. Book a ₹249 founding call.">
-<meta name="twitter:image" content="https://hublytix.ai/assets/og-ai-d2c-1200x630.png">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon-blue.svg">
+<meta name="twitter:title" content="Hublytix: Built for the AI Era | Agents, Growth, Design">
+<meta name="twitter:description" content="Hublytix orchestrates AI agents, growth marketing and design as one system, for daily operations and for a web read by both humans and agents.">
+<meta name="twitter:image" content="https://hublytix.ai/assets/og-hublytix-1200x630.png">
+<link rel="icon" type="image/svg+xml" href="/assets/hublytix-favicon-final.svg">
 <link rel="apple-touch-icon" href="/assets/favicon-blue-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --paper:#F8F7F4; --white:#FFFFFF;
-  --blue:#0057FF; --blue-hover:#0049D9;
-  --ink:#24365A; --ink-2:#3C5077; --muted:#728096;
-  --line:#E4E7EC; --tint:#EDF2FE; --green:#13846B;
-}
-*{box-sizing:border-box}
-html{background:var(--paper)}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{
-  margin:0;background:var(--paper);color:var(--ink);
-  font-family:'Space Grotesk',system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-  overflow-x:hidden;line-height:1.6;
-}
-a{color:var(--blue);text-decoration:none}
-a:hover{color:#2E77FF}
-::selection{background:rgba(0,87,255,.16);color:var(--ink)}
-img{max-width:100%}
-h1,h2,h3,p,ul,ol{margin:0}
-ul,ol{padding:0;list-style:none}
-:focus-visible{outline:3px solid #82ACFF;outline-offset:3px;border-radius:4px}
-
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,36px)}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--muted)}
-
-h1{font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-1.8px;font-weight:500;text-wrap:balance}
-h2{font-size:clamp(26px,3.2vw,36px);line-height:1.16;letter-spacing:-1px;font-weight:500;text-wrap:balance}
-h3{font-size:18px;line-height:1.35;letter-spacing:-.3px;font-weight:500}
-.lead{font-size:clamp(16px,1.7vw,19px);line-height:1.65;color:var(--ink-2);max-width:62ch}
-.small{font-size:14px;line-height:1.65;color:var(--muted);max-width:70ch}
-
-/* ── nav ── */
-header{position:sticky;top:0;z-index:60;background:rgba(248,247,244,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;padding-block:12px}
-.nav > a:first-child{flex:none;display:flex;align-items:center;min-height:44px}.nav img{height:44px;width:auto;display:block}
-.nav-links{display:flex;gap:2px;margin-left:auto;align-items:center}
-.nav-links a{color:var(--ink-2);font-size:14.5px;font-weight:500;padding:7px 11px;border-radius:8px}
-.nav-links a:hover{color:var(--blue);background:rgba(0,87,255,.06)}
-.nav-cta{background:var(--blue);color:#fff !important;font-size:14.5px;font-weight:500;padding:11px 16px;border-radius:9px;flex:none}
-.nav-cta:hover{background:var(--blue-hover)}
-.nav-toggle{display:none;width:44px;height:44px;flex:none;border-radius:10px;border:1px solid var(--line);background:var(--white);cursor:pointer;padding:0;align-items:center;justify-content:center}
-.nav-toggle span{display:block;width:17px;height:2px;background:var(--ink);border-radius:2px;position:relative}
-.nav-toggle span::before,.nav-toggle span::after{content:'';position:absolute;left:0;width:17px;height:2px;background:var(--ink);border-radius:2px}
-.nav-toggle span::before{top:-5px}.nav-toggle span::after{top:5px}
-@media (max-width:900px){.nav{row-gap:0}
-  .nav-links{display:none;order:4;flex:1 0 100%;width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:4px;padding:12px 0 14px;border-top:1px solid var(--line)}
-  header.open .nav-links{display:flex}
-  .nav-links a{padding:12px 2px;font-size:15px}
-  .nav-cta{order:2;margin-left:auto}
-  .nav-toggle{display:flex;order:3;margin-left:8px}
-  .nav img{height:36px}
-}
-
-/* ── meta ads fix kit strip ── */
-.kit-strip{background:var(--tint);border-bottom:1px solid var(--line);text-align:center}
-.kit-strip a{display:block;padding:14px 16px;font-size:14.5px;font-weight:500;color:var(--ink);line-height:1.4}
-.kit-strip a:hover{color:var(--blue)}
-
-@media (max-width:379px){
-  .nav{gap:10px 12px}
-  .nav img{height:28px}
-  .nav-cta{padding:11px 12px;font-size:13.5px}
-  .nav-toggle{margin-left:4px}
-}
-
-/* ── sections ── */
-section{padding:clamp(56px,7vw,92px) 0;position:relative}
-.hero{padding-top:clamp(44px,5vw,72px);padding-bottom:clamp(40px,5vw,64px)}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,60px);align-items:center}
-@media (min-width:901px){.hero-grid{grid-template-columns:1.25fr .75fr}}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--tint);color:var(--blue);border-radius:100px;padding:6px 14px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;margin-bottom:22px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--blue);color:#fff !important;font-size:15px;font-weight:500;padding:14px 24px;border-radius:10px;transition:background .2s,transform .2s}
-.btn:hover{background:var(--blue-hover);transform:translateY(-1px)}
-.btn-ghost{background:var(--white);color:var(--ink) !important;border:1px solid var(--line)}
-.btn-ghost:hover{background:#fff;border-color:#B9CFFF;transform:translateY(-1px)}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
-.card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:24px}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(2,1fr)}
-.g3{grid-template-columns:repeat(3,1fr)}
-@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
-
-/* ── proof ── */
-.proof{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);margin-top:30px}
-.proof>div{padding:26px}
-.proof>div+div{border-left:1px solid var(--line)}
-.proof .n{font-size:44px;line-height:1;letter-spacing:-2px;font-weight:500;font-family:'IBM Plex Mono',monospace}
-.proof .miss .n{color:#9C3617}
-.proof .hit .n{color:var(--green)}
-.proof .lbl{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.6}
-@media(max-width:640px){.proof{grid-template-columns:1fr}.proof>div+div{border-left:0;border-top:1px solid var(--line)}}
-
-/* ── tiers ── */
-.tier{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
-.tier:first-of-type{border-top:0}
-.tier b{font-weight:500;font-size:16px}
-.tier .t-tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-top:5px}
-@media(max-width:640px){.tier{grid-template-columns:1fr;gap:6px}}
-
-/* ── steps ── */
-.step{display:grid;grid-template-columns:38px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.step:first-of-type{border-top:0}
-.step .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blue);border:1px solid #DCE7FE;background:var(--tint);border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
-
-/* ── pricing ── */
-.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-@media (max-width:960px){.price{grid-template-columns:1fr 1fr}.plan:last-child{grid-column:1/-1}}
-@media (max-width:640px){.price{grid-template-columns:1fr}.plan:last-child{grid-column:auto}}
-.plan{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column}
-.plan.hi{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,87,255,.08)}
-.plan .amt{font-size:44px;letter-spacing:-2px;font-weight:500;line-height:1.1;margin:14px 0 4px}
-.plan .amt small{font-size:14px;letter-spacing:0;color:var(--muted)}
-.plan ul{margin:20px 0 24px;display:grid;gap:11px}
-.plan li{font-size:14px;color:var(--ink-2);display:flex;gap:10px;line-height:1.55}
-.plan li::before{content:'';flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--tint);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230057FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
-  background-size:12px;background-position:center;background-repeat:no-repeat}
-.plan .btn{margin-top:auto}
-
-/* ── faq ── */
-details{border-top:1px solid var(--line)}
-details:first-of-type{border-top:0}
-summary{cursor:pointer;list-style:none;font-size:16.5px;font-weight:500;display:flex;gap:14px;align-items:flex-start;padding:18px 0}
-summary::-webkit-details-marker{display:none}
-summary::after{content:'+';margin-left:auto;color:var(--blue);font-size:20px;line-height:1;flex:none}
-details[open] summary::after{content:'–'}
-details p{margin-top:0;padding-bottom:18px;color:var(--ink-2);font-size:14.5px;line-height:1.7;max-width:66ch}
-
-/* ── footer ── */
-footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:13.5px}
-.f-row{display:flex;flex-wrap:wrap;gap:2px 26px;align-items:center}
-.f-row a{color:var(--muted);display:inline-block;padding:11px 0}
-.f-row a:hover{color:var(--blue)}
-.note{background:var(--white);border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:0 10px 10px 0;padding:20px 22px;margin-top:28px}
-@media (hover:none){.btn:hover,.btn-ghost:hover,.post-card:hover,.card:hover{transform:none}}
-
-/* ── AI enabler additions ── */
-.hero h1 em{font-style:normal;color:var(--blue)}
-.hero-card{background:var(--white);border:1px solid #DCE5F3;border-radius:16px;padding:26px 24px;box-shadow:0 10px 30px rgba(56,83,128,.06)}
-.hero-card .mono{display:block;margin-bottom:10px}
-.hero-card .amt{font-size:48px;letter-spacing:-2px;font-weight:500;line-height:1}
-.hero-card .amt s{font-size:20px;color:var(--muted);letter-spacing:0;margin-left:8px}
-.hero-card ul{margin:18px 0 22px;display:grid;gap:10px}
-.hero-card .btn{width:100%}
-.ticks li,.hero-card li{font-size:14.5px;color:var(--ink-2);display:flex;gap:10px;line-height:1.55}
-.ticks li::before,.hero-card li::before{content:'';flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--tint);
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230057FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E");
-  background-size:12px;background-position:center;background-repeat:no-repeat}
-.ticks{display:grid;gap:10px;margin-top:22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
-.chips span{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.04em;background:var(--white);border:1px solid var(--line);border-radius:100px;padding:6px 12px;color:var(--ink-2)}
-.alt{background:var(--white);border-block:1px solid var(--line)}
-.sec-head{max-width:720px}
-.sec-head h2{margin-top:10px}
-.sec-head .lead{margin-top:14px}
-.stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--white);margin-top:32px}
-.stats>div{padding:26px}
-.stats>div+div{border-left:1px solid var(--line)}
-.stats .n{font-size:48px;line-height:1;letter-spacing:-2px;font-weight:500;font-family:'IBM Plex Mono',monospace;color:var(--blue)}
-.stats .n.lo{color:#9C3617}
-.stats p{font-size:14.5px;color:var(--ink-2);margin-top:12px;line-height:1.6}
-.stats cite{display:block;font-style:normal;font-size:12.5px;color:var(--muted);margin-top:10px}
-.stats cite a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
-@media(max-width:640px){.stats{grid-template-columns:1fr}.stats>div+div{border-left:0;border-top:1px solid var(--line)}}
-.card h3{margin-bottom:8px}
-.card p{font-size:14.5px;color:var(--ink-2);line-height:1.65}
-.card .ic{width:38px;height:38px;border-radius:10px;background:var(--tint);color:var(--blue);display:grid;place-items:center;margin-bottom:16px}
-.card .ic svg{width:20px;height:20px}
-.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-@media (max-width:960px){.pkgs{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.pkgs{grid-template-columns:1fr}}
-.pkg{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column}
-.pkg.hi{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,87,255,.08)}
-.pkg .tag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pkg h3{margin-top:8px}
-.pkg .amt{font-size:26px;letter-spacing:-.8px;font-weight:500;line-height:1.2;margin:12px 0 2px}
-.pkg .amt small{display:block;font-size:13px;letter-spacing:0;color:var(--muted);font-weight:400;margin-top:4px}
-.pkg ul{margin:16px 0 0;display:grid;gap:9px}
-.pkg li{font-size:14px;color:var(--ink-2);display:flex;gap:10px;line-height:1.55}
-.pkg li::before{content:'';flex:none;width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:9px}
-.pkg .btn{margin-top:22px}
-.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px;counter-reset:s}
-@media(max-width:820px){.ladder{grid-template-columns:1fr}}
-.ladder li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
-.ladder .num{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--blue);border:1px solid #DCE7FE;background:var(--tint);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;margin-bottom:14px}
-.ladder b{display:block;font-weight:500;font-size:17px}
-.ladder .when{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);margin-top:4px;display:block}
-.ladder p{font-size:14.5px;color:var(--ink-2);margin-top:10px;line-height:1.65}
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,60px);align-items:start}
-@media(max-width:820px){.about{grid-template-columns:1fr}}
-.book{display:flex;gap:16px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:24px}
-.book .cover{flex:none;width:58px;height:92px;border-radius:3px;object-fit:cover;display:block;background:var(--tint)}
-.book b{display:block;font-weight:500}
-.book small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
-.book-feature{display:grid;grid-template-columns:minmax(200px,280px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.book-cover{position:relative;max-width:280px}
-.book-cover::before{content:'';position:absolute;inset:14% -10% -12% 8%;background:radial-gradient(ellipse at center,rgba(36,54,90,.2),transparent 70%);filter:blur(18px);z-index:-1;pointer-events:none}
-.book-cover img{width:100%;height:auto;display:block;border-radius:3px 8px 8px 3px;background:var(--tint);box-shadow:0 28px 50px -18px rgba(36,54,90,.45),6px 0 18px -10px rgba(0,0,0,.18)}
-.book-feature .by{color:var(--muted);margin-top:8px;font-size:15.5px}
-.book-feature .lead{margin-top:18px}
-.book-price{font-size:28px;letter-spacing:-.8px;font-weight:500;margin:22px 0 20px;line-height:1}
-.book-price small{margin-left:8px;font-size:13.5px;letter-spacing:0;color:var(--muted);font-weight:400}
-@media(max-width:720px){
-  .book-feature{grid-template-columns:1fr;justify-items:center;text-align:center}
-  .book-cover{width:min(200px,58vw)}
-  .book-feature .lead{margin-left:auto;margin-right:auto}
-  .book-feature .btn{width:100%;max-width:320px}
-}
-.final{background:var(--ink);color:#fff;border-radius:18px;padding:clamp(30px,5vw,56px);display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center}
-.final h2{color:#fff}
-.final p{color:#C9D3E6;margin-top:12px;max-width:56ch}
-.final .btn{background:#fff;color:var(--ink) !important}
-.final .btn:hover{background:#EDF2FE}
-.final .small{color:#9FB0CE;margin-top:12px}
-@media(max-width:820px){.final{grid-template-columns:1fr}}
-.cta-short{display:none}
-@media (max-width:479px){.cta-long{display:none}.cta-short{display:inline}}
-.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
-.skip:focus{left:12px}
-
-/* ═══ Motion layer ═══
-   Transform/opacity only. Everything is visible by default; .js gates the
-   scroll-reveal hidden state so a page without JS shows all content.
-   prefers-reduced-motion turns all of it off at the bottom. */
-:root{--ease:cubic-bezier(.22,1,.36,1);interpolate-size:allow-keywords}
-html{scroll-padding-top:84px}
-
-/* progress bar */
-.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:80;background:linear-gradient(90deg,#0057FF,#6E8BFF,#00B3A4);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
-
-/* sticky nav: gains depth after scrolling */
-header{transition:background-color .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
-header.scrolled{background:rgba(248,247,244,.72);box-shadow:0 10px 30px -12px rgba(36,54,90,.18);border-bottom-color:transparent}
-
-/* hero: slow orbs + entrance */
-.hero{overflow:hidden;isolation:isolate}
-.hero::before,.hero::after{content:'';position:absolute;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none;will-change:transform}
-.hero::before{width:520px;height:520px;top:-180px;right:-120px;background:radial-gradient(circle,rgba(0,87,255,.30),rgba(0,87,255,0) 70%);animation:orbA 18s ease-in-out infinite alternate}
-.hero::after{width:420px;height:420px;bottom:-200px;left:-120px;background:radial-gradient(circle,rgba(0,179,164,.22),rgba(0,179,164,0) 70%);animation:orbB 22s ease-in-out infinite alternate}
-@keyframes orbA{to{transform:translate3d(-120px,90px,0) scale(1.15)}}
-@keyframes orbB{to{transform:translate3d(140px,-70px,0) scale(1.1)}}
-.hero h1 em{background:linear-gradient(100deg,#0057FF 0%,#5B7CFF 35%,#00A3B4 60%,#0057FF 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:inkShift 9s ease-in-out infinite alternate}
-@keyframes inkShift{to{background-position:100% 0}}
-@keyframes riseIn{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:none}}
-@keyframes cardIn{from{opacity:0;transform:translate3d(0,30px,0) scale(.97)}to{opacity:1;transform:none}}
-.hero-grid>div>*{animation:riseIn .9s var(--ease) both}
-.hero-grid>div>:nth-child(1){animation-delay:.05s}
-.hero-grid>div>:nth-child(2){animation-delay:.15s}
-.hero-grid>div>:nth-child(3){animation-delay:.27s}
-.hero-grid>div>:nth-child(4){animation-delay:.39s}
-.hero-grid>div>:nth-child(5){animation-delay:.5s}
-.hero-card{animation:cardIn 1.05s var(--ease) .35s both}
-.hero-card .amt s{position:relative;text-decoration:none}
-.hero-card .amt s::after{content:'';position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--muted);transform-origin:0 50%;animation:strike .6s var(--ease) 1.2s both}
-@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.eyebrow{position:relative}
-.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(0,87,255,.45);animation:pulse 2.4s ease-out infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,87,255,.45)}70%,100%{box-shadow:0 0 0 9px rgba(0,87,255,0)}}
-
-/* buttons: sheen + smooth colour */
-.btn,.nav-cta{position:relative;overflow:hidden;isolation:isolate;transition:background-color .3s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease),border-color .3s var(--ease)}
-.btn::after,.nav-cta::after{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:0;width:60%;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.38) 50%,transparent 80%);transform:translateX(-120%) skewX(-12deg);transition:transform .8s var(--ease);pointer-events:none}
-.btn:hover::after,.nav-cta:hover::after,.btn:focus-visible::after{transform:translateX(260%) skewX(-12deg)}
-.btn:not(.btn-ghost):hover{box-shadow:0 12px 28px -10px rgba(0,87,255,.55)}
-.btn-ghost::after{background:linear-gradient(105deg,transparent 20%,rgba(0,87,255,.10) 50%,transparent 80%)}
-.btn:active,.nav-cta:active{transform:translateY(0) scale(.98)}
-
-/* cards lift */
-.card,.pkg,.ladder li,.hero-card,.stats>div,.book{transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s var(--ease)}
-.card:hover,.pkg:hover,.ladder li:hover{transform:translateY(-5px);box-shadow:0 22px 44px -22px rgba(36,54,90,.28);border-color:#CFDBF5}
-.pkg.hi:hover{box-shadow:0 0 0 3px rgba(0,87,255,.10),0 26px 50px -22px rgba(0,87,255,.35)}
-.hero-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -24px rgba(36,54,90,.30)}
-.card .ic{transition:transform .5s var(--ease),background-color .3s}
-.card:hover .ic{transform:rotate(-8deg) scale(1.08);background:#E0E9FF}
-.ladder .num{transition:transform .5s var(--ease),background-color .3s,color .3s}
-.ladder li:hover .num{transform:scale(1.12);background:var(--blue);color:#fff}
-.book:hover{transform:translateY(-3px);box-shadow:0 18px 36px -20px rgba(36,54,90,.3)}
-.book .cover{animation:float 5s ease-in-out infinite;box-shadow:0 10px 20px -8px rgba(0,40,140,.45)}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(-1deg)}}
-.book-cover img{animation:bookFloat 5.5s ease-in-out infinite;transform-origin:50% 80%}
-@keyframes bookFloat{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-8px) rotate(.4deg)}}
-.book-cover{transition:transform .45s var(--ease)}
-.book-cover:hover{transform:translateY(-4px)}
-.chips span{transition:transform .35s var(--ease),border-color .3s,color .3s}
-.chips span:hover{transform:translateY(-2px);border-color:#B9CFFF;color:var(--blue)}
-
-/* animated underlines on text links */
-.lead a,cite a,.final .small a,.f-row a{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0% 1px;transition:background-size .4s var(--ease),color .3s}
-.lead a,cite a,.final .small a{background-size:100% 1px}
-.lead a:hover,cite a:hover,.final .small a:hover{background-size:0% 1px;background-position:100% 100%}
-.f-row a:hover{background-size:100% 1px}
-.nav-links a{position:relative;transition:color .3s,background-color .3s}
-@media (min-width:901px){.nav-links a::after{content:'';position:absolute;left:11px;right:11px;bottom:3px;height:1.5px;background:var(--blue);transform:scaleX(0);transform-origin:100% 50%;transition:transform .4s var(--ease)}
-  .nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:0 50%}
-  .nav-links a.active{color:var(--blue)}}
-
-/* mobile menu */
-@keyframes menuIn{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
-@media (max-width:900px){
-  header.open .nav-links{animation:menuIn .35s var(--ease) both}
-  header.open .nav-links a{animation:menuIn .4s var(--ease) both}
-  header.open .nav-links a:nth-child(2){animation-delay:.04s}
-  header.open .nav-links a:nth-child(3){animation-delay:.08s}
-  header.open .nav-links a:nth-child(4){animation-delay:.12s}
-  header.open .nav-links a:nth-child(5){animation-delay:.16s}
-  .nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{transition:transform .35s var(--ease),background-color .2s,top .35s var(--ease)}
-  header.open .nav-toggle span{background:transparent}
-  header.open .nav-toggle span::before{top:0;transform:rotate(45deg)}
-  header.open .nav-toggle span::after{top:0;transform:rotate(-45deg)}
-}
-
-/* FAQ: smooth open where the browser supports ::details-content */
-details::details-content{block-size:0;overflow:hidden;transition:block-size .45s var(--ease),content-visibility .45s allow-discrete}
-details[open]::details-content{block-size:auto}
-summary{transition:color .3s}
-summary:hover{color:var(--blue)}
-summary::after{transition:transform .4s var(--ease)}
-details[open] summary::after{content:'+';transform:rotate(45deg)}
-details p{transition:opacity .4s var(--ease),transform .45s var(--ease)}
-details:not([open]) p{opacity:0;transform:translateY(-6px)}
-
-/* final CTA glow */
-.final{position:relative;overflow:hidden;isolation:isolate}
-.final::before{content:'';position:absolute;z-index:-1;width:480px;height:480px;right:-140px;top:-220px;border-radius:50%;background:radial-gradient(circle,rgba(91,124,255,.45),rgba(91,124,255,0) 70%);filter:blur(30px);animation:orbA 16s ease-in-out infinite alternate}
-
-/* scroll reveal (JS adds .reveal; no JS = nothing hidden) */
-.js .reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
-.js .reveal.in{opacity:1;transform:none}
-.stats .n{font-variant-numeric:tabular-nums}
-
-@media (hover:none){.card:hover,.pkg:hover,.ladder li:hover,.hero-card:hover,.book:hover,.book-cover:hover{transform:none}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .reveal{opacity:1;transform:none}
-  .hero-card .amt s::after{transform:scaleX(1)}
-  .progress{display:none}
-}
-</style>
-
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@graph": [
-  {
-   "@type": "ProfessionalService",
-   "@id": "https://hublytix.ai/#service",
-   "name": "Hublytix | AI for D2C growth",
-   "url": "https://hublytix.ai/",
-   "email": "hello@hublytix.ai",
-   "areaServed": "IN",
-   "description": "AI enablement for founder-led Indian D2C brands: AI ad-creative engines for Meta, WhatsApp support and COD confirmation, AI catalog content and monthly AI growth retainers.",
-   "founder": {
-    "@id": "https://hublytix.ai/#gowtham"
-   },
-   "makesOffer": [
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="ld-json">{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-     "@type": "Offer",
-     "name": "AI Opportunity Call (founding price)",
-     "price": "249",
-     "priceCurrency": "INR",
-     "description": "30-minute call plus a 1-page AI plan. Founding price for the first 20 founders, then ₹999."
-    },
-    {
-     "@type": "Offer",
-     "name": "AI Growth Audit",
-     "priceSpecification": {
-      "@type": "PriceSpecification",
-      "minPrice": "15000",
-      "maxPrice": "25000",
-      "priceCurrency": "INR"
-     }
-    },
-    {
-     "@type": "Offer",
-     "name": "AI Growth Retainer",
-     "priceSpecification": {
-      "@type": "UnitPriceSpecification",
-      "minPrice": "40000",
-      "maxPrice": "75000",
-      "priceCurrency": "INR",
-      "unitText": "MONTH"
-     }
+      "@type": "Organization",
+      "@id": "https://hublytix.ai/#org",
+      "name": "Hublytix",
+      "url": "https://hublytix.ai",
+      "logo": "https://hublytix.ai/assets/hublytix-logo-final.svg",
+      "slogan": "Built for the AI Era. Orchestrated.",
+      "description": "One AI-orchestrated system of agent deployment, digital growth and design for B2B, B2C and D2C brands."
     }
-   ]
-  },
-  {
-   "@type": "Person",
-   "@id": "https://hublytix.ai/#gowtham",
-   "name": "Gowtham R",
-   "jobTitle": "AI enablement for D2C brands",
-   "worksFor": {
-    "@id": "https://hublytix.ai/#service"
-   }
-  },
-  {
-   "@type": "Book",
-   "name": "Meta Ads Reimagined: A Playbook for DTC Visionaries",
-   "author": {
-    "@id": "https://hublytix.ai/#gowtham"
-   },
-   "url": "https://www.amazon.in/dp/B0DZG7GV6W",
-   "image": "https://hublytix.ai/assets/meta-ads-reimagined-cover.jpg",
-   "bookFormat": "https://schema.org/EBook",
-   "inLanguage": "en",
-   "datePublished": "2025-03-05"
-  },
-  {
-   "@type": "FAQPage",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "Why is the call only ₹249?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It's a founding price for the first 20 founders while I build case studies. After that the call is ₹999 for 30 minutes. Either way, the fee is credited toward the AI Growth Audit if you book it within 14 days."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What happens on the call?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Before the call you fill in a short form: store URL, monthly revenue band, ad spend, team size, your top two problems and the tools you use. On the call we go through where AI can save money or time first. Within 24 hours you get a 1-page AI plan with three ranked quick wins you can act on with or without me."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Who is this for?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Founder-led Indian D2C brands doing roughly ₹1–20 Cr a year, usually on Shopify, spending on Meta ads, with a team of 3–25 and no in-house AI person. Beauty and personal care, fashion, food and beverage, and health and supplements are the best fit."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Who is this not for?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Brands under about ₹50 lakh a year, which usually don't have the budget yet, and brands above ₹150 Cr, which typically have in-house teams and large agencies."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do I need to buy any AI tools?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Not to start. The audit is vendor-neutral and I take no tool commissions. Where a tool makes sense, like a WhatsApp platform for support and COD confirmation, I'll recommend it and set it up on your account."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Will you push me into a retainer?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "No. The call ends with an offer of the audit if it makes sense, with no hard pitch. Many brands only need the audit or one sprint. The retainer exists for brands that want the work run every month."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How do I pay and book?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Bookings and payments run through Topmate, which takes UPI. Until the booking page goes live, the button opens an email to hello@hublytix.ai and I'll reply with a slot."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What about the Hublytix HubSpot tool?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It's still running. The HubSpot duplicate-contact finder has moved to its own page, and existing accounts still sign in at app.hublytix.ai."
-     }
-    }
-   ]
-  }
- ]
-}
-</script>
+  ]
+}</script>
+<script type="module" src="/assets/hublytix-app.a9cbc2a204.js"></script>
 </head>
 <body>
-<div class="progress" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
+<div id="root"><style>
+:root{--bg:#060B19;--navy:#10203C;--ink2:#24365A;--blue:#0057FF;--blue2:#2E77FF;--deep:#0041BD;--green:#13846B;--mint:#45D6B2;--sky:#8CB4FF;
+--ink:#F4F7FF;--body:#B4C1DF;--muted:#8592B4;--line:rgba(148,178,255,.15);--glass:linear-gradient(160deg,rgba(46,119,255,.11),rgba(36,54,90,.20) 45%,rgba(16,32,60,.38));
+--display:'Outfit',sans-serif;--sans:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark;background:var(--bg)}
+body{background:var(--bg);color:var(--body);font-family:var(--sans);font-size:16px;line-height:1.65}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+radial-gradient(900px 600px at 85% -5%,rgba(0,87,255,.30),transparent 65%),
+radial-gradient(700px 520px at -10% 35%,rgba(0,65,189,.28),transparent 65%),
+radial-gradient(700px 500px at 70% 105%,rgba(19,132,107,.20),transparent 65%),var(--bg)}
+.sky:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.06) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 0,#000 10%,transparent 75%)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:var(--sky);text-decoration:none}
+strong{color:var(--ink);font-weight:700}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+h1,h2,h3,h4{color:var(--ink);line-height:1.18;text-wrap:balance;overflow-wrap:break-word}
+h1,h2{font-family:var(--display);font-weight:800;letter-spacing:-.025em}
+h1{font-size:clamp(38px,5.4vw,68px);line-height:1.06;background:linear-gradient(105deg,#fff 30%,#A9C6FF 70%,#4C8BFF);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sky)}
+.eyebrow:before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--blue2));box-shadow:0 0 10px var(--blue2)}
 
-<div class="kit-strip"><a href="/meta-ads-fix-kit">Spending on Meta ads but no sales? Get the ₹199 Meta Ads Fix Kit</a></div>
+.banner{background:rgba(3,7,18,.9);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.banner button{color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:11.5px;transition:.25s var(--ease)}
+.banner button:hover{border-color:var(--blue2);box-shadow:0 0 18px rgba(46,119,255,.45)}
+.banner button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue2);color:#fff}
 
-<header id="hdr">
-  <div class="wrap nav">
-    <a href="/" aria-label="Hublytix home"><img src="/assets/hublytix-wordmark-blue.svg" alt="Hublytix" width="300" height="72"></a>
-    <nav class="nav-links" id="navmenu" aria-label="Main">
-      <a href="#problem">Why AI</a>
-      <a href="#packages">Packages</a>
-      <a href="#how">How it works</a>
-      <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="nav-cta js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call"><span class="cta-long">Book ₹249 call</span><span class="cta-short">Book call</span></a>
-    <button class="nav-toggle" id="tgl" type="button" aria-controls="navmenu" aria-expanded="false" aria-label="Open menu"><span></span></button>
-  </div>
-</header>
+.top{position:sticky;top:0;z-index:30}
+.header{position:relative;z-index:2;background:rgba(6,11,25,.78);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:88px;max-width:1240px}
+.wordmark{display:block;width:252px;height:auto;aspect-ratio:723.5/98}
+.brand .wordmark{width:280px;max-width:100%}
+.drawer-brand{display:none}
+.logo svg{transition:filter .3s}.logo:hover svg{filter:drop-shadow(0 0 12px rgba(46,119,255,.75))}
+.nav{display:flex;align-items:center;gap:1px}
+.nav>button:not(.btn),.drop>button{position:relative;padding:8px 9px;font-size:14px;font-weight:500;color:var(--body);white-space:nowrap;transition:color .2s}
+.nav>button:not(.btn):after,.drop>button:after{content:"";position:absolute;left:9px;right:9px;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue2),var(--mint));transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav>button:hover,.drop>button:hover,.nav .on,.drop>button.on{color:#fff!important}
+.nav>button:hover:after,.drop>button:hover:after,.nav .on:after,.drop>button.on:after{transform:scaleX(1)}
+.drop{position:relative}
+.menu{position:absolute;top:100%;left:0;min-width:290px;background:#0B1530;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(0,87,255,.18);display:none}
+.drop:hover .menu,.drop:focus-within .menu{display:block;animation:fadeIn .2s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;font-size:14px;color:var(--body)}
+.menu button:hover{background:rgba(46,119,255,.18);color:#fff}
+.burger{display:none;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-weight:500;color:var(--ink)}
 
-<main id="main">
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">AI for D2C growth · India</span>
-      <h1>Your AI creative engine, <em>built by the Meta Ads author.</em></h1>
-      <p class="lead" style="margin-top:20px">I help founder-led D2C brands put AI to work where it pays back first: more ad creatives every week, fewer COD returns, faster support, better product pages. Without hiring a bigger team.</p>
-      <div class="cta-row">
-        <a class="btn js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Book a ₹249 founding call</a>
-        <a class="btn btn-ghost" href="#packages">See packages</a>
-      </div>
-      <div class="chips" aria-label="Who it's for">
-        <span>Shopify D2C · ₹1–20 Cr/yr</span><span>Beauty</span><span>Fashion</span><span>Food &amp; beverage</span><span>Health</span>
-      </div>
-    </div>
-    <aside class="hero-card" aria-label="Founding call offer">
-      <span class="mono">Founding offer · first 20 founders</span>
-      <p class="amt">₹249 <s>₹999</s></p>
-      <p class="small" style="margin-top:6px">AI Opportunity Call · 30 minutes</p>
-      <ul>
-        <li>Where AI saves you money first, for your brand</li>
-        <li>1-page AI plan with 3 ranked quick wins, within 24 hours</li>
-        <li>Fee credited toward the audit if you book it in 14 days</li>
-      </ul>
-      <a class="btn js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Book my ₹249 call</a>
-    </aside>
-  </div>
-</section>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(120deg,#2E77FF,#0057FF 45%,#0041BD);color:#fff;box-shadow:0 0 0 1px rgba(140,180,255,.3) inset,0 8px 30px rgba(0,87,255,.45)}
+.btn.pri:hover{box-shadow:0 0 0 1px rgba(190,215,255,.6) inset,0 12px 44px rgba(0,87,255,.75)}
+.btn.sec{border-color:rgba(148,178,255,.35);color:var(--ink);background:rgba(148,178,255,.06)}
+.btn.sec:hover{border-color:var(--sky);box-shadow:0 0 26px rgba(46,119,255,.35)}
+.btn.sm{padding:8px 16px;font-size:13.5px}
+.link{color:var(--sky);font-weight:700;font-size:15px;text-align:left;transition:color .2s,text-shadow .2s}
+.link:hover{color:#fff;text-shadow:0 0 16px rgba(90,150,255,.9)}
 
-<section class="alt" id="problem">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">The gap</span>
-      <h2>Most brands are trying AI. Few are getting results.</h2>
-      <p class="lead">D2C teams are already experimenting with AI in ads and support. The hard part is turning experiments into a system that ships every week and shows up in CAC, RTO and repeat rate.</p>
-    </div>
-    <div class="stats">
-      <div>
-        <p class="n">66%</p>
-        <p>of Indian brands already use generative AI.</p>
-        <cite>Adobe survey of 402 marketers, 2024 · <a href="https://www.adobe.com/content/dam/cc/in/about-adobe/newsroom/pdfs/2025/Press%20Release_Indian%20Consumers%20Expect%20Brands%20to%20Maximise%20the%20Value%20Exchange%20with%20Generative%20AI_Adobe%20Study.pdf" rel="noopener" target="_blank">source</a></cite>
-      </div>
-      <div>
-        <p class="n lo">23%</p>
-        <p>of Indian businesses show measurable results from it.</p>
-        <cite>Adobe AI and Digital Trends 2025, June 2025 · <a href="https://news.adobe.com/news/downloads/pdfs/2025/06/06042025-ai-and-digital-trends-2025-in-media-alert.pdf" rel="noopener" target="_blank">source</a></cite>
-      </div>
-    </div>
-    <p class="small" style="margin-top:18px">The space between those two numbers is where I work.</p>
-  </div>
-</section>
+.subnav{border-bottom:1px solid var(--line);background:rgba(9,17,38,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;align-items:center;scrollbar-width:none}
+.chip{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:500;background:rgba(148,178,255,.05);color:var(--body);transition:.25s var(--ease)}
+.chip:hover{border-color:var(--blue2);color:#fff}
+.chip.on{background:linear-gradient(120deg,#2E77FF,#0041BD);border-color:rgba(160,195,255,.6);color:#fff;box-shadow:0 0 22px rgba(0,87,255,.55)}
+.sep{width:1px;height:20px;background:var(--line);margin:0 8px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 
-<section id="what">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">What I do</span>
-      <h2>AI where a lean D2C team feels it.</h2>
-      <p class="lead">I sell outcomes, not "AI". Each piece is set up on your accounts, documented, and handed over so your team can run it.</p>
-    </div>
-    <div class="grid g2" style="margin-top:34px">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></div><h3>AI ad-creative engine for Meta</h3><p>A brand prompt kit and workflow that turns out dozens of on-brand static and video variants a week, plus a testing framework so winners surface fast and creative fatigue stops eating your CAC.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>WhatsApp support and COD confirmation</h3><p>AI replies for order status and common questions, COD confirmation and address-fix flows to cut returns to origin, and cart recovery, on the WhatsApp platform you already use or one we pick together.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div><h3>Catalog and listing content</h3><p>AI product images, PDP copy and marketplace listings that are ready for AI search, produced in batches instead of one SKU at a time.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></div><h3>Retention and lifecycle</h3><p>AI-assisted lifecycle flows and replenishment nudges that lift repeat purchase, tuned month by month as the results come in.</p></div>
-    </div>
-  </div>
-</section>
+.page{animation:pageIn .55s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{padding-top:88px;padding-bottom:72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
+.lede{font-size:19px;max-width:650px;margin-top:22px}
+.position{margin-top:22px;border-left:2px solid var(--blue2);padding-left:18px;max-width:600px;color:var(--ink);font-weight:500}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.crumbs button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--sky)}
 
-<section class="alt" id="packages">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">Packages</span>
-      <h2>Fixed scopes. Clear prices.</h2>
-      <p class="lead">Every engagement starts with the call. Prices are starting ranges; the exact quote depends on your catalog size, channels and tools.</p>
-    </div>
-    <div class="pkgs">
-      <article class="pkg hi">
-        <span class="tag">Start here</span>
-        <h3>AI Opportunity Call</h3>
-        <p class="amt">₹249<small>founding price for the first 20 founders, then ₹999 · 30 min</small></p>
-        <ul><li>Short pre-call form: store, revenue band, ad spend, team, top problems</li><li>30-minute call on where AI saves you money first</li><li>1-page AI plan with 3 ranked quick wins, sent within 24 hours</li><li>Fee credited if you book the audit within 14 days</li></ul>
-        <a class="btn js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Book the ₹249 call</a>
-      </article>
-      <article class="pkg">
-        <span class="tag">Diagnose</span>
-        <h3>AI Growth Audit</h3>
-        <p class="amt">₹15,000 – ₹25,000<small>one-time · 7 days</small></p>
-        <ul><li>Review of your Meta ads, catalog, support and retention</li><li>Recorded walkthrough of what we found</li><li>90-day AI roadmap ranked by payback</li><li>Vendor-neutral: no tool commissions</li></ul>
-        <a class="btn btn-ghost js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Start with a call</a>
-      </article>
-      <article class="pkg">
-        <span class="tag">Ads</span>
-        <h3>AI Creative Engine Sprint</h3>
-        <p class="amt">₹25,000 – ₹40,000<small>one-time sprint</small></p>
-        <ul><li>Brand prompt kit tuned to your voice and products</li><li>30–50 static and video ad variants</li><li>A testing framework for Meta so winners surface fast</li></ul>
-        <a class="btn btn-ghost js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Start with a call</a>
-      </article>
-      <article class="pkg">
-        <span class="tag">Support & COD</span>
-        <h3>WhatsApp AI and COD-Confirm Setup</h3>
-        <p class="amt">₹30,000 – ₹60,000<small>setup, plus ₹10,000 – ₹20,000/month</small></p>
-        <ul><li>AI support bot and order-status replies</li><li>COD confirmation and address-fix flows to cut RTO</li><li>Cart recovery on Gallabox or Interakt</li></ul>
-        <a class="btn btn-ghost js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Start with a call</a>
-      </article>
-      <article class="pkg">
-        <span class="tag">Catalog</span>
-        <h3>Catalog and Listing AI Factory</h3>
-        <p class="amt">₹20,000 – ₹50,000<small>one-time · up to 50 SKUs</small></p>
-        <ul><li>AI product images</li><li>PDP copy that converts</li><li>Marketplace and AI-search-ready listings</li></ul>
-        <a class="btn btn-ghost js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Start with a call</a>
-      </article>
-      <article class="pkg">
-        <span class="tag">Ongoing</span>
-        <h3>AI Growth Retainer</h3>
-        <p class="amt">₹40,000 – ₹75,000<small>per month</small></p>
-        <ul><li>Your creative engine, run every month</li><li>Flow tuning across WhatsApp, email and support</li><li>New AI plays as they prove out, plus monthly reporting</li></ul>
-        <a class="btn btn-ghost js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Start with a call</a>
-      </article>
-    </div>
-    <p class="small" style="margin-top:20px">All prices in INR. GST extra where applicable.</p>
-  </div>
-</section>
+.core .end{display:none}
+.core-list{display:none;list-style:none}
+.check{display:inline-flex;gap:10px;align-items:center;margin-bottom:18px;font-size:14.5px;min-height:44px;cursor:pointer}
+.bars,.scrim{display:none}
+.core{width:100%;max-width:440px;margin:0 auto;display:block;overflow:visible}
+.core .flowline{stroke-dasharray:4 9;animation:flow 1.6s linear infinite}
+.core .spin{transform-origin:220px 220px;animation:spin 46s linear infinite}
+.core .spin.rev{animation-direction:reverse;animation-duration:30s}
+.core .halo{transform-origin:220px 220px;animation:pulse 4s ease-in-out infinite}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.45;transform:scale(1.14)}}
 
-<section id="how">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">How it works</span>
-      <h2>Call, then audit, then a monthly engine.</h2>
-      <p class="lead">Each step stands on its own. Stop wherever you have what you need.</p>
-    </div>
-    <ol class="ladder">
-      <li><span class="num">01</span><b>Founding call</b><span class="when">₹249 · 30 min</span><p>Fill in a short form, then we talk through your ads, catalog, support and retention. You get a 1-page plan with three ranked quick wins within 24 hours.</p></li>
-      <li><span class="num">02</span><b>AI Growth Audit</b><span class="when">₹15–25k · 7 days</span><p>A deeper review with a recorded walkthrough and a 90-day roadmap ranked by payback. Your call fee is credited if you book within 14 days.</p></li>
-      <li><span class="num">03</span><b>Sprint or retainer</b><span class="when">From ₹25k sprint · ₹40–75k/mo</span><p>I build the highest-payback piece first, then, if you want, run your creative engine and AI flows every month with reporting.</p></li>
-    </ol>
-  </div>
-</section>
+.sec-block{padding:88px 0;position:relative;scroll-margin-top:110px}
+.logo{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;flex:0 1 auto;min-width:0}
+.tagline{font-family:var(--mono);font-size:12px;line-height:1.25;letter-spacing:0;color:var(--sky);text-align:left;white-space:nowrap;margin-top:4px}
+.tagline br{display:none}
+.header .logo{align-items:flex-start}
+.drawer-brand .tagline{display:block}
+.foot-tag{margin-top:16px;font-family:var(--display);font-weight:700;font-size:18px;color:#fff}
+.loop-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.loop-t{font-family:var(--display);font-weight:700;font-size:19px;color:#fff;line-height:1.25}
+.loop-d{font-size:14.5px;color:var(--body)}
+.sols .ghost{font-size:80px}
+@media (max-width:1120px){
+ .drawer-brand{display:block;flex:none;padding:8px 9px 16px;border-bottom:1px solid var(--line)}
+ .drawer-brand .wordmark{width:min(240px,100%)}
+}
+@media (max-width:620px){
+ .header .logo .wordmark{width:clamp(150px,calc(100vw - 160px),224px)}
+ .tagline br{display:inline}
+}
+@media (max-width:1040px){.g3.sols{grid-template-columns:minmax(0,1fr)}}
+.sec-block:before,.wwh:before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(1124px,92%);height:1px;background:linear-gradient(90deg,transparent,rgba(120,165,255,.35),transparent)}
+.sec-head{margin-bottom:44px;max-width:760px}
+.sec-head h2{margin-top:14px}
+.sec-head p{margin-top:14px}
 
-<section class="alt" id="book">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="mono">From the founder</span>
-      <h2>Meta Ads Reimagined</h2>
-    </div>
-    <div class="book-feature" style="margin-top:36px">
-      <div class="book-cover">
-        <img src="/assets/meta-ads-reimagined-cover.jpg" alt="Cover of Meta Ads Reimagined: A Playbook for DTC Visionaries by Gowtham Ravishankar" width="940" height="1500">
-      </div>
-      <div>
-        <p class="mono">Kindle ebook</p>
-        <p class="by">A Playbook for DTC Visionaries · by Gowtham Ravishankar</p>
-        <p class="lead">Ever dumped cash into an ad campaign and felt like you just paid for crickets to chirp louder? We’ve all been there, sweating over pixels, praying for a click, only to get a shrug from the universe. This isn’t your grandpa’s ad guide or some robotic checklist. It’s a playbook for the bold, the restless, the D2C trailblazers who don’t just want customers. They want fans.</p>
-        <p class="book-price">₹449<small>on Kindle</small></p>
-        <a class="btn" href="https://www.amazon.in/dp/B0DZG7GV6W" target="_blank" rel="noopener">Get it on Kindle</a>
-      </div>
-    </div>
-  </div>
-</section>
+.card{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:28px;min-width:0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 18px 44px rgba(0,0,0,.28);transition:border-color .3s,box-shadow .3s,transform .35s var(--ease)}
+.card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(70,135,255,.17),transparent 65%)}
+.card:hover{border-color:rgba(120,165,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 22px 56px rgba(0,0,0,.36),0 0 34px rgba(0,87,255,.22)}
+.card:hover:after{opacity:1}
+article.card:hover{transform:translateY(-4px)}
+.card h3{margin:12px 0 10px}
+.card p{font-size:15px}
+.card p.mono{font-size:11.5px}
+.clickable{cursor:pointer;padding:36px;overflow:hidden}
+.ghost{position:absolute;right:18px;top:-6px;font-family:var(--display);font-weight:800;font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(140,180,255,.22);pointer-events:none}
+.flash{border-color:rgba(80,145,255,.75);box-shadow:0 0 0 1px rgba(46,119,255,.45),0 0 40px rgba(0,87,255,.35)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+ul.ticks{list-style:none;margin-top:16px}
+ul.ticks li{position:relative;padding-left:24px;font-size:14.5px;margin:8px 0}
+ul.ticks li:before{content:"";position:absolute;left:2px;top:.52em;width:10px;height:6px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:rgba(0,87,255,.18);border:1px solid rgba(90,150,255,.35);color:#B8D0FF;margin:0 7px 7px 0}
+.tag.green{background:rgba(19,132,107,.22);border-color:rgba(69,214,178,.35);color:var(--mint)}
+.tag.plain{background:rgba(148,178,255,.06);color:var(--body);border-color:var(--line)}
+.num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
 
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <span class="mono">About</span>
-      <h2 style="margin-top:10px">Hi, I'm Gowtham.</h2>
-      <a class="book" href="https://www.amazon.in/dp/B0DZG7GV6W" rel="noopener" target="_blank">
-        <img class="cover" src="/assets/meta-ads-reimagined-cover.jpg" alt="" width="58" height="92">
-        <span><b>Meta Ads Reimagined</b><small>A Playbook for DTC Visionaries · Kindle</small></span>
-      </a>
-    </div>
-    <div>
-      <p class="lead">I work in marketing operations and growth, and I wrote <a href="https://www.amazon.in/dp/B0DZG7GV6W" rel="noopener" target="_blank">Meta Ads Reimagined: A Playbook for DTC Visionaries</a>, a playbook for running Meta ads for direct-to-consumer brands.</p>
-      <p class="lead" style="margin-top:16px">I also build AI products. Hublytix started as a tool I built and shipped for HubSpot users. That mix is the point: I can tell you which AI play is worth it, and then build the funnel, automation or creative workflow myself instead of handing you a slide deck.</p>
-      <ul class="ticks">
-        <li>Marketing ops and growth: funnels, landing pages, automation, CRM</li>
-        <li>Author of a Meta Ads playbook for D2C brands</li>
-        <li>AI product builder who ships working tools</li>
-      </ul>
-    </div>
-  </div>
-</section>
+.timeline{position:relative;padding-left:38px}
+.timeline:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue2),var(--mint),transparent);box-shadow:0 0 14px var(--blue)}
+.stop{position:relative;margin-bottom:20px}
+.stop:before{content:"";position:absolute;left:-36px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--sky);box-shadow:0 0 16px var(--blue2)}
+.wwh{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding-top:88px;padding-bottom:88px}
+.wwh:before{width:100%}
+.wwh .word{position:sticky;top:170px;width:max-content;padding-right:.06em;font-family:var(--display);font-size:clamp(40px,4.6vw,60px);font-weight:800;line-height:1;letter-spacing:-.02em;background:linear-gradient(140deg,#8CB4FF,#0057FF 55%,#13846B);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,87,255,.55))}
+.answer{font-size:20px;color:var(--ink);font-weight:500;margin:18px 0 28px;max-width:760px;line-height:1.55}
 
-<section id="faq">
-  <div class="wrap" style="max-width:820px">
-    <div class="sec-head">
-      <span class="mono">FAQ</span>
-      <h2>Questions founders ask</h2>
-    </div>
-    <div style="margin-top:26px">
-      <details><summary>Why is the call only ₹249?</summary><p>It's a founding price for the first 20 founders while I build case studies. After that the call is ₹999 for 30 minutes. Either way, the fee is credited toward the AI Growth Audit if you book it within 14 days.</p></details>
-      <details><summary>What happens on the call?</summary><p>Before the call you fill in a short form: store URL, monthly revenue band, ad spend, team size, your top two problems and the tools you use. On the call we go through where AI can save money or time first. Within 24 hours you get a 1-page AI plan with three ranked quick wins you can act on with or without me.</p></details>
-      <details><summary>Who is this for?</summary><p>Founder-led Indian D2C brands doing roughly ₹1–20 Cr a year, usually on Shopify, spending on Meta ads, with a team of 3–25 and no in-house AI person. Beauty and personal care, fashion, food and beverage, and health and supplements are the best fit.</p></details>
-      <details><summary>Who is this not for?</summary><p>Brands under about ₹50 lakh a year, which usually don't have the budget yet, and brands above ₹150 Cr, which typically have in-house teams and large agencies.</p></details>
-      <details><summary>Do I need to buy any AI tools?</summary><p>Not to start. The audit is vendor-neutral and I take no tool commissions. Where a tool makes sense, like a WhatsApp platform for support and COD confirmation, I'll recommend it and set it up on your account.</p></details>
-      <details><summary>Will you push me into a retainer?</summary><p>No. The call ends with an offer of the audit if it makes sense, with no hard pitch. Many brands only need the audit or one sprint. The retainer exists for brands that want the work run every month.</p></details>
-      <details><summary>How do I pay and book?</summary><p>Bookings and payments run through Topmate, which takes UPI. Until the booking page goes live, the button opens an email to hello@hublytix.ai and I'll reply with a slot.</p></details>
-      <details><summary>What about the Hublytix HubSpot tool?</summary><p>It's still running. The HubSpot duplicate-contact finder has moved to its own page, and existing accounts still sign in at app.hublytix.ai.</p></details>
-    </div>
-  </div>
-</section>
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--glass);box-shadow:0 18px 44px rgba(0,0,0,.28)}
+table{border-collapse:collapse;width:100%;min-width:660px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid var(--line)}
+thead th{color:#fff;background:linear-gradient(180deg,rgba(0,87,255,.22),rgba(0,65,189,.08))}
+tbody th{width:180px;font-weight:700;color:var(--ink)}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(46,119,255,.09)}
+tr:last-child>*{border-bottom:0}
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="final">
-      <div>
-        <h2>Find your first AI win in 30 minutes.</h2>
-        <p>₹249 for the first 20 founders, then ₹999. You leave with a 1-page plan either way.</p>
-      </div>
-      <div>
-        <a class="btn js-book" href="mailto:hello@hublytix.ai?subject=Book%20my%20%E2%82%B9249%20founding%20AI%20call">Book a ₹249 founding call</a>
-        <p class="small">Or email <a href="mailto:hello@hublytix.ai" style="color:#fff;text-decoration:underline">hello@hublytix.ai</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
+.faq{display:grid;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:var(--glass);transition:border-color .25s,box-shadow .25s}
+.faq-item:hover{border-color:rgba(120,165,255,.45);box-shadow:0 0 26px rgba(0,87,255,.2)}
+.faq-item h3{margin:0}
+.faq-item button{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:left;padding:20px 24px;font-weight:700;color:var(--ink);font-size:16.5px}
+.faq-item button span{color:var(--sky);font-family:var(--mono);font-size:20px}
+.faq-a{padding:0 24px 22px;max-width:780px;animation:pageIn .3s var(--ease) both}
 
-<footer>
-  <div class="wrap">
-    <div class="f-row">
-      <img src="/assets/hublytix-wordmark-blue.svg" alt="Hublytix" width="300" height="72" style="height:34px;width:auto">
-      <span style="margin-left:auto">&copy; 2026 Hublytix</span>
-    </div>
-    <div class="f-row" style="margin-top:16px">
-      <a href="#packages">Packages</a>
-      <a href="/hubspot-duplicates">HubSpot duplicate finder</a>
-      <a href="/blog">Blog</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/terms">Terms</a>
-      <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a>
-      <a href="https://app.hublytix.ai/auth/signin">Sign in</a>
-    </div>
-    <p style="margin-top:18px;font-size:12.5px;line-height:1.7;max-width:70ch">
-      Hublytix is independent and is not affiliated with or endorsed by Meta, Shopify, HubSpot or any tool named on this site. All trademarks belong to their owners.
-    </p>
-  </div>
-</footer>
+.cta-band{position:relative;overflow:hidden;border-radius:28px;padding:60px 56px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;margin:24px 0 96px;background:linear-gradient(125deg,#2E77FF,#0041BD 52%,#10203C);border:1px solid rgba(170,200,255,.35);box-shadow:0 30px 80px rgba(0,87,255,.35)}
+.cta-band:before{content:"";position:absolute;right:-120px;top:-170px;width:440px;height:440px;border-radius:50%;border:1px solid rgba(255,255,255,.22);box-shadow:0 0 0 46px rgba(255,255,255,.04),0 0 0 100px rgba(255,255,255,.025)}
+.cta-band>*{position:relative}
+.cta-band h2{color:#fff;max-width:640px}
+.cta-band p{margin-top:12px;color:#DCE7FF;max-width:560px}
+.cta-band .btn{background:#fff;color:var(--deep);box-shadow:0 10px 34px rgba(0,0,0,.3)}
 
-<script>
-/* ── Booking link ──
-   Paste the live Topmate (or other) booking URL here. While it is empty,
-   every "Book" button falls back to the mailto link in its href. */
-var BOOKING_URL = "https://rzp.io/rzp/lCbVSYV";
-(function(){
-  if(!BOOKING_URL) return;
-  document.querySelectorAll('a.js-book').forEach(function(a){
-    a.href = BOOKING_URL; a.target = '_blank'; a.rel = 'noopener';
-  });
-})();
-</script>
-<script>
-(function(){
-  var h=document.getElementById('hdr'), t=document.getElementById('tgl');
-  if(!h||!t) return;
-  var menu=h.querySelector('.nav-links');
-  function set(open){
-    h.classList.toggle('open',open);
-    t.setAttribute('aria-expanded',open?'true':'false');
-    t.setAttribute('aria-label',open?'Close menu':'Open menu');
-  }
-  t.addEventListener('click',function(){
-    var open=!h.classList.contains('open');
-    set(open);
-    if(open&&menu){var a=menu.querySelector('a'); if(a) a.focus();}
-  });
-  if(menu) menu.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click',function(){set(false)});
-  });
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'&&h.classList.contains('open')){set(false);t.focus();}
-  });
-  document.addEventListener('click',function(e){
-    if(h.classList.contains('open')&&!h.contains(e.target)) set(false);
-  });
-})();
-</script>
-<script>
-/* ── Motion: nav state, scroll progress, reveal, count-up, active link ── */
-(function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hdr=document.getElementById('hdr'), bar=document.querySelector('.progress');
-  var ticking=false;
-  function onScroll(){
-    if(ticking) return; ticking=true;
-    requestAnimationFrame(function(){
-      var y=window.scrollY||0, max=document.documentElement.scrollHeight-innerHeight;
-      if(hdr) hdr.classList.toggle('scrolled',y>8);
-      if(bar&&!reduce) bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
-      ticking=false;
-    });
-  }
-  addEventListener('scroll',onScroll,{passive:true}); onScroll();
-  if(reduce||!('IntersectionObserver' in window)) return;
+.footer{background:rgba(3,7,18,.75);border-top:1px solid var(--line);padding:60px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.footer a.fl{color:var(--body);display:block;font-size:14.5px;padding:5px 0;text-align:left;transition:.2s var(--ease)}
+.footer a.fl:hover{color:#fff;transform:translateX(3px)}
 
-  /* reveal: section heads, then grid children staggered */
-  var groups=[['.sec-head',0],['.stats>div',.12],['.grid>.card',.1],['.pkgs>.pkg',.08],['.ladder>li',.12],['.book-feature>div',.12],['.about>div',.15],['#faq details',.05],['.final',0],['#problem .small',0]];
-  var els=[];
-  groups.forEach(function(g){
-    var parents=new Map();
-    document.querySelectorAll(g[0]).forEach(function(el){
-      var p=el.parentNode, i=parents.get(p)||0; parents.set(p,i+1);
-      el.style.setProperty('--d',(i*g[1]).toFixed(2)+'s');
-      els.push(el);
-    });
-  });
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return;
-      e.target.classList.add('in'); io.unobserve(e.target);
-    });
-  },{rootMargin:'0px 0px -8% 0px',threshold:.12});
-  els.forEach(function(el){
-    var r=el.getBoundingClientRect();
-    if(r.top<innerHeight*.92) return;          /* already on screen: leave visible */
-    el.classList.add('reveal'); io.observe(el);
-  });
+.note{border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:14px;background:var(--glass)}
+label.f{display:block;font-weight:700;color:var(--ink);margin-bottom:8px;font-size:14.5px}
+.input{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(3,8,22,.55);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.input:focus{outline:0;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(0,87,255,.3),0 0 26px rgba(0,87,255,.3)}
+.input::placeholder{color:var(--muted)}
+.input[aria-invalid="true"]{border-color:#FF8A80}
+.err{color:#FFA9A1;font-size:13.5px;margin-top:6px}
+.field{margin-bottom:22px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.option{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:rgba(3,8,22,.4);font-weight:500;font-size:14px;line-height:1.35;transition:.25s var(--ease)}
+.option:hover{border-color:var(--blue2)}
+.option[aria-checked="true"]{border-color:var(--sky);background:rgba(0,87,255,.28);color:#fff;box-shadow:0 0 24px rgba(0,87,255,.4)}
+.contact-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:96px}
+input[type=checkbox]{accent-color:var(--blue);width:16px;height:16px}
 
-  /* count-up on the two sourced stats */
-  var cio=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(!e.isIntersecting) return; cio.unobserve(e.target);
-      var el=e.target, m=el.textContent.match(/(\d+)(.*)/); if(!m) return;
-      var end=+m[1], suf=m[2], t0=null, dur=1400;
-      function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), v=1-Math.pow(1-k,3);
-        el.textContent=Math.round(end*v)+suf; if(k<1) requestAnimationFrame(step); }
-      el.textContent='0'+suf; requestAnimationFrame(step);
-    });
-  },{threshold:.6});
-  document.querySelectorAll('.stats .n').forEach(function(n){cio.observe(n)});
+pre{background:#030713;border:1px solid var(--line);color:#CFE0FF;border-radius:14px;padding:18px;overflow:auto;font-family:var(--mono);font-size:11.5px;line-height:1.7;max-height:440px}
+.kv{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;padding:15px 0;border-top:1px solid var(--line);font-size:14.5px}
+.outline div{font-size:14px;padding:4px 0;display:flex;gap:10px}
+.outline .h2{padding-left:20px}.outline .h3{padding-left:40px}
+.outline code{font-family:var(--mono);font-size:10.5px;color:var(--mint);min-width:22px}
+code.slug{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing:0}
 
-  /* highlight the nav link for the section in view */
-  var links={}; document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
-  var sio=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ var a=links[e.target.id]; if(a) a.classList.toggle('active',e.isIntersecting); });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  Object.keys(links).forEach(function(id){var s=document.getElementById(id); if(s) sio.observe(s)});
-})();
-</script>
+@media (max-width:1120px){
+ .header .wrap{height:82px;padding-left:18px;padding-right:18px}
+ .burger{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:rgba(148,178,255,.07)}
+ .bars{display:inline-flex;flex-direction:column;gap:4px;width:18px}
+ .bars i{display:block;height:2px;border-radius:2px;background:var(--sky);transition:transform .25s var(--ease),opacity .2s}
+ .bars.x i:nth-child(1){transform:translateY(6px) rotate(45deg)}.bars.x i:nth-child(2){opacity:0}.bars.x i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+ .scrim{display:block;position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(2,5,14,.7)}
+ .nav{display:none;position:absolute;z-index:1;top:100%;right:0;width:min(400px,88%);height:var(--drawer-h,calc(100vh - 82px));background:#081028;border-left:1px solid var(--line);padding:12px 18px 40px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+ .nav.open{display:flex;animation:drawer .28s var(--ease) both}
+ @keyframes drawer{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+ .nav>button,.drop>button,.menu button{flex:none;min-height:48px}
+ .nav>button:not(.btn),.drop>button,.menu button{font-size:16px}
+ .nav>button:not(.btn),.drop>button{text-align:left;width:100%;border-bottom:1px solid var(--line)}
+ .nav>button:after,.drop>button:after{display:none}
+ .nav .on{color:var(--sky)!important}
+ .drop{flex:none}
+ .menu{display:block;position:static;min-width:0;border:0;box-shadow:none;background:none;padding:4px 0 4px 12px;animation:none!important}
+ .nav>.btn{margin:16px 0 0!important}
+}
+@media (max-width:1120px),(pointer:coarse){
+ button,.btn,.chip,.link,.logo,.note a,.footer a.fl{min-height:44px;min-width:44px}
+ .link,.logo,.note a,.crumbs button,.footer a.fl{display:inline-flex;align-items:center}
+ .footer a.fl{display:flex}
+ .banner,.banner button,.mono,.card p.mono,.tag,.num,code.slug,.outline code,pre{font-size:12px}
+ .banner button{padding:8px 16px;line-height:1.4}
+ .crumbs{align-items:center;margin-bottom:10px}
+}
+@media (max-width:940px){
+ .hero-grid,.contact-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wwh{grid-template-columns:minmax(0,1fr);gap:20px}
+ .wwh .word{position:static}
+ .foot-grid{grid-template-columns:1fr 1fr}
+}
+/* tables become stacked cards */
+@media (max-width:700px){
+ .table-wrap{overflow:visible;border:0;background:none;box-shadow:none}
+ table,tbody,tr,tbody th,td{display:block;width:100%!important;min-width:0}
+ thead{display:none}
+ tr{border:1px solid var(--line);border-radius:16px;background:var(--glass);margin-bottom:12px;overflow:hidden}
+ tbody th{background:rgba(0,87,255,.2);padding:10px 16px}
+ td{padding:12px 16px}
+ td:before{content:attr(data-label);display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);margin-bottom:2px}
+}
+@media (min-width:701px) and (max-width:980px){
+ .table-wrap.wide{overflow:visible;border:0;background:none;box-shadow:none}
+ .wide table,.wide tbody,.wide tbody th,.wide td{display:block;width:100%;min-width:0}
+ .wide thead{display:none}
+ .wide tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;background:var(--glass);margin-bottom:12px;overflow:hidden}
+ .wide tbody th{grid-column:1/-1;background:rgba(0,87,255,.2);padding:6px 16px}
+ .wide td{padding:12px 16px}
+ .wide td:before{content:attr(data-label);display:block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+}
+@media (max-width:620px){
+ .wrap{padding:0 18px}
+ .g2,.g3,.g4,.options,.kv{grid-template-columns:minmax(0,1fr)}
+ .kv{gap:4px}
+ h1{font-size:clamp(32px,10vw,44px);line-height:1.1}
+ h2{font-size:clamp(26px,7.6vw,32px)}
+ .lede{font-size:17px}.answer{font-size:17.5px}
+ .mono,.card p.mono{font-size:12px;letter-spacing:.08em}
+ .tag,.banner,.num,pre,.outline code,code.slug{font-size:12px}
+ .banner .wrap{justify-content:center;text-align:center}
+ .banner button{width:100%}
+ .hero{padding-top:36px;padding-bottom:48px}
+ .sec-block,.wwh{padding-top:56px;padding-bottom:56px}
+ .sec-head{margin-bottom:28px}
+ .card,.clickable{padding:20px}
+ .ctas .btn,.cta-band .btn,form .btn{width:100%}
+ .cta-band{padding:32px 20px;margin-bottom:64px}
+ .contact-grid{padding-bottom:56px}
+ .ghost{font-size:80px}
+ .faq-item button{padding:16px}.faq-a{padding:0 16px 18px}
+ .timeline{padding-left:26px}.timeline:before{left:5px}.stop:before{left:-26px;width:12px;height:12px}
+ .outline .h2{padding-left:10px}.outline .h3{padding-left:20px}
+ .subnav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:48px}
+ .foot-grid{grid-template-columns:1fr 1fr;gap:24px 16px}.foot-grid>.brand{grid-column:1/-1}
+ .core{max-width:300px}
+ .core .pill{display:none}.core .end{display:block}
+ .core-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+ .core-list li{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13px;text-align:center;color:var(--ink);background:var(--glass)}
+}
+/* cookie banner from /consent.js is a light card: keep its colours independent of this dark theme's variables */
+.hx-cc .hx-no{color:#24365A;background:#fff;border-color:#E4E7EC}
+.hx-cc-in{border-color:#E4E7EC}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style><div class="sky" aria-hidden="true"></div><div class="top"><header class="header"><div class="wrap"><a class="logo" href="/" aria-label="Hublytix home"><svg class="wordmark" viewBox="-8 -36 723.5 98" xmlns="http://www.w3.org/2000/svg" focusable="false" role="img" aria-label="Hublytix"><defs><mask id="fsR9b" maskUnits="userSpaceOnUse" x="-200" y="-120" width="1200" height="320"><rect x="-200" y="-120" width="1200" height="320" fill="#fff"/><path d="M481.48 59.5L487.05 59.94L492.52 60.32L497.89 60.65L503.15 60.93L508.31 61.16L513.38 61.33L518.35 61.44L523.24 61.5L528.03 61.51L532.74 61.45L537.36 61.33L541.9 61.16L546.36 60.93L550.75 60.63L555.06 60.27L559.3 59.86L563.46 59.37L567.56 58.83L571.59 58.22L575.55 57.55L579.45 56.81L583.29 56.01L587.06 55.14L590.78 54.21L594.43 53.21L598.03 52.15L601.57 51.02L605.06 49.83L608.49 48.57L611.87 47.25L615.19 45.87L618.47 44.43L621.7 42.92L624.88 41.36L628.01 39.74L631.11 38.07L634.16 36.34L637.17 34.56L640.14 32.72L643.08 30.84L645.98 28.9L648.85 26.91L651.69 24.88L654.5 22.8L657.29 20.67L660.06 18.49L662.81 16.27L665.54 14.01L668.26 11.7L670.97 9.35L673.67 6.95L676.36 4.52L679.05 2.04L681.75 -0.47L684.45 -3.03L687.15 -5.62L689.87 -8.26L692.6 -10.93L695.35 -13.64L698.12 -16.38L700.91 -19.17L703.73 -21.99L706.58 -24.84L709.47 -27.73L705.53 -32.27L702.27 -29.82L699.04 -27.42L695.85 -25.05L692.69 -22.72L689.56 -20.42L686.47 -18.16L683.41 -15.94L680.37 -13.76L677.36 -11.61L674.38 -9.5L671.42 -7.43L668.48 -5.39L665.56 -3.39L662.65 -1.43L659.77 0.5L656.9 2.39L654.04 4.24L651.19 6.06L648.35 7.84L645.51 9.59L642.68 11.31L639.85 12.99L637.02 14.63L634.18 16.25L631.34 17.83L628.49 19.38L625.63 20.9L622.75 22.38L619.86 23.84L616.94 25.27L614 26.67L611.03 28.03L608.03 29.38L605 30.69L601.93 31.98L598.82 33.25L595.67 34.49L592.47 35.71L589.21 36.9L585.9 38.07L582.54 39.21L579.11 40.33L575.61 41.42L572.04 42.48L568.4 43.51L564.69 44.52L560.89 45.5L557.02 46.44L553.05 47.36L549 48.24L544.86 49.09L540.62 49.9L536.29 50.68L531.85 51.42L527.32 52.12L522.68 52.78L517.93 53.4L513.07 53.98L508.11 54.52L503.03 55.01L497.83 55.45L492.52 55.85L487.08 56.2L481.52 56.5Z" fill="#000"/></mask></defs><g mask="url(#fsR9b)"><path transform="translate(0 0)" d="M0 0L7.5 0L7.5 44L0 44ZM62.5 0L70 0L70 44L62.5 44ZM7.5 18.25L62.5 18.25L62.5 25.75L7.5 25.75Z" fill="#F4F6FA"/><path transform="translate(100 0)" d="M0 0H7.5V23.27A13.23 13.23 0 0 0 20.73 36.5H47.27A13.23 13.23 0 0 0 60.5 23.27V0H68V25.52A18.48 18.48 0 0 1 49.52 44H18.48A18.48 18.48 0 0 1 0 25.52Z" fill="#F4F6FA"/><path transform="translate(198 0)" d="M0 0L7.5 0L7.5 44L0 44ZM13.13 0H51.12A11.88 11.88 0 0 1 63 11.88C63 19 62 21 59 22C65 23 66 26 66 32.12A11.88 11.88 0 0 1 54.12 44H13.13V36.5H53.13A5.38 5.38 0 0 0 53.13 25.75H13.13V18.25H50.13A5.38 5.38 0 0 0 50.13 7.5H13.13Z" fill="#F4F6FA" fill-rule="evenodd"/><path transform="translate(294 0)" d="M0 0L7.5 0L7.5 36.5L56 36.5L56 44L0 44Z" fill="#F4F6FA"/><path transform="translate(369 0)" d="M0 0L12.73 0L39 19.02L65.27 0L78 0L42.75 24.64L35.25 24.64ZM35.25 24.64L42.75 24.64L42.75 44L35.25 44Z" fill="#F4F6FA"/><path transform="translate(468 0)" d="M0 0L66 0L66 7.5L0 7.5ZM29.25 7.5L36.75 7.5L36.75 44L29.25 44Z" fill="#F4F6FA"/><path transform="translate(562 0)" d="M0 0L7.5 0L7.5 44L0 44Z" fill="#F4F6FA"/><path transform="translate(599.5 0)" d="M0 0L13.58 0L80 44L66.42 44Z" fill="#F4F6FA"/></g><path d="M481.5 58.15L487.06 58.51L492.52 58.81L497.87 59.06L503.12 59.26L508.26 59.41L513.31 59.5L518.25 59.54L523.11 59.53L527.87 59.46L532.55 59.33L537.14 59.15L541.65 58.91L546.07 58.61L550.41 58.26L554.68 57.85L558.87 57.37L562.99 56.84L567.04 56.26L571.02 55.61L574.93 54.9L578.78 54.13L582.56 53.3L586.28 52.41L589.95 51.46L593.55 50.44L597.09 49.37L600.58 48.24L604.01 47.05L607.39 45.8L610.72 44.49L614 43.12L617.23 41.69L620.41 40.21L623.55 38.67L626.64 37.07L629.7 35.42L632.71 33.72L635.68 31.96L638.62 30.15L641.52 28.29L644.39 26.37L647.23 24.41L650.04 22.4L652.83 20.34L655.59 18.23L658.34 16.08L661.07 13.88L663.78 11.64L666.48 9.35L669.17 7.02L671.85 4.64L674.54 2.22L677.22 -0.24L679.9 -2.74L682.59 -5.28L685.29 -7.86L688 -10.48L690.73 -13.14L693.48 -15.83L696.24 -18.57L699.04 -21.34L701.86 -24.15L704.71 -27L707.6 -29.89L707.4 -30.11L704.14 -27.66L700.91 -25.25L697.72 -22.87L694.56 -20.53L691.44 -18.23L688.34 -15.96L685.27 -13.72L682.23 -11.53L679.22 -9.36L676.22 -7.24L673.25 -5.15L670.3 -3.1L667.37 -1.08L664.45 0.9L661.55 2.85L658.66 4.76L655.78 6.63L652.91 8.47L650.05 10.28L647.18 12.05L644.33 13.79L641.47 15.49L638.61 17.16L635.74 18.8L632.86 20.41L629.98 21.98L627.08 23.52L624.16 25.03L621.22 26.51L618.27 27.96L615.28 29.38L612.27 30.77L609.23 32.13L606.15 33.46L603.03 34.76L599.87 36.03L596.66 37.27L593.41 38.48L590.1 39.67L586.73 40.82L583.31 41.94L579.83 43.04L576.28 44.1L572.66 45.13L568.97 46.13L565.2 47.09L561.36 48.03L557.44 48.92L553.43 49.79L549.34 50.61L545.15 51.4L540.88 52.15L536.51 52.86L532.04 53.54L527.47 54.17L522.8 54.76L518.03 55.31L513.15 55.81L508.16 56.27L503.06 56.68L497.85 57.05L492.52 57.36L487.07 57.63L481.5 57.85Z" fill="#F4F6FA"/></svg><span class="tagline">Built for the AI Era. <br/>Orchestrated.</span></a><button class="burger" aria-expanded="false" aria-controls="primary-nav"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menu</button><nav id="primary-nav" class="nav" aria-label="Primary"><div class="drawer-brand"><svg class="wordmark" viewBox="-8 -36 723.5 98" xmlns="http://www.w3.org/2000/svg" focusable="false" role="img" aria-label="Hublytix"><defs><mask id="fsR4cb" maskUnits="userSpaceOnUse" x="-200" y="-120" width="1200" height="320"><rect x="-200" y="-120" width="1200" height="320" fill="#fff"/><path d="M481.48 59.5L487.05 59.94L492.52 60.32L497.89 60.65L503.15 60.93L508.31 61.16L513.38 61.33L518.35 61.44L523.24 61.5L528.03 61.51L532.74 61.45L537.36 61.33L541.9 61.16L546.36 60.93L550.75 60.63L555.06 60.27L559.3 59.86L563.46 59.37L567.56 58.83L571.59 58.22L575.55 57.55L579.45 56.81L583.29 56.01L587.06 55.14L590.78 54.21L594.43 53.21L598.03 52.15L601.57 51.02L605.06 49.83L608.49 48.57L611.87 47.25L615.19 45.87L618.47 44.43L621.7 42.92L624.88 41.36L628.01 39.74L631.11 38.07L634.16 36.34L637.17 34.56L640.14 32.72L643.08 30.84L645.98 28.9L648.85 26.91L651.69 24.88L654.5 22.8L657.29 20.67L660.06 18.49L662.81 16.27L665.54 14.01L668.26 11.7L670.97 9.35L673.67 6.95L676.36 4.52L679.05 2.04L681.75 -0.47L684.45 -3.03L687.15 -5.62L689.87 -8.26L692.6 -10.93L695.35 -13.64L698.12 -16.38L700.91 -19.17L703.73 -21.99L706.58 -24.84L709.47 -27.73L705.53 -32.27L702.27 -29.82L699.04 -27.42L695.85 -25.05L692.69 -22.72L689.56 -20.42L686.47 -18.16L683.41 -15.94L680.37 -13.76L677.36 -11.61L674.38 -9.5L671.42 -7.43L668.48 -5.39L665.56 -3.39L662.65 -1.43L659.77 0.5L656.9 2.39L654.04 4.24L651.19 6.06L648.35 7.84L645.51 9.59L642.68 11.31L639.85 12.99L637.02 14.63L634.18 16.25L631.34 17.83L628.49 19.38L625.63 20.9L622.75 22.38L619.86 23.84L616.94 25.27L614 26.67L611.03 28.03L608.03 29.38L605 30.69L601.93 31.98L598.82 33.25L595.67 34.49L592.47 35.71L589.21 36.9L585.9 38.07L582.54 39.21L579.11 40.33L575.61 41.42L572.04 42.48L568.4 43.51L564.69 44.52L560.89 45.5L557.02 46.44L553.05 47.36L549 48.24L544.86 49.09L540.62 49.9L536.29 50.68L531.85 51.42L527.32 52.12L522.68 52.78L517.93 53.4L513.07 53.98L508.11 54.52L503.03 55.01L497.83 55.45L492.52 55.85L487.08 56.2L481.52 56.5Z" fill="#000"/></mask></defs><g mask="url(#fsR4cb)"><path transform="translate(0 0)" d="M0 0L7.5 0L7.5 44L0 44ZM62.5 0L70 0L70 44L62.5 44ZM7.5 18.25L62.5 18.25L62.5 25.75L7.5 25.75Z" fill="#F4F6FA"/><path transform="translate(100 0)" d="M0 0H7.5V23.27A13.23 13.23 0 0 0 20.73 36.5H47.27A13.23 13.23 0 0 0 60.5 23.27V0H68V25.52A18.48 18.48 0 0 1 49.52 44H18.48A18.48 18.48 0 0 1 0 25.52Z" fill="#F4F6FA"/><path transform="translate(198 0)" d="M0 0L7.5 0L7.5 44L0 44ZM13.13 0H51.12A11.88 11.88 0 0 1 63 11.88C63 19 62 21 59 22C65 23 66 26 66 32.12A11.88 11.88 0 0 1 54.12 44H13.13V36.5H53.13A5.38 5.38 0 0 0 53.13 25.75H13.13V18.25H50.13A5.38 5.38 0 0 0 50.13 7.5H13.13Z" fill="#F4F6FA" fill-rule="evenodd"/><path transform="translate(294 0)" d="M0 0L7.5 0L7.5 36.5L56 36.5L56 44L0 44Z" fill="#F4F6FA"/><path transform="translate(369 0)" d="M0 0L12.73 0L39 19.02L65.27 0L78 0L42.75 24.64L35.25 24.64ZM35.25 24.64L42.75 24.64L42.75 44L35.25 44Z" fill="#F4F6FA"/><path transform="translate(468 0)" d="M0 0L66 0L66 7.5L0 7.5ZM29.25 7.5L36.75 7.5L36.75 44L29.25 44Z" fill="#F4F6FA"/><path transform="translate(562 0)" d="M0 0L7.5 0L7.5 44L0 44Z" fill="#F4F6FA"/><path transform="translate(599.5 0)" d="M0 0L13.58 0L80 44L66.42 44Z" fill="#F4F6FA"/></g><path d="M481.5 58.15L487.06 58.51L492.52 58.81L497.87 59.06L503.12 59.26L508.26 59.41L513.31 59.5L518.25 59.54L523.11 59.53L527.87 59.46L532.55 59.33L537.14 59.15L541.65 58.91L546.07 58.61L550.41 58.26L554.68 57.85L558.87 57.37L562.99 56.84L567.04 56.26L571.02 55.61L574.93 54.9L578.78 54.13L582.56 53.3L586.28 52.41L589.95 51.46L593.55 50.44L597.09 49.37L600.58 48.24L604.01 47.05L607.39 45.8L610.72 44.49L614 43.12L617.23 41.69L620.41 40.21L623.55 38.67L626.64 37.07L629.7 35.42L632.71 33.72L635.68 31.96L638.62 30.15L641.52 28.29L644.39 26.37L647.23 24.41L650.04 22.4L652.83 20.34L655.59 18.23L658.34 16.08L661.07 13.88L663.78 11.64L666.48 9.35L669.17 7.02L671.85 4.64L674.54 2.22L677.22 -0.24L679.9 -2.74L682.59 -5.28L685.29 -7.86L688 -10.48L690.73 -13.14L693.48 -15.83L696.24 -18.57L699.04 -21.34L701.86 -24.15L704.71 -27L707.6 -29.89L707.4 -30.11L704.14 -27.66L700.91 -25.25L697.72 -22.87L694.56 -20.53L691.44 -18.23L688.34 -15.96L685.27 -13.72L682.23 -11.53L679.22 -9.36L676.22 -7.24L673.25 -5.15L670.3 -3.1L667.37 -1.08L664.45 0.9L661.55 2.85L658.66 4.76L655.78 6.63L652.91 8.47L650.05 10.28L647.18 12.05L644.33 13.79L641.47 15.49L638.61 17.16L635.74 18.8L632.86 20.41L629.98 21.98L627.08 23.52L624.16 25.03L621.22 26.51L618.27 27.96L615.28 29.38L612.27 30.77L609.23 32.13L606.15 33.46L603.03 34.76L599.87 36.03L596.66 37.27L593.41 38.48L590.1 39.67L586.73 40.82L583.31 41.94L579.83 43.04L576.28 44.1L572.66 45.13L568.97 46.13L565.2 47.09L561.36 48.03L557.44 48.92L553.43 49.79L549.34 50.61L545.15 51.4L540.88 52.15L536.51 52.86L532.04 53.54L527.47 54.17L522.8 54.76L518.03 55.31L513.15 55.81L508.16 56.27L503.06 56.68L497.85 57.05L492.52 57.36L487.07 57.63L481.5 57.85Z" fill="#F4F6FA"/></svg><span class="tagline">Built for the AI Era. <br/>Orchestrated.</span></div><button class="on" aria-current="page">Home</button><div class="drop"><button class="">AI System ▾</button><div class="menu"><button>System Overview</button><button>01. Agents · Agentic AI Deployment</button><button>02. Growth · Full-Service Digital Growth</button><button>03. Design · Anything &amp; Everything</button></div></div><button class="">Industries</button><button class="">Process</button><button class="">Case Studies</button><button class="">About</button><button class="">Resources</button><button class="">Contact</button></nav></div></header></div><main><div class="page"><div class="wrap hero"><div class="hero-grid"><div><div class="mono eyebrow" style="margin-bottom:20px">Built for the AI Era. Orchestrated.</div><h1>AI runs your ops, marketing and design. As one.</h1><p class="lede">Hublytix deploys AI agents and bots for even your simplest operations, 24/7 under your control, and orchestrates your marketing and design with AI.</p><p class="position">There are now two kinds of websites: one for humans, one for AI agents. We build yours to win both.</p><div class="ctas"><button class="btn pri">See the Orchestrated System</button><button class="btn sec">Why Two Websites</button></div></div><div><svg class="core" viewBox="0 0 440 440" role="img" aria-label="Agents, design, social creative, search visibility, web, paid and email orchestrated by one Hublytix core"><defs><radialGradient id="core-glow"><stop stop-color="#0057FF" stop-opacity=".85"></stop><stop offset="1" stop-color="#0057FF" stop-opacity="0"></stop></radialGradient><linearGradient id="core-line" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8CB4FF"></stop><stop offset="1" stop-color="#13846B"></stop></linearGradient></defs><circle class="halo" cx="220" cy="220" r="125" fill="url(#core-glow)"></circle><circle class="spin" cx="220" cy="220" r="174" fill="none" stroke="rgba(140,180,255,.3)" stroke-dasharray="1 11" stroke-width="2"></circle><circle class="spin rev" cx="220" cy="220" r="104" fill="none" stroke="url(#core-line)" stroke-dasharray="150 60 40 60" stroke-width="1.5"></circle><path class="flowline" d="M220 220L220 46" stroke="url(#core-line)" stroke-width="1.6" fill="none"></path><path class="flowline" d="M220 220L371 133" stroke="url(#core-line)" stroke-width="1.6" fill="none"></path><path class="flowline" d="M220 220L371 307" stroke="url(#core-line)" stroke-width="1.6" fill="none"></path><path class="flowline" d="M220 220L220 394" stroke="url(#core-line)" stroke-width="1.6" fill="none"></path><path class="flowline" d="M220 220L69 307" stroke="url(#core-line)" stroke-width="1.6" fill="none"></path><path class="flowline" d="M220 220L69 133" stroke="url(#core-line)" stroke-width="1.6" fill="none"></path><rect x="176" y="176" width="88" height="88" rx="24" fill="#0B1833" stroke="rgba(140,180,255,.55)"></rect><svg class="core-mark" viewBox="-2 -2 104 104" xmlns="http://www.w3.org/2000/svg" focusable="false" x="183" y="183" width="74" height="74" aria-hidden="true"><defs><mask id="fsR7cc" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect x="0" y="0" width="100" height="100" fill="#fff"/><path d="M-0.07 90L1.87 90.42L3.82 90.78L5.77 91.09L7.73 91.35L9.69 91.55L11.65 91.7L13.62 91.78L15.59 91.81L17.57 91.77L19.54 91.67L21.52 91.51L23.49 91.28L25.46 90.99L27.42 90.63L29.38 90.21L31.33 89.72L33.27 89.17L35.2 88.54L37.11 87.86L39.01 87.11L40.89 86.29L42.75 85.41L44.6 84.47L46.42 83.46L48.22 82.39L49.99 81.27L51.75 80.08L53.47 78.84L55.17 77.54L56.84 76.18L58.49 74.78L60.11 73.31L61.7 71.8L63.26 70.24L64.8 68.62L66.31 66.96L67.79 65.26L69.24 63.5L70.67 61.71L72.07 59.87L73.45 57.98L74.8 56.06L76.13 54.09L77.44 52.09L78.72 50.04L79.98 47.96L81.22 45.84L82.44 43.68L83.64 41.49L84.82 39.26L85.99 37L87.13 34.7L88.27 32.37L89.39 30L90.49 27.61L91.59 25.18L92.67 22.72L93.75 20.23L94.81 17.71L95.87 15.16L96.93 12.58L97.98 9.98L99.03 7.34L100.07 4.68L93.93 1.32L92.26 3.6L90.59 5.84L88.93 8.04L87.27 10.22L85.62 12.35L83.97 14.45L82.33 16.52L80.71 18.55L79.08 20.55L77.47 22.52L75.87 24.44L74.28 26.34L72.7 28.2L71.13 30.02L69.57 31.81L68.03 33.57L66.5 35.29L64.98 36.98L63.47 38.63L61.98 40.25L60.5 41.84L59.04 43.39L57.59 44.91L56.15 46.4L54.73 47.85L53.32 49.28L51.92 50.67L50.54 52.03L49.17 53.37L47.82 54.67L46.47 55.94L45.14 57.19L43.82 58.4L42.51 59.59L41.21 60.76L39.92 61.9L38.64 63.01L37.37 64.1L36.09 65.17L34.83 66.21L33.56 67.23L32.29 68.23L31.03 69.21L29.75 70.17L28.47 71.1L27.19 72.02L25.89 72.91L24.58 73.78L23.25 74.63L21.9 75.46L20.54 76.26L19.15 77.04L17.74 77.79L16.3 78.52L14.83 79.22L13.33 79.9L11.8 80.54L10.24 81.15L8.64 81.72L7 82.26L5.33 82.76L3.61 83.21L1.86 83.63L0.07 84Z" fill="#000"/></mask></defs><g mask="url(#fsR7cc)"><path d="M8 16L24 16L92 84L76 84Z" fill="#F4F6FA"/></g><path d="M-0.01 87.5L1.87 87.84L3.75 88.13L5.62 88.38L7.5 88.57L9.38 88.7L11.26 88.79L13.14 88.81L15.02 88.79L16.9 88.7L18.77 88.56L20.65 88.36L22.52 88.09L24.38 87.77L26.24 87.39L28.1 86.95L29.94 86.44L31.78 85.88L33.6 85.25L35.41 84.56L37.21 83.82L39 83.01L40.77 82.14L42.52 81.22L44.25 80.24L45.97 79.19L47.66 78.1L49.34 76.94L50.99 75.74L52.62 74.48L54.23 73.16L55.82 71.8L57.39 70.38L58.93 68.91L60.45 67.4L61.94 65.83L63.41 64.22L64.86 62.56L66.28 60.86L67.68 59.11L69.06 57.32L70.42 55.49L71.76 53.61L73.07 51.69L74.36 49.73L75.64 47.74L76.89 45.7L78.13 43.62L79.35 41.51L80.55 39.36L81.73 37.18L82.9 34.96L84.06 32.7L85.2 30.41L86.34 28.09L87.46 25.73L88.57 23.34L89.67 20.92L90.76 18.47L91.85 15.98L92.93 13.47L94.01 10.93L95.08 8.35L96.15 5.75L97.22 3.12L96.78 2.88L95.13 5.19L93.49 7.46L91.85 9.7L90.21 11.91L88.58 14.08L86.96 16.22L85.34 18.32L83.73 20.39L82.12 22.43L80.52 24.43L78.94 26.4L77.35 28.34L75.78 30.24L74.22 32.11L72.67 33.94L71.12 35.74L69.59 37.51L68.07 39.24L66.56 40.94L65.05 42.6L63.56 44.24L62.08 45.84L60.62 47.41L59.16 48.94L57.71 50.45L56.28 51.92L54.85 53.36L53.43 54.78L52.03 56.16L50.63 57.51L49.24 58.83L47.86 60.12L46.49 61.38L45.12 62.62L43.76 63.82L42.4 65L41.05 66.15L39.7 67.27L38.35 68.37L36.99 69.44L35.64 70.48L34.28 71.5L32.92 72.49L31.55 73.45L30.17 74.39L28.78 75.31L27.38 76.2L25.96 77.06L24.53 77.89L23.08 78.7L21.61 79.48L20.12 80.23L18.61 80.95L17.07 81.64L15.5 82.29L13.91 82.92L12.28 83.5L10.63 84.06L8.94 84.57L7.22 85.04L5.47 85.47L3.68 85.86L1.87 86.2L0.01 86.5Z" fill="#F4F6FA"/></svg><circle class="end" cx="220" cy="46" r="8" fill="#8CB4FF"></circle><circle class="end" cx="371" cy="133" r="8" fill="#8CB4FF"></circle><circle class="end" cx="371" cy="307" r="8" fill="#8CB4FF"></circle><circle class="end" cx="220" cy="394" r="8" fill="#45D6B2"></circle><circle class="end" cx="69" cy="307" r="8" fill="#45D6B2"></circle><circle class="end" cx="69" cy="133" r="8" fill="#45D6B2"></circle><g class="pill"><rect x="146" y="27" width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)"></rect><circle cx="160" cy="46" r="3.5" fill="#8CB4FF"></circle><text x="228" y="50.5" text-anchor="middle" fill="#F4F7FF" font-size="12.5" font-family="&#x27;Space Grotesk&#x27;,sans-serif">Agents</text></g><g class="pill"><rect x="297" y="114" width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)"></rect><circle cx="311" cy="133" r="3.5" fill="#8CB4FF"></circle><text x="379" y="137.5" text-anchor="middle" fill="#F4F7FF" font-size="12.5" font-family="&#x27;Space Grotesk&#x27;,sans-serif">Design + Brand</text></g><g class="pill"><rect x="297" y="288" width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)"></rect><circle cx="311" cy="307" r="3.5" fill="#8CB4FF"></circle><text x="379" y="311.5" text-anchor="middle" fill="#F4F7FF" font-size="12.5" font-family="&#x27;Space Grotesk&#x27;,sans-serif">Social + Creative</text></g><g class="pill"><rect x="146" y="375" width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)"></rect><circle cx="160" cy="394" r="3.5" fill="#45D6B2"></circle><text x="228" y="398.5" text-anchor="middle" fill="#F4F7FF" font-size="12.5" font-family="&#x27;Space Grotesk&#x27;,sans-serif">SEO · AEO · GEO</text></g><g class="pill"><rect x="-5" y="288" width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)"></rect><circle cx="9" cy="307" r="3.5" fill="#45D6B2"></circle><text x="77" y="311.5" text-anchor="middle" fill="#F4F7FF" font-size="12.5" font-family="&#x27;Space Grotesk&#x27;,sans-serif">Agent-ready web</text></g><g class="pill"><rect x="-5" y="114" width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)"></rect><circle cx="9" cy="133" r="3.5" fill="#45D6B2"></circle><text x="77" y="137.5" text-anchor="middle" fill="#F4F7FF" font-size="12.5" font-family="&#x27;Space Grotesk&#x27;,sans-serif">Paid + Email</text></g></svg><ul class="core-list"><li>Agents</li><li>Design + Brand</li><li>Social + Creative</li><li>SEO · AEO · GEO</li><li>Agent-ready web</li><li>Paid + Email</li></ul></div></div></div><section class="sec-block" id="shift"><div class="wrap"><div class="sec-head"><div class="mono eyebrow">The shift</div><h2>The AI agent is the first touch. The human is the last-touch attribution.</h2><p>B2B, B2C and D2C brands are racing to put agents to work. Buyers are starting to do the same. We believe companies will soon sell to AI agents first.</p></div><div class="g2"><div class="card"><span class="tag plain">Website one</span><h3>Built for humans</h3><p>Where a person feels the brand, checks the shortlist and decides.</p><ul class="ticks"><li>Story, design and proof</li><li>Fast, clear paths to buy or book</li><li>Gets the last-touch credit</li></ul></div><div class="card flash"><span class="tag">Website two</span><h3>Built for AI agents</h3><p>Where software reads, compares and shortlists before a person arrives.</p><ul class="ticks"><li>Structured facts, prices and policies</li><li>Feeds, APIs and actions an agent can use</li><li>Earns the first touch</li></ul></div></div></div></section><section class="sec-block"><div class="wrap"><div class="sec-head"><div class="mono eyebrow">One AI system</div><h2>Three solutions. One operating loop.</h2><p>Agents, growth and design share one brand, one data trail and one plan, orchestrated with modern AI and approved by people.</p></div><div class="g3 sols"><article class="card clickable"><span class="ghost" aria-hidden="true">01</span><span class="num">01<!-- -->.</span><h3 style="font-size:25px">Agentic AI Deployment</h3><p>The engine. AI agents and bots run daily operations and answer the demand, with you holding the controls.</p><span style="display:block;margin-top:16px"><span class="tag plain">Custom agents</span><span class="tag plain">Multi-platform AI bots</span><span class="tag plain">Autonomous workflows</span><span class="tag plain">Native integrations</span><span class="tag plain">Guardrails and evals</span></span><button class="link" style="margin-top:12px">Explore <!-- -->Agentic AI Deployment<!-- --> →</button></article><article class="card clickable"><span class="ghost" aria-hidden="true">02</span><span class="num">02<!-- -->.</span><h3 style="font-size:25px">Full-Service Digital Growth</h3><p>The reach. Agent-ready web, SEO, AEO, GEO, email and performance marketing put you in front of both audiences.</p><span style="display:block;margin-top:16px"><span class="tag plain">Agent-ready web</span><span class="tag plain">Conversion design</span><span class="tag plain">Full-stack development</span><span class="tag plain">SEO</span><span class="tag plain">AEO</span><span class="tag plain">GEO</span><span class="tag plain">Email and lifecycle</span><span class="tag plain">Performance marketing</span></span><button class="link" style="margin-top:12px">Explore <!-- -->Full-Service Digital Growth<!-- --> →</button></article><article class="card clickable"><span class="ghost" aria-hidden="true">03</span><span class="num">03<!-- -->.</span><h3 style="font-size:25px">Design for Anything &amp; Everything</h3><p>The signal. Logos, branding, social and ad creatives give growth and agents one look and voice.</p><span style="display:block;margin-top:16px"><span class="tag plain">Logo design</span><span class="tag plain">Startup branding</span><span class="tag plain">Social creatives</span><span class="tag plain">Social handling</span><span class="tag plain">Paid creatives</span><span class="tag plain">Anything else</span></span><button class="link" style="margin-top:12px">Explore <!-- -->Design for Anything &amp; Everything<!-- --> →</button></article></div><h3 style="margin:40px 0 16px">How the loop turns</h3><div class="g4 loop"><button type="button" class="card loop-card"><span class="num">0<!-- -->1<!-- --> · <!-- -->Design</span><span class="loop-t">Create the signal</span><span class="loop-d">One brand system for every page, post, ad and reply.</span></button><button type="button" class="card loop-card"><span class="num">0<!-- -->2<!-- --> · <!-- -->Growth</span><span class="loop-t">Get found and chosen</span><span class="loop-d">Agent-ready web, search and paid put that signal in front of agents and humans.</span></button><button type="button" class="card loop-card"><span class="num">0<!-- -->3<!-- --> · <!-- -->Agents</span><span class="loop-t">Respond and run</span><span class="loop-d">Agents answer, qualify and do the daily work, 24/7, under your control.</span></button><button type="button" class="card loop-card"><span class="num">0<!-- -->4<!-- --> · <!-- -->Learn</span><span class="loop-t">Feed it back</span><span class="loop-d">First touch and last touch shape the next creative, budget and workflow.</span></button></div></div></section><section class="sec-block"><div class="wrap"><div class="sec-head"><div class="mono eyebrow">Coverage</div><h2>The same shift, felt three ways</h2></div><div class="g3"><div class="card"><span class="tag">B2B</span><h3>Your next buyer may send an agent to shortlist vendors.</h3><p><strong>Agents:</strong> <!-- -->Agents answer, qualify and update the CRM around the clock.</p><p style="margin-top:8px"><strong>Growth:</strong> <!-- -->Make pricing logic, use cases and proof readable to agents, then win the humans with LinkedIn, search and nurture.</p><p style="margin-top:8px"><strong>Design:</strong> <!-- -->A credible brand system, sales decks and LinkedIn creatives.</p><p class="mono" style="margin-top:18px;color:var(--mint)">Measured by: <!-- -->Qualified pipeline and response time</p></div><div class="card"><span class="tag">B2C</span><h3>Customers expect an instant answer, from you or from their assistant.</h3><p><strong>Agents:</strong> <!-- -->Agents handle support, bookings and reminders 24/7.</p><p style="margin-top:8px"><strong>Growth:</strong> <!-- -->Accurate local and service facts for assistants, then Meta, Google and lifecycle email for people.</p><p style="margin-top:8px"><strong>Design:</strong> <!-- -->A recognisable look, handled social channels and local ad creatives.</p><p class="mono" style="margin-top:18px;color:var(--mint)">Measured by: <!-- -->Resolution time and cost per acquisition</p></div><div class="card"><span class="tag">D2C</span><h3>Shopping agents compare on data before anyone sees your brand story.</h3><p><strong>Agents:</strong> <!-- -->Agents run order queries, catalog checks and daily reporting.</p><p style="margin-top:8px"><strong>Growth:</strong> <!-- -->Clean product feeds and schema for agents, fast storefront and retention flows for humans.</p><p style="margin-top:8px"><strong>Design:</strong> <!-- -->Product-led social content and fast-refresh paid creatives.</p><p class="mono" style="margin-top:18px;color:var(--mint)">Measured by: <!-- -->Contribution margin and repeat purchase rate</p></div></div><p style="margin-top:20px"><button class="link">See industry playbooks →</button></p></div></section><section class="sec-block"><div class="wrap"><div class="sec-head"><div class="mono eyebrow">Delivery</div><h2>One system, built in 4 stages</h2></div><div class="g4"><article class="card"><div class="num">0<!-- -->1</div><h3>Discovery &amp; Audit</h3><p>Find the manual work, and see your brand the way people and AI agents see it.</p></article><article class="card"><div class="num">0<!-- -->2</div><h3>Architecture &amp; Blueprint</h3><p>Design the agents, the brand system, the two-audience website and the channel plan as one blueprint.</p></article><article class="card"><div class="num">0<!-- -->3</div><h3>Build &amp; Deployment</h3><p>Ship in small releases, test in staging and launch with monitoring on.</p></article><article class="card"><div class="num">0<!-- -->4</div><h3>Compound &amp; Scale</h3><p>Review agents, growth and design together each week, then extend what works.</p></article></div><p style="margin-top:20px"><button class="link">View the full process →</button></p></div></section><div class="wrap"><div class="cta-band"><div><h2>Operations, growth or design: where does your loop start?</h2><p>See the three solutions side by side and how each one feeds the next.</p></div><button class="btn">Explore Solutions</button></div></div></div></main><footer class="footer"><div class="wrap"><div class="foot-grid"><div class="brand"><svg class="wordmark" viewBox="-8 -36 723.5 98" xmlns="http://www.w3.org/2000/svg" focusable="false" role="img" aria-label="Hublytix"><defs><mask id="fsR5d" maskUnits="userSpaceOnUse" x="-200" y="-120" width="1200" height="320"><rect x="-200" y="-120" width="1200" height="320" fill="#fff"/><path d="M481.48 59.5L487.05 59.94L492.52 60.32L497.89 60.65L503.15 60.93L508.31 61.16L513.38 61.33L518.35 61.44L523.24 61.5L528.03 61.51L532.74 61.45L537.36 61.33L541.9 61.16L546.36 60.93L550.75 60.63L555.06 60.27L559.3 59.86L563.46 59.37L567.56 58.83L571.59 58.22L575.55 57.55L579.45 56.81L583.29 56.01L587.06 55.14L590.78 54.21L594.43 53.21L598.03 52.15L601.57 51.02L605.06 49.83L608.49 48.57L611.87 47.25L615.19 45.87L618.47 44.43L621.7 42.92L624.88 41.36L628.01 39.74L631.11 38.07L634.16 36.34L637.17 34.56L640.14 32.72L643.08 30.84L645.98 28.9L648.85 26.91L651.69 24.88L654.5 22.8L657.29 20.67L660.06 18.49L662.81 16.27L665.54 14.01L668.26 11.7L670.97 9.35L673.67 6.95L676.36 4.52L679.05 2.04L681.75 -0.47L684.45 -3.03L687.15 -5.62L689.87 -8.26L692.6 -10.93L695.35 -13.64L698.12 -16.38L700.91 -19.17L703.73 -21.99L706.58 -24.84L709.47 -27.73L705.53 -32.27L702.27 -29.82L699.04 -27.42L695.85 -25.05L692.69 -22.72L689.56 -20.42L686.47 -18.16L683.41 -15.94L680.37 -13.76L677.36 -11.61L674.38 -9.5L671.42 -7.43L668.48 -5.39L665.56 -3.39L662.65 -1.43L659.77 0.5L656.9 2.39L654.04 4.24L651.19 6.06L648.35 7.84L645.51 9.59L642.68 11.31L639.85 12.99L637.02 14.63L634.18 16.25L631.34 17.83L628.49 19.38L625.63 20.9L622.75 22.38L619.86 23.84L616.94 25.27L614 26.67L611.03 28.03L608.03 29.38L605 30.69L601.93 31.98L598.82 33.25L595.67 34.49L592.47 35.71L589.21 36.9L585.9 38.07L582.54 39.21L579.11 40.33L575.61 41.42L572.04 42.48L568.4 43.51L564.69 44.52L560.89 45.5L557.02 46.44L553.05 47.36L549 48.24L544.86 49.09L540.62 49.9L536.29 50.68L531.85 51.42L527.32 52.12L522.68 52.78L517.93 53.4L513.07 53.98L508.11 54.52L503.03 55.01L497.83 55.45L492.52 55.85L487.08 56.2L481.52 56.5Z" fill="#000"/></mask></defs><g mask="url(#fsR5d)"><path transform="translate(0 0)" d="M0 0L7.5 0L7.5 44L0 44ZM62.5 0L70 0L70 44L62.5 44ZM7.5 18.25L62.5 18.25L62.5 25.75L7.5 25.75Z" fill="#F4F6FA"/><path transform="translate(100 0)" d="M0 0H7.5V23.27A13.23 13.23 0 0 0 20.73 36.5H47.27A13.23 13.23 0 0 0 60.5 23.27V0H68V25.52A18.48 18.48 0 0 1 49.52 44H18.48A18.48 18.48 0 0 1 0 25.52Z" fill="#F4F6FA"/><path transform="translate(198 0)" d="M0 0L7.5 0L7.5 44L0 44ZM13.13 0H51.12A11.88 11.88 0 0 1 63 11.88C63 19 62 21 59 22C65 23 66 26 66 32.12A11.88 11.88 0 0 1 54.12 44H13.13V36.5H53.13A5.38 5.38 0 0 0 53.13 25.75H13.13V18.25H50.13A5.38 5.38 0 0 0 50.13 7.5H13.13Z" fill="#F4F6FA" fill-rule="evenodd"/><path transform="translate(294 0)" d="M0 0L7.5 0L7.5 36.5L56 36.5L56 44L0 44Z" fill="#F4F6FA"/><path transform="translate(369 0)" d="M0 0L12.73 0L39 19.02L65.27 0L78 0L42.75 24.64L35.25 24.64ZM35.25 24.64L42.75 24.64L42.75 44L35.25 44Z" fill="#F4F6FA"/><path transform="translate(468 0)" d="M0 0L66 0L66 7.5L0 7.5ZM29.25 7.5L36.75 7.5L36.75 44L29.25 44Z" fill="#F4F6FA"/><path transform="translate(562 0)" d="M0 0L7.5 0L7.5 44L0 44Z" fill="#F4F6FA"/><path transform="translate(599.5 0)" d="M0 0L13.58 0L80 44L66.42 44Z" fill="#F4F6FA"/></g><path d="M481.5 58.15L487.06 58.51L492.52 58.81L497.87 59.06L503.12 59.26L508.26 59.41L513.31 59.5L518.25 59.54L523.11 59.53L527.87 59.46L532.55 59.33L537.14 59.15L541.65 58.91L546.07 58.61L550.41 58.26L554.68 57.85L558.87 57.37L562.99 56.84L567.04 56.26L571.02 55.61L574.93 54.9L578.78 54.13L582.56 53.3L586.28 52.41L589.95 51.46L593.55 50.44L597.09 49.37L600.58 48.24L604.01 47.05L607.39 45.8L610.72 44.49L614 43.12L617.23 41.69L620.41 40.21L623.55 38.67L626.64 37.07L629.7 35.42L632.71 33.72L635.68 31.96L638.62 30.15L641.52 28.29L644.39 26.37L647.23 24.41L650.04 22.4L652.83 20.34L655.59 18.23L658.34 16.08L661.07 13.88L663.78 11.64L666.48 9.35L669.17 7.02L671.85 4.64L674.54 2.22L677.22 -0.24L679.9 -2.74L682.59 -5.28L685.29 -7.86L688 -10.48L690.73 -13.14L693.48 -15.83L696.24 -18.57L699.04 -21.34L701.86 -24.15L704.71 -27L707.6 -29.89L707.4 -30.11L704.14 -27.66L700.91 -25.25L697.72 -22.87L694.56 -20.53L691.44 -18.23L688.34 -15.96L685.27 -13.72L682.23 -11.53L679.22 -9.36L676.22 -7.24L673.25 -5.15L670.3 -3.1L667.37 -1.08L664.45 0.9L661.55 2.85L658.66 4.76L655.78 6.63L652.91 8.47L650.05 10.28L647.18 12.05L644.33 13.79L641.47 15.49L638.61 17.16L635.74 18.8L632.86 20.41L629.98 21.98L627.08 23.52L624.16 25.03L621.22 26.51L618.27 27.96L615.28 29.38L612.27 30.77L609.23 32.13L606.15 33.46L603.03 34.76L599.87 36.03L596.66 37.27L593.41 38.48L590.1 39.67L586.73 40.82L583.31 41.94L579.83 43.04L576.28 44.1L572.66 45.13L568.97 46.13L565.2 47.09L561.36 48.03L557.44 48.92L553.43 49.79L549.34 50.61L545.15 51.4L540.88 52.15L536.51 52.86L532.04 53.54L527.47 54.17L522.8 54.76L518.03 55.31L513.15 55.81L508.16 56.27L503.06 56.68L497.85 57.05L492.52 57.36L487.07 57.63L481.5 57.85Z" fill="#F4F6FA"/></svg><p class="foot-tag">Hublytix: Built for the AI Era. Orchestrated.</p><p style="margin-top:10px;max-width:320px;font-size:14.5px">Agents, growth and design run as one AI-powered system for B2B, B2C and D2C brands. Built for humans and agents.</p></div><div><div class="mono" style="margin-bottom:12px">One AI system</div><a class="fl" href="/solutions">Solutions</a><a class="fl" href="/solutions/agentic-ai-deployment">Agentic AI Deployment</a><a class="fl" href="/solutions/digital-growth">Full-Service Digital Growth</a><a class="fl" href="/solutions/design">Design for Anything &amp; Everything</a></div><div><div class="mono" style="margin-bottom:12px">Company</div><a class="fl" href="/about">About</a><a class="fl" href="/process">Process</a><a class="fl" href="/case-studies">Case Studies</a><a class="fl" href="/contact">Contact</a></div><div><div class="mono" style="margin-bottom:12px">Explore</div><a class="fl" href="/">Home</a><a class="fl" href="/industries">Industries</a><a class="fl" href="/resources">Resources</a></div><div><div class="mono" style="margin-bottom:12px">More</div><a class="fl" href="/meta-ads-fix-kit">Meta Ads Fix Kit</a><a class="fl" href="/hubspot-duplicates">HubSpot duplicate contacts</a><a class="fl" href="/blog">Blog</a><a class="fl" href="/privacy">Privacy</a><a class="fl" href="/terms">Terms</a><a class="fl" href="https://app.hublytix.ai/auth/signin">Sign in</a><a class="fl" href="mailto:hello@hublytix.ai">hello@hublytix.ai</a></div></div><p class="mono" style="margin-top:32px">Agents · Growth · Design. One loop. First touch by agent, last touch by human.</p></div></footer></div>
 </body>
 </html>
