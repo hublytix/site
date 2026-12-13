@@ -58,7 +58,7 @@ for (const k of PAGE_ORDER) {
 }
 
 // 3. sitemap: rebuilt from scratch so removed pages can never linger
-const LASTMOD = "2026-12-12";
+const LASTMOD = "2026-12-13";
 const urls = [];
 for (const k of PAGE_ORDER) {
   const legal = ["privacy", "terms", "refunds", "cookies"].includes(k);
@@ -70,13 +70,29 @@ const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.si
   urls.map(([loc, cf, pr]) => "  <url>\n    <loc>" + loc + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + cf + "</changefreq>\n    <priority>" + pr + "</priority>\n  </url>\n").join("") + "</urlset>\n";
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), sm);
 
-// 4. llms.txt
+// 4. llms.txt: answer-first summary for AI answer engines
 const isLegal = (k) => ["privacy", "terms", "refunds", "cookies"].includes(k);
-const llms = ["# Hublytix", "", "> Built for the AI Era. Orchestrated. Hublytix runs AI agent deployment, full-service digital growth and design as one AI-orchestrated system for B2B, B2C and D2C brands.", "", "## Pages", ""]
-  .concat(PAGE_ORDER.filter((k) => !isLegal(k)).map((k) => "- [" + PAGES[k].name + "](" + pageUrl(k) + "): " + BLUEPRINT[k].purpose + "."))
-  .concat(["", "## Also on this site", "", "- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit): A one-time digital guide for fixing Meta ads.", "", "## Legal", ""])
-  .concat(PAGE_ORDER.filter(isLegal).map((k) => "- [" + PAGES[k].name + "](" + pageUrl(k) + "): " + BLUEPRINT[k].purpose + "."))
-  .concat(["", "## Contact", "", "- hello@hublytix.ai", ""]).join("\n");
+const L = (k, label) => "- [" + (label || PAGES[k].name) + "](" + pageUrl(k) + "): " + BLUEPRINT[k].sample;
+const llms = [
+  "# Hublytix", "",
+  "> Built for the AI Era. Orchestrated. Hublytix (Hublytix LLP, India) runs AI agent deployment, full-service digital growth and design as one AI-orchestrated system for B2B, B2C and D2C brands, so a business is ready for buyers who are humans and for the AI agents that research on their behalf.", "",
+  "## What Hublytix does", "",
+  "Hublytix offers three core solutions that run as one loop:", "",
+  "1. Agentic AI Deployment: AI agents and bots that run daily operations around the clock with human approvals, evaluations and rollback.",
+  "2. Full-Service Digital Growth: agent-ready websites, SEO, AEO (answer engine optimization), GEO (generative engine optimization), email and performance marketing.",
+  "3. Design: logo, branding, social media creatives and paid ad creatives, produced with AI and directed by designers.", "",
+  "## AI System", "", L("solutions", "System Overview"), L("agentic"), L("growth"), L("design"), "",
+  "## Explore", "", L("home"), L("industries"), L("process"), "",
+  "## Resources", "", L("resources", "Resource Library"), L("case-studies"), "",
+  "## About Us", "", L("about", "Our Story"), L("contact"), "",
+  "## Also on this site", "", "- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit): A one-time digital guide for fixing Meta ads.", "",
+  "## Legal", "",
+].concat(PAGE_ORDER.filter(isLegal).map((k) => L(k))).concat(["", "## Contact", "", "- Email: hello@hublytix.ai", "- Sitemap: https://hublytix.ai/sitemap.xml", ""]).join("\n");
 fs.writeFileSync(path.join(OUT, "llms.txt"), llms);
+
+// 5. robots.txt: search engines and AI crawlers are welcome
+const bots = ["Googlebot", "Bingbot", "Google-Extended", "OAI-SearchBot", "GPTBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Applebot", "Applebot-Extended", "DuckDuckBot", "CCBot"];
+const robots = bots.map((b) => "User-agent: " + b + "\nAllow: /\n").join("\n") + "\nUser-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: https://hublytix.ai/sitemap.xml\n";
+fs.writeFileSync(path.join(OUT, "robots.txt"), robots);
 
 console.log("built", PAGE_ORDER.length, "pages;", jsName, js.length, "bytes");

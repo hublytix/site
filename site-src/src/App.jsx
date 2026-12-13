@@ -6,7 +6,7 @@ import { LEGAL, LEGAL_UPDATED } from "./legal.js";
 export const SITE = "https://hublytix.ai";
 
 const CSS = `
-:root{--bg:#060B19;--navy:#10203C;--ink2:#24365A;--blue:#0057FF;--blue2:#2E77FF;--deep:#0041BD;--green:#13846B;--mint:#45D6B2;--sky:#8CB4FF;
+:root{--bg:#060B19;--navy:#10203C;--ink2:#24365A;--blue:#0057FF;--blue2:#2E77FF;--deep:#0041BD;--green:#13846B;--mint:#45D6B2;--sky:#8CB4FF;--lime:#C8FF2E;--lime-soft:rgba(200,255,46,.14);
 --ink:#F4F7FF;--body:#B4C1DF;--muted:#8592B4;--line:rgba(148,178,255,.15);--glass:linear-gradient(160deg,rgba(46,119,255,.11),rgba(36,54,90,.20) 45%,rgba(16,32,60,.38));
 --display:'Outfit',sans-serif;--sans:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;--ease:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -31,7 +31,7 @@ h3{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--sky)}
-.eyebrow:before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--blue2));box-shadow:0 0 10px var(--blue2)}
+.eyebrow:before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--lime));box-shadow:0 0 10px rgba(200,255,46,.55)}
 
 .banner{background:rgba(3,7,18,.9);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .banner .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
@@ -48,7 +48,7 @@ h3{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .logo svg{transition:filter .3s}.logo:hover svg{filter:drop-shadow(0 0 12px rgba(46,119,255,.75))}
 .nav{display:flex;align-items:center;gap:1px}
 .nav>button:not(.btn),.drop>button{position:relative;padding:8px 9px;font-size:14px;font-weight:500;color:var(--body);white-space:nowrap;transition:color .2s}
-.nav>button:not(.btn):after,.drop>button:after{content:"";position:absolute;left:9px;right:9px;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue2),var(--mint));transform:scaleX(0);transition:transform .3s var(--ease)}
+.nav>button:not(.btn):after,.drop>button:after{content:"";position:absolute;left:9px;right:9px;bottom:1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue2),var(--lime));transform:scaleX(0);transition:transform .3s var(--ease)}
 .nav>button:hover,.drop>button:hover,.nav .on,.drop>button.on{color:#fff!important}
 .nav>button:hover:after,.drop>button:hover:after,.nav .on:after,.drop>button.on:after{transform:scaleX(1)}
 .drop{position:relative}
@@ -73,7 +73,7 @@ h3{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .subnav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:9px;padding-bottom:9px;align-items:center;scrollbar-width:none}
 .chip{flex:none;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:500;background:rgba(148,178,255,.05);color:var(--body);transition:.25s var(--ease)}
 .chip:hover{border-color:var(--blue2);color:#fff}
-.chip.on{background:linear-gradient(120deg,#2E77FF,#0041BD);border-color:rgba(160,195,255,.6);color:#fff;box-shadow:0 0 22px rgba(0,87,255,.55)}
+.chip.on{background:linear-gradient(120deg,#2E77FF,#0041BD);border-color:rgba(200,255,46,.55);color:#fff;box-shadow:0 0 22px rgba(0,87,255,.55)}
 .sep{width:1px;height:20px;background:var(--line);margin:0 8px;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 
@@ -82,7 +82,7 @@ h3{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .hero{padding-top:88px;padding-bottom:72px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;align-items:center}
 .lede{font-size:19px;max-width:650px;margin-top:22px}
-.position{margin-top:22px;border-left:2px solid var(--blue2);padding-left:18px;max-width:600px;color:var(--ink);font-weight:500}
+.position{margin-top:22px;border-left:2px solid var(--lime);padding-left:18px;max-width:600px;color:var(--ink);font-weight:500}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
 .crumbs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
 .crumbs button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--sky)}
@@ -145,12 +145,13 @@ ul.ticks li:before{content:"";position:absolute;left:2px;top:.52em;width:10px;he
 .tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;background:rgba(0,87,255,.18);border:1px solid rgba(90,150,255,.35);color:#B8D0FF;margin:0 7px 7px 0}
 .tag.green{background:rgba(19,132,107,.22);border-color:rgba(69,214,178,.35);color:var(--mint)}
 .tag.plain{background:rgba(148,178,255,.06);color:var(--body);border-color:var(--line)}
-.num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.num{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.tag.lime{background:var(--lime-soft);border-color:rgba(200,255,46,.4);color:var(--lime)}
 
 .timeline{position:relative;padding-left:38px}
 .timeline:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue2),var(--mint),transparent);box-shadow:0 0 14px var(--blue)}
 .stop{position:relative;margin-bottom:20px}
-.stop:before{content:"";position:absolute;left:-36px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--sky);box-shadow:0 0 16px var(--blue2)}
+.stop:before{content:"";position:absolute;left:-36px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--lime);box-shadow:0 0 16px rgba(200,255,46,.45)}
 .wwh{position:relative;display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding-top:88px;padding-bottom:88px}
 .wwh:before{width:100%}
 .wwh .word{position:sticky;top:170px;width:max-content;padding-right:.06em;font-family:var(--display);font-size:clamp(40px,4.6vw,60px);font-weight:800;line-height:1;letter-spacing:-.02em;background:linear-gradient(140deg,#8CB4FF,#0057FF 55%,#13846B);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(0,87,255,.55))}
@@ -180,7 +181,10 @@ tr:last-child>*{border-bottom:0}
 .cta-band .btn{background:#fff;color:var(--deep);box-shadow:0 10px 34px rgba(0,0,0,.3)}
 
 .footer{background:rgba(3,7,18,.75);border-top:1px solid var(--line);padding:60px 0 36px}
-.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.foot-grid{display:grid;grid-template-columns:1.5fr repeat(4,minmax(0,1fr));gap:30px}
+.foot-h{margin-bottom:12px;color:var(--lime)!important}
+.foot-copy{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.card:hover{border-color:rgba(200,255,46,.28)}
 .footer a.fl{color:var(--body);display:block;font-size:14.5px;padding:5px 0;text-align:left;transition:.2s var(--ease)}
 .footer a.fl:hover{color:#fff;transform:translateX(3px)}
 
@@ -306,6 +310,74 @@ code.slug{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing
 .legal-note{border-top:1px solid var(--line);padding-top:20px;font-size:14px;color:var(--muted)}
 .legal-foot{margin-top:14px;font-size:12.5px;line-height:1.7;color:var(--muted);max-width:760px}
 @media (max-width:940px){.legal{grid-template-columns:minmax(0,1fr);gap:24px}.legal-toc{position:static;max-height:none}}
+/* ---------- Mobile and foldables ---------- */
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.bottom-nav{display:none}
+@media (max-width:639px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(6,11,25,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+ .bottom-nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;min-width:44px;border-radius:12px;color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.1}
+ .bottom-nav a.on{color:#fff;background:rgba(0,87,255,.18)}
+ .bottom-nav a.on:before{content:"";position:absolute;top:2px;width:22px;height:3px;border-radius:3px;background:var(--lime);box-shadow:0 0 10px rgba(200,255,46,.7)}
+ .bottom-nav a.on svg{color:var(--lime)}
+ .hx-cc{bottom:calc(64px + env(safe-area-inset-bottom))!important}
+ .nav{height:var(--drawer-h,calc(100vh - 82px));padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .hero h1{font-size:clamp(30px,9.2vw,44px)}
+ .card,.clickable{border-radius:18px}
+ .foot-grid{grid-template-columns:1fr 1fr;gap:22px 16px}
+}
+@media (max-width:359px){
+ .wrap{padding:0 14px}
+ .header .wrap{padding-left:12px;padding-right:12px;gap:8px;height:74px}
+ .header .logo .wordmark{width:clamp(120px,calc(100vw - 132px),180px)}
+ .tagline{font-size:10.5px}
+ .burger{padding:6px 10px;gap:6px;font-size:14px}
+ h1,.hero h1{font-size:clamp(26px,8.6vw,32px);letter-spacing:-.02em}
+ h2{font-size:clamp(22px,7vw,26px)}
+ h3{font-size:17.5px}
+ .lede,.answer{font-size:16px}
+ body{font-size:15px}
+ .hero{padding-top:26px;padding-bottom:36px}
+ .sec-block,.wwh{padding-top:44px;padding-bottom:44px}
+ .card,.clickable{padding:16px}
+ .btn{padding:12px 16px;font-size:14.5px}
+ .core{max-width:260px}
+ .core-list{grid-template-columns:minmax(0,1fr)}
+ .foot-grid{grid-template-columns:minmax(0,1fr)}
+ .cta-band{padding:26px 16px;border-radius:20px}
+ .ghost,.sols .ghost{font-size:56px}
+ .bottom-nav a{font-size:10.5px}
+ .wwh .word{font-size:36px}
+ table{font-size:13.5px}
+}
+@media (min-width:640px) and (max-width:900px){
+ .bottom-nav{display:none}
+ .wrap{padding:0 28px}
+ .hero-grid,.contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+ .g2,.g3,.g4,.options{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+ .g3.sols{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .wwh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+ .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.foot-grid>.brand{grid-column:1/-1}
+ .ctas .btn{flex:1 1 auto}
+ h1{font-size:clamp(32px,5.6vw,46px)}
+}
+@media (horizontal-viewport-segments:2){
+ .wrap{padding-left:max(24px,env(viewport-segment-left 0 0,24px));padding-right:24px}
+ .hero-grid,.contact-grid,.g2,.wwh{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:calc(env(viewport-segment-left 1 0,50vw) - env(viewport-segment-right 0 0,50vw) + 40px)}
+ .bottom-nav{display:none}
+ body{padding-bottom:0}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .header .wrap{height:64px}
+ .hero{padding-top:20px;padding-bottom:28px}
+ .hero h1,h1{font-size:clamp(26px,4.6vw,38px);line-height:1.08}
+ .lede{margin-top:12px;font-size:16px}
+ .ctas{margin-top:16px}
+ .sec-block,.wwh{padding-top:44px;padding-bottom:44px}
+ .core{max-width:260px}
+ .nav{height:var(--drawer-h,calc(100vh - 64px))}
+}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 `;
 
@@ -331,13 +403,13 @@ const Core = () => (
     <circle className="spin" cx="220" cy="220" r="174" fill="none" stroke="rgba(140,180,255,.3)" strokeDasharray="1 11" strokeWidth="2" />
     <circle className="spin rev" cx="220" cy="220" r="104" fill="none" stroke="url(#core-line)" strokeDasharray="150 60 40 60" strokeWidth="1.5" />
     {NODES.map(([n, x, y]) => <path key={n} className="flowline" d={"M220 220L" + x + " " + y} stroke="url(#core-line)" strokeWidth="1.6" fill="none" />)}
-    <rect x="176" y="176" width="88" height="88" rx="24" fill="#0B1833" stroke="rgba(140,180,255,.55)" />
+    <rect x="176" y="176" width="88" height="88" rx="24" fill="#0B1833" stroke="rgba(200,255,46,.55)" />
     <Falcon art={MONOGRAM} className="core-mark" x="183" y="183" width="74" height="74" aria-hidden="true" />
-    {NODES.map(([n, x, y], i) => <circle className="end" key={n} cx={x} cy={y} r="8" fill={i < 3 ? "#8CB4FF" : "#45D6B2"} />)}
+    {NODES.map(([n, x, y], i) => <circle className="end" key={n} cx={x} cy={y} r="8" fill={i % 2 === 0 ? "#C8FF2E" : "#0057FF"} stroke="#C8FF2E" strokeOpacity=".5" />)}
     {NODES.map(([n, x, y], i) => (
       <g className="pill" key={n}>
         <rect x={x - 74} y={y - 19} width="148" height="38" rx="19" fill="#0B1530" stroke="rgba(140,180,255,.34)" />
-        <circle cx={x - 60} cy={y} r="3.5" fill={i < 3 ? "#8CB4FF" : "#45D6B2"} />
+        <circle cx={x - 60} cy={y} r="3.5" fill="#C8FF2E" />
         <text x={x + 8} y={y + 4.5} textAnchor="middle" fill="#F4F7FF" fontSize="12.5" fontFamily="'Space Grotesk',sans-serif">{n}</text>
       </g>
     ))}
@@ -355,7 +427,7 @@ export const PAGES = {
   industries: { name: "Industries", slug: "/industries" },
   process: { name: "Process", slug: "/process" },
   "case-studies": { name: "Case Studies", slug: "/case-studies" },
-  about: { name: "About", slug: "/about" },
+  about: { name: "About Us", slug: "/about" },
   resources: { name: "Resources", slug: "/resources" },
   contact: { name: "Contact", slug: "/contact" },
   privacy: { name: "Privacy Policy", slug: "/privacy" },
@@ -508,22 +580,26 @@ export const BLUEPRINT = {
 };
 
 export function jsonLd(key) {
-  const p = PAGES[key], b = BLUEPRINT[key], url = SITE + (p.slug === "/" ? "" : p.slug);
-  const org = { "@type": "Organization", "@id": SITE + "/#org", name: "Hublytix", url: SITE, logo: SITE + "/assets/hublytix-logo-final.svg" };
+  const p = PAGES[key], b = BLUEPRINT[key], url = SITE + (p.slug === "/" ? "/" : p.slug);
+  const org = { "@type": "Organization", "@id": SITE + "/#org", name: "Hublytix", legalName: "Hublytix LLP", url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/assets/hublytix-logo-final.svg" }, image: SITE + "/assets/og-hublytix-1200x630.png", email: "hello@hublytix.ai", slogan: "Built for the AI Era. Orchestrated.", description: "One AI-orchestrated system of agent deployment, digital growth and design for B2B, B2C and D2C brands.", address: { "@type": "PostalAddress", addressCountry: "IN" }, areaServed: "Worldwide", knowsAbout: ["AI agent deployment", "Agentic AI", "SEO", "Answer engine optimization", "Generative engine optimization", "Performance marketing", "Email marketing", "Brand design", "Social media creative"], contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "hello@hublytix.ai", url: SITE + "/contact" } };
+  const site = { "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "Hublytix", description: "Built for the AI Era. Orchestrated.", inLanguage: "en-IN", publisher: { "@id": org["@id"] } };
+  const webpage = { "@type": key === "about" ? "AboutPage" : key === "contact" ? "ContactPage" : key === "resources" ? "CollectionPage" : "WebPage", "@id": url + "#webpage", url, name: b.title, description: b.sample, inLanguage: "en-IN", isPartOf: { "@id": site["@id"] }, about: { "@id": org["@id"] }, breadcrumb: key === "home" ? undefined : { "@id": url + "#breadcrumb" }, dateModified: "2026-12-13" };
   const faq = key === "agentic" ? AGENTIC_FAQ : key === "design" ? DESIGN_FAQ : GROWTH_FAQ;
   const steps = key === "agentic" ? AGENTIC_PHASES : key === "growth" ? GROWTH_PHASES : key === "design" ? DESIGN_PHASES : ENGAGEMENT;
-  const graph = b.schema.map((type) => {
-    if (type === "Organization") return { ...org, slogan: "Built for the AI Era. Orchestrated.", description: "One AI-orchestrated system of agent deployment, digital growth and design for B2B, B2C and D2C brands." };
-    if (type === "Service") return { "@type": "Service", name: p.name, url, provider: { "@id": org["@id"] }, description: b.sample };
-    if (type === "FAQPage") return { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const parent = ["agentic", "growth", "design"].includes(key) ? ["Solutions", SITE + "/solutions"] : key === "case-studies" ? ["Resources", SITE + "/resources"] : key === "contact" ? ["About Us", SITE + "/about"] : null;
+  const typed = b.schema.filter((t) => t !== "Organization").map((type) => {
+    if (type === "Service") return key === "solutions" || key === "industries"
+      ? { "@type": "Service", name: p.name === "Solutions" ? "Hublytix AI System" : p.name, serviceType: "AI agents, digital growth and design", url, provider: { "@id": org["@id"] }, areaServed: "Worldwide", description: b.sample, hasOfferCatalog: { "@type": "OfferCatalog", name: "Hublytix solutions", itemListElement: [["Agentic AI Deployment", "/solutions/agentic-ai-deployment"], ["Full-Service Digital Growth", "/solutions/digital-growth"], ["Design", "/solutions/design"]].map(([n, s]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, url: SITE + s } })) } }
+      : { "@type": "Service", name: p.name, serviceType: p.name, url, provider: { "@id": org["@id"] }, areaServed: "Worldwide", description: b.sample };
+    if (type === "FAQPage") return { "@type": "FAQPage", "@id": url + "#faq", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
     if (type === "HowTo") return { "@type": "HowTo", name: key === "process" ? "Hublytix engagement process" : p.name + " delivery model", step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.t, text: s.d })) };
-    if (type === "Article") return { "@type": "Article", headline: key === "resources" ? RESOURCES[0].t : CASES[0].t, author: { "@id": org["@id"] }, mainEntityOfPage: url };
-    const trail = [["Home", SITE]];
-    if (["agentic", "growth", "design"].includes(key)) trail.push(["Solutions", SITE + "/solutions"]);
+    if (type === "Article") return { "@type": "Article", headline: key === "resources" ? RESOURCES[0].t : CASES[0].t, description: b.sample, author: { "@id": org["@id"] }, publisher: { "@id": org["@id"] }, dateModified: "2026-12-13", image: SITE + "/assets/og-hublytix-1200x630.png", mainEntityOfPage: url };
+    const trail = [["Home", SITE + "/"]];
+    if (parent) trail.push(parent);
     trail.push([p.name, url]);
-    return { "@type": "BreadcrumbList", itemListElement: trail.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
+    return { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: trail.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) };
   });
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [org, site, webpage, ...typed] }, null, 2);
 }
 
 /* ---------- Shared pieces ---------- */
@@ -939,7 +1015,7 @@ function CaseStudies({ go }) {
   const [f, setF] = useState("All");
   return (
     <>
-      <PageHero go={go} trail={[["Case Studies"]]} title="Blueprints for an agent-first market." lede="Three representative engagements showing how one orchestrated AI system would be structured and measured across B2B, B2C and D2C." />
+      <PageHero go={go} trail={[["Resources", "resources"], ["Case Studies"]]} title="Blueprints for an agent-first market." lede="Three representative engagements showing how one orchestrated AI system would be structured and measured across B2B, B2C and D2C." />
       <Section label="Portfolio" title="Problem, approach, proof to collect">
         <div style={{ marginBottom: 20 }}><Tabs items={["All", "B2B", "B2C", "D2C"]} value={f} onChange={setF} label="Filter case studies" /></div>
         {CASES.filter((c) => f === "All" || c.m === f).map((c) => (
@@ -1041,7 +1117,7 @@ function Contact({ go }) {
   );
   return (
     <>
-      <PageHero go={go} trail={[["Contact"]]} title="Book an Agent-Readiness Call." lede="Tell us what to automate, where buyers should find you and how your brand should look. Submitting opens an email to hello@hublytix.ai with these details filled in." />
+      <PageHero go={go} trail={[["About Us", "about"], ["Contact"]]} title="Book an Agent-Readiness Call." lede="Tell us what to automate, where buyers should find you and how your brand should look. Submitting opens an email to hello@hublytix.ai with these details filled in." />
       <div className="wrap contact-grid">
         {done ? (
           <div className="card flash" role="status">
@@ -1245,7 +1321,21 @@ export default function App({ route: initialRoute }) {
                 <button onClick={() => go("design")}>03. Design · Anything & Everything</button>
               </div>
             </div>
-            {navBtn("industries")}{navBtn("process")}{navBtn("case-studies")}{navBtn("about")}{navBtn("resources")}{navBtn("contact")}
+            {navBtn("industries")}{navBtn("process")}
+            <div className="drop">
+              <button className={["resources", "case-studies"].includes(route) ? "on" : ""} onClick={() => go("resources")}>Resources ▾</button>
+              <div className="menu">
+                <button onClick={() => go("resources")}>Resource Library</button>
+                <button onClick={() => go("case-studies")}>Case Studies</button>
+              </div>
+            </div>
+            <div className="drop">
+              <button className={["about", "contact"].includes(route) ? "on" : ""} onClick={() => go("about")}>About Us ▾</button>
+              <div className="menu">
+                <button onClick={() => go("about")}>Our Story</button>
+                <button onClick={() => go("contact")}>Contact</button>
+              </div>
+            </div>
             {route !== "home" && <button className="btn pri sm" style={{ marginLeft: 10 }} onClick={() => go("contact")}>Book a Call</button>}
           </nav>
         </div>
@@ -1268,16 +1358,21 @@ export default function App({ route: initialRoute }) {
       <footer className="footer">
         <div className="wrap">
           <div className="foot-grid">
-            <div className="brand"><Logo /><p className="foot-tag">Hublytix: Built for the AI Era. Orchestrated.</p><p style={{ marginTop: 10, maxWidth: 320, fontSize: 14.5 }}>Agents, growth and design run as one AI-powered system for B2B, B2C and D2C brands. Built for humans and agents.</p></div>
-            {[["One AI system", ["solutions", "agentic", "growth", "design"]], ["Company", ["about", "process", "case-studies", "contact"]], ["Explore", ["home", "industries", "resources"]]].map(([h, ks]) => (
-              <div key={h}><div className="mono" style={{ marginBottom: 12 }}>{h}</div>{ks.map((k) => <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{PAGES[k].name}</a>)}</div>
+            <div className="brand"><Logo /><p className="foot-tag">Built for the AI Era. Orchestrated.</p><p style={{ marginTop: 10, maxWidth: 320, fontSize: 14.5 }}>Agents, growth and design run as one AI-powered system for B2B, B2C and D2C brands. Built for humans and agents.</p></div>
+            {[["AI System", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"]]], ["Explore", [["home"], ["industries"], ["process"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
+              <nav key={h} aria-label={h}><div className="mono foot-h">{h}</div>{ks.map(([k, l]) => <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{l || PAGES[k].name}</a>)}</nav>
             ))}
-            <div><div className="mono" style={{ marginBottom: 12 }}>More</div>{[["Meta Ads Fix Kit", "/meta-ads-fix-kit"], ["Privacy Policy", "/privacy"], ["Terms of Service", "/terms"], ["Refund Policy", "/refunds"], ["Cookie Policy", "/cookies"]].map(([l, h]) => <a className="fl" key={l} href={h}>{l}</a>)}<a className="fl" href="mailto:hello@hublytix.ai">hello@hublytix.ai</a></div>
           </div>
-          <p className="mono" style={{ marginTop: 32 }}>Agents · Growth · Design. One loop. First touch by agent, last touch by human.</p>
-          <p className="legal-foot">© 2026 Hublytix LLP, registered in India (LLPIN ACY-8903). Hublytix is independent and is not affiliated with or endorsed by Meta, Google, Razorpay or any platform named on this site.</p>
+          <p className="foot-copy">© 2026 Hublytix. All rights reserved.</p>
         </div>
       </footer>
+      <nav className="bottom-nav" aria-label="Quick navigation">
+        {[["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z", ["home"]], ["solutions", "Solutions", "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", ["solutions", "agentic", "growth", "design", "industries", "process"]], ["resources", "Resources", "M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6", ["resources", "case-studies"]], ["about", "About Us", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0", ["about", "contact"]]].map(([k, l, d, area]) => (
+          <a key={k} href={PAGES[k].slug} className={area.includes(route) ? "on" : ""} aria-current={route === k ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(k); }}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg><span>{l}</span>
+          </a>
+        ))}
+      </nav>
     </>
   );
 }
