@@ -1,20 +1,37 @@
 # Hublytix
 
-> Built for the AI Era. Orchestrated. Hublytix runs AI agent deployment, full-service digital growth and design as one AI-orchestrated system for B2B, B2C and D2C brands.
+> Built for the AI Era. Orchestrated. Hublytix (Hublytix LLP, India) runs AI agent deployment, full-service digital growth and design as one AI-orchestrated system for B2B, B2C and D2C brands, so a business is ready for buyers who are humans and for the AI agents that research on their behalf.
 
-## Pages
+## What Hublytix does
 
-- [Home](https://hublytix.ai/): Say in 10 seconds what Hublytix does, then route to a solution.
-- [Solutions](https://hublytix.ai/solutions): Show the three solutions as one operating loop.
-- [Agentic AI Deployment](https://hublytix.ai/solutions/agentic-ai-deployment): Explain and sell Agentic AI Deployment.
-- [Full-Service Digital Growth](https://hublytix.ai/solutions/digital-growth): Explain the agent-ready web and AI-powered marketing.
-- [Design for Anything & Everything](https://hublytix.ai/solutions/design): Explain and sell design, social and branding.
-- [Industries](https://hublytix.ai/industries): Show how the shift lands by business model and vertical.
-- [Process](https://hublytix.ai/process): Reduce risk by showing how delivery and control work.
-- [Case Studies](https://hublytix.ai/case-studies): Show how engagements are structured and measured.
-- [About](https://hublytix.ai/about): State the thesis, mission and principles.
-- [Resources](https://hublytix.ai/resources): Build topical authority on agents and the agent-ready web.
-- [Contact](https://hublytix.ai/contact): Capture qualified agent-readiness call requests.
+Hublytix offers three core solutions that run as one loop:
+
+1. Agentic AI Deployment: AI agents and bots that run daily operations around the clock with human approvals, evaluations and rollback.
+2. Full-Service Digital Growth: agent-ready websites, SEO, AEO (answer engine optimization), GEO (generative engine optimization), email and performance marketing.
+3. Design: logo, branding, social media creatives and paid ad creatives, produced with AI and directed by designers.
+
+## AI System
+
+- [System Overview](https://hublytix.ai/solutions): See how Hublytix agents, digital growth and design run as one AI-orchestrated loop, and where B2B, B2C and D2C brands should start.
+- [Agentic AI Deployment](https://hublytix.ai/solutions/agentic-ai-deployment): AI agents and bots on Grok Bot, OpenAI, Claude, Duet and similar platforms, working 24/7 on daily operations with guardrails you control.
+- [Full-Service Digital Growth](https://hublytix.ai/solutions/digital-growth): Agent-ready web design, SEO, AEO, GEO, email and performance marketing, powered by AI and reviewed by people, run as one loop by Hublytix.
+- [Design for Anything & Everything](https://hublytix.ai/solutions/design): Logo design, startup branding, social media handling and paid ad creatives, produced with AI, directed by designers and tied to your growth loop.
+
+## Explore
+
+- [Home](https://hublytix.ai/): Hublytix orchestrates AI agents, growth marketing and design as one system, for daily operations and for a web read by both humans and agents.
+- [Industries](https://hublytix.ai/industries): See what AI agents change for B2B, B2C and D2C brands, with agent and marketing playbooks for SaaS, ecommerce, healthcare, fintech and more.
+- [Process](https://hublytix.ai/process): Four stages take you from manual work to controlled autonomy: audit, blueprint, build and scale, with approvals and rollback at every launch.
+
+## Resources
+
+- [Resource Library](https://hublytix.ai/resources): Guides, playbooks and benchmarks on AI agents, agent-ready websites, AEO, GEO and attribution when the first touch is a bot.
+- [Case Studies](https://hublytix.ai/case-studies): See how Hublytix structures and measures agent deployment, AI-search visibility and D2C rebuild engagements for B2B, B2C and D2C brands.
+
+## About Us
+
+- [Our Story](https://hublytix.ai/about): Hublytix helps brands serve two audiences, humans and AI agents, by deploying autonomous agents and running marketing powered by AI.
+- [Contact](https://hublytix.ai/contact): Book a Hublytix agent-readiness call: find your first agent, see what AI agents read on your site and decide what to fix first.
 
 ## Also on this site
 
@@ -22,11 +39,12 @@
 
 ## Legal
 
-- [Privacy Policy](https://hublytix.ai/privacy): Explain how Hublytix LLP collects, uses and protects personal data.
-- [Terms of Service](https://hublytix.ai/terms): Set the terms for using the site, buying products and engaging Hublytix.
-- [Refund and Cancellation Policy](https://hublytix.ai/refunds): Explain refunds, rescheduling and cancellation for products, calls and engagements.
-- [Cookie Policy](https://hublytix.ai/cookies): Explain cookies, analytics and consent choices.
+- [Privacy Policy](https://hublytix.ai/privacy): How Hublytix LLP handles personal data on hublytix.ai: analytics, Meta Pixel, Razorpay payments, enquiries, retention and your rights under the DPDP Act and GDPR.
+- [Terms of Service](https://hublytix.ai/terms): Terms of Service for hublytix.ai and Hublytix LLP: agentic AI deployment, digital growth, design, digital products, paid consultations, payments and governing law.
+- [Refund and Cancellation Policy](https://hublytix.ai/refunds): Refund and cancellation rules for the Hublytix Meta Ads Fix Kit, paid consultation calls and service engagements, with refunds paid back through Razorpay.
+- [Cookie Policy](https://hublytix.ai/cookies): Which cookies hublytix.ai uses: Google Analytics 4 with Consent Mode v2, Meta Pixel, optional visitor identification, and how to change your cookie choice.
 
 ## Contact
 
-- hello@hublytix.ai
+- Email: hello@hublytix.ai
+- Sitemap: https://hublytix.ai/sitemap.xml
