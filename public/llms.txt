@@ -22,6 +22,7 @@ Hublytix offers three core solutions that run as one loop:
 - [Home](https://hublytix.ai/): Hublytix orchestrates AI agents, growth marketing and design as one system, for daily operations and for a web read by both humans and agents.
 - [Industries](https://hublytix.ai/industries): See what AI agents change for B2B, B2C and D2C brands, with agent and marketing playbooks for SaaS, ecommerce, healthcare, fintech and more.
 - [Process](https://hublytix.ai/process): Four stages take you from manual work to controlled autonomy: audit, blueprint, build and scale, with approvals and rollback at every launch.
+- [Pricing](https://hublytix.ai/pricing): Transparent INR pricing for AI-powered landing pages, websites, branding, design, custom AI agents and monthly social and ads management. Build a quote and start with a ₹249 call.
 
 ## Resources
 
