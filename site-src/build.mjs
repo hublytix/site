@@ -62,7 +62,7 @@ const LASTMOD = "2026-12-13";
 const urls = [];
 for (const k of PAGE_ORDER) {
   const legal = ["privacy", "terms", "refunds", "cookies"].includes(k);
-  const pri = k === "home" ? "1.0" : ["solutions", "agentic", "growth", "design"].includes(k) ? "0.9" : legal ? "0.3" : "0.7";
+  const pri = k === "home" ? "1.0" : ["solutions", "agentic", "growth", "design", "pricing"].includes(k) ? "0.9" : legal ? "0.3" : "0.7";
   urls.push([pageUrl(k), k === "home" ? "weekly" : legal ? "yearly" : "monthly", pri]);
 }
 urls.splice(1, 0, ["https://hublytix.ai/meta-ads-fix-kit", "weekly", "0.9"]);
@@ -82,7 +82,7 @@ const llms = [
   "2. Full-Service Digital Growth: agent-ready websites, SEO, AEO (answer engine optimization), GEO (generative engine optimization), email and performance marketing.",
   "3. Design: logo, branding, social media creatives and paid ad creatives, produced with AI and directed by designers.", "",
   "## AI System", "", L("solutions", "System Overview"), L("agentic"), L("growth"), L("design"), "",
-  "## Explore", "", L("home"), L("industries"), L("process"), "",
+  "## Explore", "", L("home"), L("industries"), L("process"), L("pricing"), "",
   "## Resources", "", L("resources", "Resource Library"), L("case-studies"), "",
   "## About Us", "", L("about", "Our Story"), L("contact"), "",
   "## Also on this site", "", "- [Meta Ads Fix Kit](https://hublytix.ai/meta-ads-fix-kit): A one-time digital guide for fixing Meta ads.", "",

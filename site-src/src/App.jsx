@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
+import { createPortal } from "react-dom";
 import { LEGAL, LEGAL_UPDATED } from "./legal.js";
+import { PRICES, HOSTING, CALL_URL, PLATFORMS, USE_CASES as AGENT_USE_CASES, EMPTY_SEL, fmt, quote, quoteText, websitePrice } from "./pricing.js";
 
 /* hublytix.ai marketing site. One React tree, prerendered per route at build time and hydrated in the browser. */
 
@@ -316,7 +318,7 @@ img,svg,video{max-width:100%}
 .bottom-nav{display:none}
 @media (max-width:639px){
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
- .bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(6,11,25,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+ .bottom-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(6,11,25,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
  .bottom-nav a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;min-width:44px;border-radius:12px;color:var(--muted);font-size:11.5px;font-weight:500;line-height:1.1}
  .bottom-nav a.on{color:#fff;background:rgba(0,87,255,.18)}
  .bottom-nav a.on:before{content:"";position:absolute;top:2px;width:22px;height:3px;border-radius:3px;background:var(--lime);box-shadow:0 0 10px rgba(200,255,46,.7)}
@@ -379,6 +381,68 @@ img,svg,video{max-width:100%}
  .nav{height:var(--drawer-h,calc(100vh - 64px))}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Pricing ---------- */
+.hint{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:10px}
+.calc{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.calc .step{margin-bottom:20px}
+.calc .step h3{margin:0 0 16px}
+.svc{border:1px solid var(--line);border-radius:16px;background:rgba(3,8,22,.4);margin-bottom:12px;transition:border-color .25s,background .25s,box-shadow .25s}
+.svc:hover{border-color:rgba(120,165,255,.45)}
+.svc.on{border-color:var(--sky);background:rgba(0,87,255,.14);box-shadow:0 0 24px rgba(0,87,255,.25)}
+.svc-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 18px;cursor:pointer;min-height:56px}
+.svc-head input,.opt input{width:20px;height:20px;margin-top:2px;flex:none}
+.svc-main strong{display:block;font-size:16px}
+.svc-main small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:2px}
+.svc-price{font-family:var(--display);font-weight:700;color:#fff;text-align:right;line-height:1.3}
+.svc-price.tbc,b.tbc{font-size:13px;color:var(--lime);font-family:var(--mono);font-weight:500;max-width:120px}
+.svc-body{padding:0 18px 18px 52px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.35;cursor:pointer;background:rgba(3,8,22,.4);transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--blue2)}
+.opt:has(input:checked){border-color:var(--sky);background:rgba(0,87,255,.22);color:#fff}
+.rng-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;color:var(--ink);font-size:14.5px}
+.rng-top b{font-family:var(--display);font-size:22px;color:var(--lime)}
+.rng input[type=range]{width:100%;height:36px;accent-color:var(--lime);cursor:pointer;margin-top:6px}
+.rng-ends{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.quote{position:sticky;top:112px}
+.quote .hint{margin-top:12px}
+.qlines{margin:14px 0 6px}
+.ql{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--ink)}
+.ql small{display:block;font-size:12.5px;color:var(--muted)}
+.ql b,.qtot b,.qrow b{white-space:nowrap;text-align:right}
+.ql b.tbc{white-space:normal}
+.ql em,.qtot em{font-style:normal;font-weight:400;font-size:.62em;color:var(--muted)}
+.qtot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0 0}
+.qtot b{font-family:var(--display);font-size:28px;color:#fff;font-weight:800}
+.qdisc{margin-top:14px;border:1px solid rgba(200,255,46,.4);background:var(--lime-soft);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink)}
+.qdisc strong{display:block;color:var(--lime)}
+.qsave{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.qrow{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink);margin-bottom:6px}
+.qrow.muted{color:var(--muted);margin-top:12px}
+.meter{height:8px;border-radius:99px;background:rgba(148,178,255,.12);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue2),var(--lime))}
+.meter.alt i{width:100%;background:rgba(148,178,255,.35)}
+.qbtns{display:grid;gap:10px;margin-top:20px}
+.qbtns .btn{width:100%}
+.qbtns .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+textarea.input{resize:vertical;min-height:84px}
+.calc-bar{display:none}
+@media (max-width:940px){
+  .calc{grid-template-columns:minmax(0,1fr)}
+  .quote{position:static}
+  .calc-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(6,11,25,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s var(--ease),visibility .3s}
+  .calc-bar.show{transform:none;visibility:visible}
+  .calc-bar b{display:block;font-family:var(--display);font-size:22px;color:#fff;line-height:1.1}
+}
+@media (max-width:639px){
+  .calc-bar{bottom:calc(68px + env(safe-area-inset-bottom));padding-bottom:10px}
+  .svc-head{padding:14px;gap:10px}
+  .svc-body{padding:0 14px 16px}
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .qtot b{font-size:24px}
+}
+@media (max-width:359px){.svc-head{grid-template-columns:auto minmax(0,1fr)}.svc-price{grid-column:2;text-align:left}}
 `;
 
 /* ---------- Brand logo: Falcon Sweep (paths copied verbatim from the supplied SVG files) ---------- */
@@ -417,7 +481,7 @@ const Core = () => (
 );
 
 /* ---------- Content ---------- */
-export const PAGE_ORDER = ["home", "solutions", "agentic", "growth", "design", "industries", "process", "case-studies", "about", "resources", "contact", "privacy", "terms", "refunds", "cookies"];
+export const PAGE_ORDER = ["home", "solutions", "agentic", "growth", "design", "industries", "process", "pricing", "case-studies", "about", "resources", "contact", "privacy", "terms", "refunds", "cookies"];
 export const PAGES = {
   home: { name: "Home", slug: "/" },
   solutions: { name: "Solutions", slug: "/solutions" },
@@ -426,6 +490,7 @@ export const PAGES = {
   design: { name: "Design for Anything & Everything", slug: "/solutions/design" },
   industries: { name: "Industries", slug: "/industries" },
   process: { name: "Process", slug: "/process" },
+  pricing: { name: "Pricing", slug: "/pricing" },
   "case-studies": { name: "Case Studies", slug: "/case-studies" },
   about: { name: "About Us", slug: "/about" },
   resources: { name: "Resources", slug: "/resources" },
@@ -569,6 +634,7 @@ export const BLUEPRINT = {
   design: { purpose: "Explain and sell design, social and branding", audience: "Startup founders and marketing leads", phase: "Phase 1", title: "Logo, Branding & Social Creative Design | Hublytix", meta: "Name logo, branding, social handling and ad creatives, and say a designer directs the AI.", sample: "Logo design, startup branding, social media handling and paid ad creatives, produced with AI, directed by designers and tied to your growth loop.", schema: ["Service", "FAQPage", "HowTo", "BreadcrumbList"], aeo: ["One-sentence definition opens the WHAT section", "Services listed by plain names buyers search for"], geo: ["Publish portfolio work with client approval and text descriptions", "Use alt text and captions that name the brand and asset type"] },
   industries: { purpose: "Show how the shift lands by business model and vertical", audience: "Visitors who self-identify by sector", phase: "Phase 2", title: "AI Agent Playbooks for B2B, B2C & D2C | Hublytix", meta: "List the business models and the headline verticals.", sample: "See what AI agents change for B2B, B2C and D2C brands, with agent and marketing playbooks for SaaS, ecommerce, healthcare, fintech and more.", schema: ["Service", "BreadcrumbList"], aeo: ["One H3 per vertical with both playbooks in list form", "Consider a dedicated URL per vertical in Phase 3"], geo: ["Pair each vertical with concrete tasks, not adjectives", "Render all segments in the HTML, not only after a click"] },
   process: { purpose: "Reduce risk by showing how delivery and control work", audience: "Buyers in evaluation, procurement", phase: "Phase 2", title: "From Audit to Autonomous: Our 4 Stages | Hublytix", meta: "Mention the four stages, approvals and rollback.", sample: "Four stages take you from manual work to controlled autonomy: audit, blueprint, build and scale, with approvals and rollback at every launch.", schema: ["HowTo", "BreadcrumbList"], aeo: ["Ordered stages with deliverables lists", "Stage names match HowTo step names"], geo: ["Governance standards written as verifiable statements"] },
+  pricing: { purpose: "Show every Hublytix price, let a visitor build an indicative quote and route to the 249 rupee strategy call", audience: "Founders and marketers comparing agencies and freelancers", phase: "Phase 1", title: "Pricing: Agency Quality, AI Speed | Hublytix", meta: "Open with the promise, then the one entry call, the calculator and the price list.", sample: "Transparent INR pricing for AI-powered landing pages, websites, branding, design, custom AI agents and monthly social and ads management. Build a quote and start with a \u20B9249 call.", schema: ["Service", "FAQPage", "BreadcrumbList"], aeo: ["Price list as a crawlable table", "FAQ answers GST, AI subscription costs and the startup discount directly"], geo: ["State prices, currency and exclusions in plain HTML and structured data", "Label the agency comparison as an estimate"] },
   "case-studies": { purpose: "Show how engagements are structured and measured", audience: "Late-stage buyers", phase: "Phase 2", title: "AI Agent & Growth Engagement Blueprints | Hublytix", meta: "Name the problem types and business models. Add an approved metric and timeframe when a client story is published.", sample: "See how Hublytix structures and measures agent deployment, AI-search visibility and D2C rebuild engagements for B2B, B2C and D2C brands.", schema: ["Article", "BreadcrumbList"], aeo: ["Summary block: problem, approach, measures", "Results stated with baseline and period once approved"], geo: ["First-party numbers are the strongest citable asset", "Publish client results only with written approval"] },
   about: { purpose: "State the thesis, mission and principles", audience: "Buyers, partners, candidates", phase: "Phase 1", title: "About Hublytix: Built for the Agent-First Web", meta: "State the thesis and mission in two sentences.", sample: "Hublytix helps brands serve two audiences, humans and AI agents, by deploying autonomous agents and running marketing powered by AI.", schema: ["Organization", "BreadcrumbList"], aeo: ["Mission as a one-sentence answer to who is Hublytix"], geo: ["Add named leaders with profiles to strengthen entity signals"] },
   resources: { purpose: "Build topical authority on agents and the agent-ready web", audience: "Researchers and early-stage buyers", phase: "Phase 2", title: "AI Agents & Agent-Ready Web Guides | Hublytix", meta: "Say what the reader will be able to do after reading.", sample: "Guides, playbooks and benchmarks on AI agents, agent-ready websites, AEO, GEO and attribution when the first touch is a bot.", schema: ["Article", "BreadcrumbList"], aeo: ["One question per article section", "Summary answer at the top of each article"], geo: ["Original benchmarks with method and date", "Visible author and last-updated line"] },
@@ -584,10 +650,11 @@ export function jsonLd(key) {
   const org = { "@type": "Organization", "@id": SITE + "/#org", name: "Hublytix", legalName: "Hublytix LLP", url: SITE + "/", logo: { "@type": "ImageObject", url: SITE + "/assets/hublytix-logo-final.svg" }, image: SITE + "/assets/og-hublytix-1200x630.png", email: "hello@hublytix.ai", slogan: "Built for the AI Era. Orchestrated.", description: "One AI-orchestrated system of agent deployment, digital growth and design for B2B, B2C and D2C brands.", address: { "@type": "PostalAddress", addressCountry: "IN" }, areaServed: "Worldwide", knowsAbout: ["AI agent deployment", "Agentic AI", "SEO", "Answer engine optimization", "Generative engine optimization", "Performance marketing", "Email marketing", "Brand design", "Social media creative"], contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "hello@hublytix.ai", url: SITE + "/contact" } };
   const site = { "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "Hublytix", description: "Built for the AI Era. Orchestrated.", inLanguage: "en-IN", publisher: { "@id": org["@id"] } };
   const webpage = { "@type": key === "about" ? "AboutPage" : key === "contact" ? "ContactPage" : key === "resources" ? "CollectionPage" : "WebPage", "@id": url + "#webpage", url, name: b.title, description: b.sample, inLanguage: "en-IN", isPartOf: { "@id": site["@id"] }, about: { "@id": org["@id"] }, breadcrumb: key === "home" ? undefined : { "@id": url + "#breadcrumb" }, dateModified: "2026-12-13" };
-  const faq = key === "agentic" ? AGENTIC_FAQ : key === "design" ? DESIGN_FAQ : GROWTH_FAQ;
+  const faq = key === "agentic" ? AGENTIC_FAQ : key === "design" ? DESIGN_FAQ : key === "pricing" ? PRICING_FAQ : GROWTH_FAQ;
   const steps = key === "agentic" ? AGENTIC_PHASES : key === "growth" ? GROWTH_PHASES : key === "design" ? DESIGN_PHASES : ENGAGEMENT;
   const parent = ["agentic", "growth", "design"].includes(key) ? ["Solutions", SITE + "/solutions"] : key === "case-studies" ? ["Resources", SITE + "/resources"] : key === "contact" ? ["About Us", SITE + "/about"] : null;
   const typed = b.schema.filter((t) => t !== "Organization").map((type) => {
+    if (type === "Service" && key === "pricing") return { "@type": "Service", name: "Hublytix pricing", serviceType: "AI-powered websites, branding, design, AI agents and growth marketing", url, provider: { "@id": org["@id"] }, areaServed: "Worldwide", description: b.sample, hasOfferCatalog: { "@type": "OfferCatalog", name: "Hublytix price list", itemListElement: [["Landing page", PRICES.landing], ["Website, 5 pages", PRICES.siteBase], ["Brand starter kit", PRICES.brand], ["Design, per page", PRICES.designPage], ["Custom AI agent", PRICES.agentBase], ["Social media management, per month", PRICES.social], ["Ads management, per channel per month", PRICES.adsChannel], ["AI agent management, per month", PRICES.agentMgmt], ["AI strategy call", PRICES.call]].map(([n, p]) => ({ "@type": "Offer", name: n, price: String(p), priceCurrency: "INR", url, itemOffered: { "@type": "Service", name: n } })) } };
     if (type === "Service") return key === "solutions" || key === "industries"
       ? { "@type": "Service", name: p.name === "Solutions" ? "Hublytix AI System" : p.name, serviceType: "AI agents, digital growth and design", url, provider: { "@id": org["@id"] }, areaServed: "Worldwide", description: b.sample, hasOfferCatalog: { "@type": "OfferCatalog", name: "Hublytix solutions", itemListElement: [["Agentic AI Deployment", "/solutions/agentic-ai-deployment"], ["Full-Service Digital Growth", "/solutions/digital-growth"], ["Design", "/solutions/design"]].map(([n, s]) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n, url: SITE + s } })) } }
       : { "@type": "Service", name: p.name, serviceType: p.name, url, provider: { "@id": org["@id"] }, areaServed: "Worldwide", description: b.sample };
@@ -1154,6 +1221,259 @@ function Contact({ go }) {
   );
 }
 
+/* ---------- Pricing: calculator, price list and the two conversion actions ---------- */
+const PRICING_FAQ = [
+  ["What is the \u20B9249 strategy call?", "A paid one-on-one call and the only entry offer. You pay through Razorpay, land on a confirmation page and then pick your slot on our scheduling page. Calls are advisory and are not a guarantee of results. Rescheduling and cancellation are covered in the Refund and Cancellation Policy."],
+  ["Why is Hublytix priced below a typical agency?", "We use AI for repeatable production work and keep people on direction, review and control. The agency figure in the calculator is an indicative estimate: our total multiplied by 2.5. It is our own illustrative assumption, not a market benchmark and not a quote from any agency."],
+  ["Who controls the AI?", "Hublytix does. We design, deploy, monitor and manage your AI orchestration. You can choose to run AI tools yourself instead, but self-managed setups are outside our support and are at your own risk."],
+  ["Are AI subscriptions and usage fees included?", "No. Third party AI subscriptions and usage fees, for example OpenAI, Claude, Gemini or the WhatsApp Business API, are billed by the provider directly, at actual cost."],
+  ["Is GST charged?", "No GST is charged on the prices shown on this page."],
+  ["How does the startup discount work?", "If you are a startup or a one person company, monthly services are 15% off for the first 3 months. One time projects are not discounted. Tick the option in the calculator and it is applied to your quote."],
+  ["Why does a Website start at 3 pages?", "A one or two page site is a Landing page, so choose that and pay \u20B97,999. Websites start at 3 pages. Five pages are included in \u20B914,999, and each extra page is \u20B91,500."],
+  ["Is the calculator a final quote?", "No. It gives an indicative total. Scope and the final amount are confirmed with you before work starts."],
+];
+
+const ga = (name, params) => { try { if (typeof window !== "undefined" && typeof window.gtag === "function") window.gtag("event", name, { ...params, transport_type: "beacon" }); } catch (e) {} };
+/* The \u20B9249 click: /consent.js already listens for clicks on the Razorpay lCbVSYV link and sends the Meta
+   InitiateCheckout (value 249, INR) through the consent-gated pixel, so only the GA4 event is sent here. */
+const onCallClick = (where) => ga("begin_checkout", { currency: "INR", value: PRICES.call, items: [{ item_id: "strategy-call-249", item_name: "AI strategy call", price: PRICES.call, quantity: 1 }], event_label: where });
+
+const CallLink = ({ where, className = "btn pri", children }) => <a className={className} href={CALL_URL} onClick={() => onCallClick(where)}>{children || "Book the " + fmt(PRICES.call) + " strategy call"}</a>;
+
+function Service({ id, checked, onChange, title, desc, price, tbc, children }) {
+  return (
+    <div className={"svc" + (checked ? " on" : "")}>
+      <label className="svc-head" htmlFor={id}>
+        <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
+        <span className="svc-main"><strong>{title}</strong><small>{desc}</small></span>
+        <span className={"svc-price" + (tbc ? " tbc" : "")}>{price}</span>
+      </label>
+      {checked && children && <div className="svc-body">{children}</div>}
+    </div>
+  );
+}
+
+const Slider = ({ id, label, min, max, value, onChange, hint }) => (
+  <div className="rng">
+    <div className="rng-top"><label htmlFor={id}>{label}</label><b aria-live="polite">{value}</b></div>
+    <input id={id} type="range" min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} />
+    <div className="rng-ends"><span>{min}</span><span>{max}</span></div>
+    {hint && <p className="hint">{hint}</p>}
+  </div>
+);
+
+const Checks = ({ name, items, value, onToggle }) => (
+  <div className="opts" role="group" aria-label={name}>
+    {items.map(([id, label]) => <label className="opt" key={id}><input type="checkbox" checked={value.includes(id)} onChange={() => onToggle(id)} />{label}</label>)}
+  </div>
+);
+
+function Pricing({ go }) {
+  const [sel, setSel] = useState(EMPTY_SEL);
+  const [form, setForm] = useState(false);
+  const [lead, setLead] = useState({ name: "", email: "", note: "" });
+  const [errors, setErrors] = useState({});
+  const [sent, setSent] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [bar, setBar] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const set = (k, v) => setSel((s) => ({ ...s, [k]: v }));
+  const toggle = (k, id) => setSel((s) => ({ ...s, [k]: s[k].includes(id) ? s[k].filter((x) => x !== id) : [...s[k], id] }));
+  const q = quote(sel);
+
+  /* mobile: show a slim total bar while the calculator is on screen and the full quote is not */
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const state = { calc: false, quote: false };
+    const upd = () => setBar(state.calc && !state.quote);
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { state[e.target.id === "calculator-body" ? "calc" : "quote"] = e.isIntersecting; }); upd(); });
+    ["calculator-body", "quote"].forEach((id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+
+  const submit = (e) => {
+    e.preventDefault();
+    const er = {};
+    if (!lead.name.trim()) er.name = "Add your name.";
+    if (!/^\S+@\S+\.\S+$/.test(lead.email.trim())) er.email = "Enter a valid email address.";
+    setErrors(er);
+    if (Object.keys(er).length) return;
+    setSent(true);
+    /* Lead: the pixel is consent gated by fbq itself (revoked until /consent.js grants it) and GA4 follows Consent Mode */
+    try { if (typeof window.fbq === "function") window.fbq("track", "Lead", { content_name: "Pricing quote request", content_category: "pricing" }); } catch (x) {}
+    ga("generate_lead", { currency: "INR", event_label: "pricing_quote" });
+    const body = ["Name: " + lead.name.trim(), "Email: " + lead.email.trim(), lead.note.trim() ? "Note: " + lead.note.trim() : "", "", quoteText(sel)].filter((x, i) => x || i === 3).join("\n");
+    window.location.href = "mailto:hello@hublytix.ai?subject=" + encodeURIComponent("Quote request from hublytix.ai/pricing") + "&body=" + encodeURIComponent(body);
+  };
+  const copy = () => {
+    const t = quoteText(sel);
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 2200); };
+    try { navigator.clipboard.writeText(t).then(done, done); } catch (x) { done(); }
+  };
+
+  const money = (l) => l.tbc ? "To be confirmed" : fmt(l.amount);
+  const ROWS = [
+    ["Landing page", fmt(PRICES.landing), "One focused page to launch an offer or collect leads."],
+    ["Website", "From " + fmt(websitePrice(PRICES.siteMinPages)), PRICES.siteIncluded + " pages for " + fmt(PRICES.siteBase) + ", " + fmt(PRICES.siteExtraPage) + " for each extra page up to " + PRICES.siteMaxPages + ". Starts at " + PRICES.siteMinPages + " pages: for 1 or 2 pages choose a Landing page."],
+    ["Brand starter kit", fmt(PRICES.brand), "Logo, colours and social templates."],
+    ["Design", fmt(PRICES.designPage) + " per page", PRICES.designMin + " to " + PRICES.designMax + " pages. Brochures, decks, books and more."],
+    ["Custom AI agent", fmt(PRICES.agentBase), "1 platform and 1 use case. " + fmt(PRICES.agentExtraPlatform) + " per extra platform, " + fmt(PRICES.agentVoice) + " for voice, " + fmt(PRICES.agentExtraUseCase) + " per extra use case."],
+    ["Hosting", typeof HOSTING.priceInr === "number" ? fmt(HOSTING.priceInr) + " per " + HOSTING.unit : "To be confirmed", "Managed hosting for your landing page or website."],
+    ["Social media management", fmt(PRICES.social) + " per month", "Planned and published for you."],
+    ["Ads management", fmt(PRICES.adsChannel) + " per channel per month", "Priced per ad channel."],
+    ["AI agent management", fmt(PRICES.agentMgmt) + " per month", "We keep your AI agents running."],
+    ["Startup or one person company", PRICES.startupPct + "% off monthly", "For the first " + PRICES.startupMonths + " months of monthly services."],
+  ];
+
+  return (
+    <>
+      <PageHero go={go} trail={[["Pricing"]]} title="Agency quality. AI speed. A fraction of the cost." lede="Traditional agencies bill for hours, headcount and overheads. We use AI to move faster and pass the savings to you. And we stay in control of your AI: Hublytix designs, deploys, monitors and manages your entire AI orchestration, with over a decade of industry knowledge and expertise.">
+        <div style={{ marginTop: 22 }}>
+          <span className="tag lime">Every service is AI-powered</span><span className="tag lime">We control and care for your AI, end to end</span><span className="tag lime">Prices in INR, no GST charged</span>
+        </div>
+        <div className="ctas">
+          <CallLink where="hero" />
+          <a className="btn sec" href="#calculator" onClick={(e) => { e.preventDefault(); const el = document.getElementById("calculator"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 100, behavior: "smooth" }); }}>Build your quote</a>
+        </div>
+        <p className="hint" style={{ marginTop: 16, maxWidth: 620 }}>Prefer to manage the AI yourself? You can. Self-managed setups are outside our support and are at your own risk.</p>
+      </PageHero>
+
+      <Section id="start" label="Start here" title={"One way in: the " + fmt(PRICES.call) + " strategy call."} intro="Every project starts with one paid call. It is the only entry offer.">
+        <div className="card" style={{ maxWidth: 820 }}>
+          <div className="svc-price" style={{ textAlign: "left", fontSize: 34 }}>{fmt(PRICES.call)}</div>
+          <p style={{ marginTop: 8 }}>Tell us what you run and what you want to grow. We work out what to build first and what it should cost.</p>
+          <Ticks items={["Pay securely through Razorpay", "Pick your slot on our scheduling page right after payment", "Advisory call, not a guarantee of results"]} />
+          <div className="ctas"><CallLink where="start" /></div>
+        </div>
+      </Section>
+
+      <Section id="calculator" label="Calculator" title="Build your quote in seconds." intro="Tick what you need and watch the total update. It is an indicative total, not a final quote.">
+        <div className="calc" id="calculator-body">
+          <div>
+            <div className="card step">
+              <h3>Step 1. One time projects</h3>
+              <Service id="p-landing" checked={sel.landing} onChange={(v) => set("landing", v)} title="Landing page" desc="One focused page to launch an offer or collect leads." price={fmt(PRICES.landing)} />
+              <Service id="p-site" checked={sel.website} onChange={(v) => set("website", v)} title="Website" desc={"Starts at " + PRICES.siteMinPages + " pages. For 1 or 2 pages choose a Landing page."} price={"From " + fmt(websitePrice(PRICES.siteMinPages))}>
+                <Slider id="s-pages" label="Pages" min={PRICES.siteMinPages} max={PRICES.siteMaxPages} value={sel.pages} onChange={(v) => set("pages", v)} hint={PRICES.siteIncluded + " pages are " + fmt(PRICES.siteBase) + ". Each extra page is " + fmt(PRICES.siteExtraPage) + ", each page fewer is " + fmt(PRICES.siteFewerPage) + " less. This website: " + fmt(websitePrice(sel.pages)) + "."} />
+              </Service>
+              <Service id="p-brand" checked={sel.brand} onChange={(v) => set("brand", v)} title="Brand starter kit" desc="Logo, colours and social templates." price={fmt(PRICES.brand)} />
+              <Service id="p-design" checked={sel.design} onChange={(v) => set("design", v)} title="Design" desc="Brochures, decks, books and more, priced per page." price={fmt(PRICES.designPage) + " per page"}>
+                <Slider id="s-design" label="Pages" min={PRICES.designMin} max={PRICES.designMax} value={sel.designPages} onChange={(v) => set("designPages", v)} hint={sel.designPages + " x " + fmt(PRICES.designPage) + " = " + fmt(sel.designPages * PRICES.designPage)} />
+              </Service>
+              <Service id="p-agent" checked={sel.agent} onChange={(v) => set("agent", v)} title="Custom AI agent" desc="A WhatsApp, support or sales assistant. Includes 1 platform and 1 use case." price={fmt(PRICES.agentBase)}>
+                <div className="mono" style={{ margin: "4px 0 8px" }}>Platforms</div>
+                <Checks name="Platforms" items={PLATFORMS} value={sel.platforms} onToggle={(id) => toggle("platforms", id)} />
+                <p className="hint">Each extra platform adds {fmt(PRICES.agentExtraPlatform)}.</p>
+                <label className="opt" style={{ marginTop: 10 }}><input type="checkbox" checked={sel.voice} onChange={(e) => set("voice", e.target.checked)} />Voice or phone agent (+{fmt(PRICES.agentVoice)})</label>
+                <div className="mono" style={{ margin: "16px 0 8px" }}>Use cases</div>
+                <Checks name="Use cases" items={AGENT_USE_CASES} value={sel.useCases} onToggle={(id) => toggle("useCases", id)} />
+                <p className="hint">Each extra use case adds {fmt(PRICES.agentExtraUseCase)}. If you choose none, we confirm 1 platform and 1 use case with you.</p>
+              </Service>
+              {/* PLACEHOLDER: the hosting price is not set. See HOSTING in pricing.js. */}
+              <Service id="p-host" checked={sel.hosting} onChange={(v) => set("hosting", v)} title="Hosting" desc="Managed hosting for your landing page or website." price={typeof HOSTING.priceInr === "number" ? fmt(HOSTING.priceInr) + " per " + HOSTING.unit : "Price to be confirmed"} tbc={typeof HOSTING.priceInr !== "number"} />
+            </div>
+
+            <div className="card step">
+              <h3>Step 2. Monthly services</h3>
+              <Service id="m-social" checked={sel.social} onChange={(v) => set("social", v)} title="Social media management" desc="Planned and published for you." price={fmt(PRICES.social) + " per month"} />
+              <Service id="m-ads" checked={sel.ads} onChange={(v) => set("ads", v)} title="Ads management" desc="Priced per ad channel." price={fmt(PRICES.adsChannel) + " per channel"}>
+                <Slider id="s-ads" label="Channels" min={1} max={PRICES.adsMaxChannels} value={sel.channels} onChange={(v) => set("channels", v)} hint={"For example Meta, Google or LinkedIn. " + sel.channels + " x " + fmt(PRICES.adsChannel) + " = " + fmt(sel.channels * PRICES.adsChannel) + " per month."} />
+              </Service>
+              <Service id="m-agent" checked={sel.agentMgmt} onChange={(v) => set("agentMgmt", v)} title="AI agent management" desc="We keep your AI agents running." price={fmt(PRICES.agentMgmt) + " per month"} />
+            </div>
+
+            <div className="card step">
+              <h3>Step 3. Options</h3>
+              <label className="opt" style={{ alignItems: "flex-start", padding: "14px 16px" }}>
+                <input id="o-startup" type="checkbox" checked={sel.startup} onChange={(e) => set("startup", e.target.checked)} />
+                <span><strong>I am a startup or one person company</strong><small style={{ display: "block", color: "var(--muted)", fontSize: 13.5 }}>{PRICES.startupPct}% off monthly services for the first {PRICES.startupMonths} months.</small></span>
+              </label>
+            </div>
+          </div>
+
+          <aside className="card quote" id="quote" aria-live="polite">
+            <div className="mono eyebrow">Your quote</div>
+            {q.empty ? <p style={{ marginTop: 14 }}>Tick a service to see your total.</p> : (
+              <>
+                <div className="qlines">
+                  {q.once.map((l) => <div className="ql" key={l.label}><span>{l.label}{l.detail ? <small>{l.detail}</small> : null}</span><b className={l.tbc ? "tbc" : ""}>{money(l)}</b></div>)}
+                  {q.month.map((l) => <div className="ql" key={l.label}><span>{l.label}{l.detail ? <small>{l.detail}</small> : null}</span><b>{fmt(l.amount)}<em> per month</em></b></div>)}
+                </div>
+                <div className="qtot"><span className="mono">One time total</span><b>{fmt(q.onceTotal)}</b></div>
+                <div className="qtot"><span className="mono">Monthly total</span><b>{fmt(q.monthTotal)}<em> per month</em></b></div>
+                {q.discounted && <div className="qdisc"><strong>Startup discount: {PRICES.startupPct}% off</strong><span>{fmt(q.monthDisc)} per month for the first {PRICES.startupMonths} months, then {fmt(q.monthTotal)} per month.</span></div>}
+                {q.hostingTbc && <p className="hint">Hosting is not in the total. Its price is to be confirmed.</p>}
+                <div className="qsave">
+                  <div className="qrow"><span>Hublytix, one time plus first month</span><b>{fmt(q.total)}</b></div>
+                  <div className="meter" aria-hidden="true"><i style={{ width: Math.round(100 / PRICES.agencyMultiple) + "%" }} /></div>
+                  <div className="qrow muted"><span>Indicative agency estimate</span><b>{fmt(q.agency)}</b></div>
+                  <div className="meter alt" aria-hidden="true"><i /></div>
+                  <p className="hint">Estimated saving {fmt(q.saving)} ({q.savingPct}%). The agency figure is our own illustrative estimate, our total multiplied by {PRICES.agencyMultiple}. Real agency pricing varies. It is not a benchmark or a quote.</p>
+                </div>
+              </>
+            )}
+            <p className="hint">Excludes third party AI subscriptions and usage fees (for example OpenAI, Claude, Gemini or the WhatsApp Business API), which the provider bills directly at actual cost. No GST charged.</p>
+            <div className="qbtns">
+              <CallLink where="quote" />
+              <button type="button" className="btn sec" disabled={q.empty} aria-expanded={form} onClick={() => { setForm(!form); setSent(false); }}>Get this quote</button>
+              <button type="button" className="btn sec" disabled={q.empty} onClick={copy}>{copied ? "Copied" : "Copy my quote"}</button>
+            </div>
+            {form && !q.empty && (sent ? (
+              <div className="note" style={{ marginTop: 16 }} role="status">Your email app should open with the quote filled in. If nothing opens, write to <a href="mailto:hello@hublytix.ai">hello@hublytix.ai</a> and paste your copied quote.</div>
+            ) : (
+              <form onSubmit={submit} noValidate style={{ marginTop: 16 }}>
+                <p className="hint" style={{ marginTop: 0 }}>Submitting opens an email to hello@hublytix.ai with your selection filled in.</p>
+                <div className="field"><label className="f" htmlFor="q-name">Your name</label><input id="q-name" className="input" autoComplete="name" value={lead.name} aria-invalid={!!errors.name} onChange={(e) => setLead({ ...lead, name: e.target.value })} />{errors.name && <p className="err" role="alert">{errors.name}</p>}</div>
+                <div className="field"><label className="f" htmlFor="q-email">Email</label><input id="q-email" className="input" type="email" autoComplete="email" value={lead.email} aria-invalid={!!errors.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} />{errors.email && <p className="err" role="alert">{errors.email}</p>}</div>
+                <div className="field"><label className="f" htmlFor="q-note">Anything we should know (optional)</label><textarea id="q-note" className="input" rows={3} value={lead.note} onChange={(e) => setLead({ ...lead, note: e.target.value })} /></div>
+                <button className="btn pri" type="submit">Send quote request</button>
+              </form>
+            ))}
+          </aside>
+        </div>
+      </Section>
+
+      {/* portalled to body: .page keeps a transform while it animates, which would trap a fixed bar inside the page */}
+      {mounted && createPortal(
+        <div className={"calc-bar" + (bar ? " show" : "")} aria-hidden={!bar}>
+        <div><span className="mono">Your total</span><b>{q.empty ? "Tick a service" : fmt(q.total)}</b></div>
+        <a className="btn pri sm" href="#quote" tabIndex={bar ? 0 : -1} onClick={(e) => { e.preventDefault(); const el = document.getElementById("quote"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "smooth" }); }}>View quote</a>
+      </div>
+      , document.body)}
+
+      <Section id="price-list" label="Price list" title="Every price in one place." intro="The same prices the calculator uses. All amounts are in INR and exclude third party AI subscriptions and usage fees.">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Service</th><th>Price</th><th>What it covers</th></tr></thead>
+            <tbody>
+              {ROWS.map(([a, b, c]) => <tr key={a}><th scope="row">{a}</th><td data-label="Price"><strong>{b}</strong></td><td data-label="What it covers">{c}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section id="control" label="Your AI, under control" title="We run your AI so you do not have to." intro="Every service on this page is AI-powered. Hublytix stays in control of it.">
+        <div className="g3">
+          <div className="card"><span className="num">01</span><h3>Design and deploy</h3><p>We design your AI orchestration and put it live across the platforms you use.</p></div>
+          <div className="card"><span className="num">02</span><h3>Monitor</h3><p>We watch what your AI does and step in when it needs a person.</p></div>
+          <div className="card"><span className="num">03</span><h3>Manage</h3><p>We keep the whole setup running, backed by over a decade of industry knowledge and expertise.</p></div>
+        </div>
+        <p className="note" style={{ marginTop: 20 }}>Prefer to manage the AI yourself? You can. Self-managed AI is outside our support and is at your own risk.</p>
+      </Section>
+
+      <Section id="faq" label="FAQ" title="Pricing questions, answered."><Faq items={PRICING_FAQ} /></Section>
+
+      <div className="wrap">
+        <div className="cta-band">
+          <div><h2>Start with one call.</h2><p>The {fmt(PRICES.call)} strategy call is where every Hublytix project begins. Pay, then pick your slot.</p></div>
+          <CallLink where="band" className="btn" />
+        </div>
+      </div>
+    </>
+  );
+}
+
 const Rich = ({ text, go }) => {
   const parts = text.split(/(\[\[[^\]]+\]\]|hello@hublytix\.ai)/g);
   return parts.map((x, i) => {
@@ -1196,7 +1516,7 @@ function Legal({ go, k }) {
 }
 const legalView = (k) => (props) => <Legal {...props} k={k} />;
 
-const VIEWS = { home: Home, solutions: Solutions, agentic: Agentic, growth: Growth, design: Design, industries: Industries, process: Process, "case-studies": CaseStudies, about: About, resources: Resources, contact: Contact, privacy: legalView("privacy"), terms: legalView("terms"), refunds: legalView("refunds"), cookies: legalView("cookies") };
+const VIEWS = { home: Home, solutions: Solutions, agentic: Agentic, growth: Growth, design: Design, industries: Industries, process: Process, pricing: Pricing, "case-studies": CaseStudies, about: About, resources: Resources, contact: Contact, privacy: legalView("privacy"), terms: legalView("terms"), refunds: legalView("refunds"), cookies: legalView("cookies") };
 
 /* ---------- App shell ---------- */
 const SLUGS = Object.fromEntries(Object.entries(PAGES).map(([k, p]) => [p.slug, k]));
@@ -1321,7 +1641,7 @@ export default function App({ route: initialRoute }) {
                 <button onClick={() => go("design")}>03. Design · Anything & Everything</button>
               </div>
             </div>
-            {navBtn("industries")}{navBtn("process")}
+            {navBtn("industries")}{navBtn("process")}{navBtn("pricing")}
             <div className="drop">
               <button className={["resources", "case-studies"].includes(route) ? "on" : ""} onClick={() => go("resources")}>Resources ▾</button>
               <div className="menu">
@@ -1359,7 +1679,7 @@ export default function App({ route: initialRoute }) {
         <div className="wrap">
           <div className="foot-grid">
             <div className="brand"><Logo /><p className="foot-tag">Built for the AI Era. Orchestrated.</p><p style={{ marginTop: 10, maxWidth: 320, fontSize: 14.5 }}>Agents, growth and design run as one AI-powered system for B2B, B2C and D2C brands. Built for humans and agents.</p></div>
-            {[["AI System", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"]]], ["Explore", [["home"], ["industries"], ["process"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
+            {[["AI System", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"]]], ["Explore", [["home"], ["industries"], ["process"], ["pricing"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
               <nav key={h} aria-label={h}><div className="mono foot-h">{h}</div>{ks.map(([k, l]) => <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{l || PAGES[k].name}</a>)}</nav>
             ))}
           </div>
@@ -1367,7 +1687,7 @@ export default function App({ route: initialRoute }) {
         </div>
       </footer>
       <nav className="bottom-nav" aria-label="Quick navigation">
-        {[["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z", ["home"]], ["solutions", "Solutions", "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", ["solutions", "agentic", "growth", "design", "industries", "process"]], ["resources", "Resources", "M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6", ["resources", "case-studies"]], ["about", "About Us", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0", ["about", "contact"]]].map(([k, l, d, area]) => (
+        {[["home", "Home", "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z", ["home"]], ["solutions", "Solutions", "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", ["solutions", "agentic", "growth", "design", "industries", "process"]], ["pricing", "Pricing", "M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01", ["pricing"]], ["resources", "Resources", "M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h6", ["resources", "case-studies"]], ["about", "About Us", "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0", ["about", "contact"]]].map(([k, l, d, area]) => (
           <a key={k} href={PAGES[k].slug} className={area.includes(route) ? "on" : ""} aria-current={route === k ? "page" : undefined} onClick={(e) => { e.preventDefault(); go(k); }}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg><span>{l}</span>
           </a>
