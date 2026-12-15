@@ -16,6 +16,7 @@ Hublytix offers three core solutions that run as one loop:
 - [Agentic AI Deployment](https://hublytix.ai/solutions/agentic-ai-deployment): AI agents and bots on Grok Bot, OpenAI, Claude, Duet and similar platforms, working 24/7 on daily operations with guardrails you control.
 - [Full-Service Digital Growth](https://hublytix.ai/solutions/digital-growth): Agent-ready web design, SEO, AEO, GEO, email and performance marketing, powered by AI and reviewed by people, run as one loop by Hublytix.
 - [Design for Anything & Everything](https://hublytix.ai/solutions/design): Logo design, startup branding, social media handling and paid ad creatives, produced with AI, directed by designers and tied to your growth loop.
+- [Brand Experience](https://hublytix.ai/solutions/brand-experience): Curated corporate gift sets organised by occasion for 2027.
 
 ## Explore
 
