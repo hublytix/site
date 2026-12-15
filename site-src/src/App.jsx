@@ -55,8 +55,8 @@ h3{font-size:19.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
 .menu{position:absolute;top:100%;left:0;min-width:290px;background:#0B1530;border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(0,87,255,.18);display:none}
 .drop:hover .menu,.drop:focus-within .menu{display:block;animation:fadeIn .2s ease both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;font-size:14px;color:var(--body)}
-.menu button:hover{background:rgba(46,119,255,.18);color:#fff}
+.menu button,.menu a{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:9px;font-size:14px;color:var(--body)}
+.menu button:hover,.menu a:hover{background:rgba(46,119,255,.18);color:#fff}
 .burger{display:none;border:1px solid var(--line);border-radius:10px;padding:7px 14px;font-weight:500;color:var(--ink)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 24px;font-weight:700;font-size:15px;border:1px solid transparent;transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s}
@@ -220,8 +220,8 @@ code.slug{font-family:var(--mono);font-size:12px;color:var(--sky);letter-spacing
  .nav{display:none;position:absolute;z-index:1;top:100%;right:0;width:min(400px,88%);height:var(--drawer-h,calc(100vh - 82px));background:#081028;border-left:1px solid var(--line);padding:12px 18px 40px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 30px 60px rgba(0,0,0,.6)}
  .nav.open{display:flex;animation:drawer .28s var(--ease) both}
  @keyframes drawer{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
- .nav>button,.drop>button,.menu button{flex:none;min-height:48px}
- .nav>button:not(.btn),.drop>button,.menu button{font-size:16px}
+ .nav>button,.drop>button,.menu button,.menu a{flex:none;min-height:48px}
+ .nav>button:not(.btn),.drop>button,.menu button,.menu a{font-size:16px}
  .nav>button:not(.btn),.drop>button{text-align:left;width:100%;border-bottom:1px solid var(--line)}
  .nav>button:after,.drop>button:after{display:none}
  .nav .on{color:var(--sky)!important}
@@ -418,6 +418,7 @@ const Core = () => (
 
 /* ---------- Content ---------- */
 export const PAGE_ORDER = ["home", "solutions", "agentic", "growth", "design", "industries", "process", "case-studies", "about", "resources", "contact", "privacy", "terms", "refunds", "cookies"];
+export const BRAND_EXPERIENCE = { name: "Brand Experience", slug: "/solutions/brand-experience" };
 export const PAGES = {
   home: { name: "Home", slug: "/" },
   solutions: { name: "Solutions", slug: "/solutions" },
@@ -834,6 +835,13 @@ function Solutions({ go }) {
               <button className="btn sec sm" style={{ marginTop: 12 }} onClick={() => go(k)}>Open solution page</button>
             </div>
           ))}
+        </div>
+      </Section>
+      <Section label="Also in Solutions" title="Brand Experience">
+        <div className="card">
+          <h3 style={{ marginTop: 0 }}>04. Brand Experience</h3>
+          <p>Curated corporate gift sets for every employee, client and festive moment, organised by occasion for 2027.</p>
+          <a className="btn sec sm" style={{ marginTop: 12 }} href={BRAND_EXPERIENCE.slug}>Open Brand Experience</a>
         </div>
       </Section>
       <CtaBand go={go} title="Not sure where to start?" text="Waiting replies point to agents. Silence from AI assistants points to growth. An inconsistent brand points to design. All three join one loop." />
@@ -1319,6 +1327,7 @@ export default function App({ route: initialRoute }) {
                 <button onClick={() => go("agentic")}>01. Agents · Agentic AI Deployment</button>
                 <button onClick={() => go("growth")}>02. Growth · Full-Service Digital Growth</button>
                 <button onClick={() => go("design")}>03. Design · Anything & Everything</button>
+                <a href={BRAND_EXPERIENCE.slug}>04. Brand Experience · Curated Gifts</a>
               </div>
             </div>
             {navBtn("industries")}{navBtn("process")}
@@ -1359,8 +1368,8 @@ export default function App({ route: initialRoute }) {
         <div className="wrap">
           <div className="foot-grid">
             <div className="brand"><Logo /><p className="foot-tag">Built for the AI Era. Orchestrated.</p><p style={{ marginTop: 10, maxWidth: 320, fontSize: 14.5 }}>Agents, growth and design run as one AI-powered system for B2B, B2C and D2C brands. Built for humans and agents.</p></div>
-            {[["AI System", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"]]], ["Explore", [["home"], ["industries"], ["process"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
-              <nav key={h} aria-label={h}><div className="mono foot-h">{h}</div>{ks.map(([k, l]) => <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{l || PAGES[k].name}</a>)}</nav>
+            {[["AI System", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"], ["brand-experience"]]], ["Explore", [["home"], ["industries"], ["process"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
+              <nav key={h} aria-label={h}><div className="mono foot-h">{h}</div>{ks.map(([k, l]) => k === "brand-experience" ? <a className="fl" key={k} href={BRAND_EXPERIENCE.slug}>{BRAND_EXPERIENCE.name}</a> : <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{l || PAGES[k].name}</a>)}</nav>
             ))}
           </div>
           <p className="foot-copy">© 2026 Hublytix. All rights reserved.</p>

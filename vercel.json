@@ -12,6 +12,16 @@
       ],
       "destination": "https://hublytix.ai/:path*",
       "permanent": true
+    },
+    {
+      "source": "/corporate-gifting",
+      "destination": "/solutions/brand-experience",
+      "permanent": true
+    },
+    {
+      "source": "/corporate-gifting/:path*",
+      "destination": "/solutions/brand-experience",
+      "permanent": true
     }
   ],
   "functions": {

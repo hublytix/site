@@ -66,6 +66,7 @@ for (const k of PAGE_ORDER) {
   urls.push([pageUrl(k), k === "home" ? "weekly" : legal ? "yearly" : "monthly", pri]);
 }
 urls.splice(1, 0, ["https://hublytix.ai/meta-ads-fix-kit", "weekly", "0.9"]);
+urls.splice(urls.findIndex((u) => u[0].endsWith("/solutions/design")) + 1, 0, ["https://hublytix.ai/solutions/brand-experience", "monthly", "0.7"]);
 const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
   urls.map(([loc, cf, pr]) => "  <url>\n    <loc>" + loc + "</loc>\n    <lastmod>" + LASTMOD + "</lastmod>\n    <changefreq>" + cf + "</changefreq>\n    <priority>" + pr + "</priority>\n  </url>\n").join("") + "</urlset>\n";
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), sm);
@@ -81,7 +82,7 @@ const llms = [
   "1. Agentic AI Deployment: AI agents and bots that run daily operations around the clock with human approvals, evaluations and rollback.",
   "2. Full-Service Digital Growth: agent-ready websites, SEO, AEO (answer engine optimization), GEO (generative engine optimization), email and performance marketing.",
   "3. Design: logo, branding, social media creatives and paid ad creatives, produced with AI and directed by designers.", "",
-  "## AI System", "", L("solutions", "System Overview"), L("agentic"), L("growth"), L("design"), "",
+  "## AI System", "", L("solutions", "System Overview"), L("agentic"), L("growth"), L("design"), "- [Brand Experience](https://hublytix.ai/solutions/brand-experience): Curated corporate gift sets organised by occasion for 2027.", "",
   "## Explore", "", L("home"), L("industries"), L("process"), "",
   "## Resources", "", L("resources", "Resource Library"), L("case-studies"), "",
   "## About Us", "", L("about", "Our Story"), L("contact"), "",
