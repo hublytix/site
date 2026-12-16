@@ -1321,7 +1321,7 @@ export default function App({ route: initialRoute }) {
             <div className="drawer-brand"><Logo /><span className="tagline">Built for the AI Era. <br />Orchestrated.</span></div>
             {navBtn("home")}
             <div className="drop">
-              <button className={solutionArea ? "on" : ""} onClick={() => go("solutions")}>AI System ▾</button>
+              <button className={solutionArea ? "on" : ""} onClick={() => go("solutions")}>Solutions ▾</button>
               <div className="menu">
                 <button onClick={() => go("solutions")}>System Overview</button>
                 <button onClick={() => go("agentic")}>01. Agents · Agentic AI Deployment</button>
@@ -1368,7 +1368,7 @@ export default function App({ route: initialRoute }) {
         <div className="wrap">
           <div className="foot-grid">
             <div className="brand"><Logo /><p className="foot-tag">Built for the AI Era. Orchestrated.</p><p style={{ marginTop: 10, maxWidth: 320, fontSize: 14.5 }}>Agents, growth and design run as one AI-powered system for B2B, B2C and D2C brands. Built for humans and agents.</p></div>
-            {[["AI System", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"], ["brand-experience"]]], ["Explore", [["home"], ["industries"], ["process"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
+            {[["Solutions", [["solutions", "System Overview"], ["agentic"], ["growth"], ["design"], ["brand-experience"]]], ["Explore", [["home"], ["industries"], ["process"]]], ["Resources", [["resources", "Resource Library"], ["case-studies"]]], ["About Us", [["about", "Our Story"], ["contact"]]]].map(([h, ks]) => (
               <nav key={h} aria-label={h}><div className="mono foot-h">{h}</div>{ks.map(([k, l]) => k === "brand-experience" ? <a className="fl" key={k} href={BRAND_EXPERIENCE.slug}>{BRAND_EXPERIENCE.name}</a> : <a className="fl" key={k} href={PAGES[k].slug} onClick={(e) => { e.preventDefault(); go(k); }}>{l || PAGES[k].name}</a>)}</nav>
             ))}
           </div>
