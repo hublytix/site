@@ -10,7 +10,7 @@ Hublytix offers three core solutions that run as one loop:
 2. Full-Service Digital Growth: agent-ready websites, SEO, AEO (answer engine optimization), GEO (generative engine optimization), email and performance marketing.
 3. Design: logo, branding, social media creatives and paid ad creatives, produced with AI and directed by designers.
 
-## AI System
+## Solutions
 
 - [System Overview](https://hublytix.ai/solutions): See how Hublytix agents, digital growth and design run as one AI-orchestrated loop, and where B2B, B2C and D2C brands should start.
 - [Agentic AI Deployment](https://hublytix.ai/solutions/agentic-ai-deployment): AI agents and bots on Grok Bot, OpenAI, Claude, Duet and similar platforms, working 24/7 on daily operations with guardrails you control.

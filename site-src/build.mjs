@@ -82,7 +82,7 @@ const llms = [
   "1. Agentic AI Deployment: AI agents and bots that run daily operations around the clock with human approvals, evaluations and rollback.",
   "2. Full-Service Digital Growth: agent-ready websites, SEO, AEO (answer engine optimization), GEO (generative engine optimization), email and performance marketing.",
   "3. Design: logo, branding, social media creatives and paid ad creatives, produced with AI and directed by designers.", "",
-  "## AI System", "", L("solutions", "System Overview"), L("agentic"), L("growth"), L("design"), "- [Brand Experience](https://hublytix.ai/solutions/brand-experience): Curated corporate gift sets organised by occasion for 2027.", "",
+  "## Solutions", "", L("solutions", "System Overview"), L("agentic"), L("growth"), L("design"), "- [Brand Experience](https://hublytix.ai/solutions/brand-experience): Curated corporate gift sets organised by occasion for 2027.", "",
   "## Explore", "", L("home"), L("industries"), L("process"), "",
   "## Resources", "", L("resources", "Resource Library"), L("case-studies"), "",
   "## About Us", "", L("about", "Our Story"), L("contact"), "",
