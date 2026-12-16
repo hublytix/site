@@ -1,3 +1,4 @@
+import { HeroOrchestration } from "./HeroOrchestration.jsx";
 import React, { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
 import { LEGAL, LEGAL_UPDATED } from "./legal.js";
 
@@ -718,24 +719,7 @@ const LoopCards = ({ go, active }) => (
 function Home({ go }) {
   return (
     <>
-      <div className="wrap hero">
-        <div className="hero-grid">
-          <div>
-            <div className="mono eyebrow" style={{ marginBottom: 20 }}>Built for the AI Era. Orchestrated.</div>
-            <h1>AI runs your ops, marketing and design. As one.</h1>
-            <p className="lede">Hublytix deploys AI agents and bots for even your simplest operations, 24/7 under your control, and orchestrates your marketing and design with AI.</p>
-            <p className="position">There are now two kinds of websites: one for humans, one for AI agents. We build yours to win both.</p>
-            <div className="ctas">
-              <button className="btn pri" onClick={() => go("solutions")}>See the Orchestrated System</button>
-              <button className="btn sec" onClick={() => document.getElementById("shift").scrollIntoView()}>Why Two Websites</button>
-            </div>
-          </div>
-          <div>
-            <Core />
-            <ul className="core-list">{NODES.map(([n]) => <li key={n}>{n}</li>)}</ul>
-          </div>
-        </div>
-      </div>
+      <HeroOrchestration go={go} />
 
       <Section id="shift" label="The shift" title="The AI agent is the first touch. The human is the last-touch attribution." intro="B2B, B2C and D2C brands are racing to put agents to work. Buyers are starting to do the same. We believe companies will soon sell to AI agents first.">
         <div className="g2">
